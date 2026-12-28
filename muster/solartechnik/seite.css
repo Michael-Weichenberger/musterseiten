@@ -1,0 +1,139 @@
+/* Musterseite Tagbogen Solartechnik. Idee: ein Foto, vier Tageszeiten, die Sonne ist der Regler. */
+@font-face{font-family:Familjen;src:url(schrift/familjen-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Familjen;src:url(schrift/familjen-latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2113}
+:root{--tinte:#11233b;--leise:#4d5d72;--grund:#fbfaf6;--feld:#eef1f3;--linie:#11233b24;--sonne:#ffc21a;--ziegel:#a8553a;--weich:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 Familjen,"Helvetica Neue",Arial,sans-serif;color:var(--tinte);background:var(--grund);padding-bottom:56px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-weight:500;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,3.6vw,52px)}
+h3{font-size:22px;letter-spacing:-.01em}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+output,dd,.pult-uhr,.telefon{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--sonne);outline-offset:3px;border-radius:4px}
+.rahmen{width:min(1320px,100% - 64px);margin-inline:auto}
+.sprung{position:absolute;left:-999px}.sprung:focus{left:16px;top:16px;z-index:20;background:#fff;padding:12px 16px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:8px;background:var(--tinte);color:#fff;font:500 17px/1 Familjen,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background-color .18s var(--weich)}
+.knopf:hover{background:#1d3a60}
+.knopf-hell{background:#fff;color:var(--tinte)}.knopf-hell:hover{background:var(--sonne)}
+.klein{font-size:15px;color:var(--leise)}
+
+/* Der Tag */
+.tag{position:relative;min-height:max(680px,100svh - 48px);display:flex;flex-direction:column;overflow:hidden;color:var(--tinte);background:#8dbdf0;transition:color .4s}
+.tag[data-zeit=abend],.tag[data-zeit=nacht]{color:#fff}
+.tag-bilder{position:absolute;inset:0 0 var(--pult,132px)}
+.tag-bilder picture,.tag-bilder img{position:absolute;inset:0;width:100%;height:100%}
+picture[data-bild=abend]::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#17355aa6,#17355a00 58%)}
+.tag-bilder img{object-fit:cover;object-position:100% 100%}
+.tag-bilder picture{opacity:0}.tag-bilder picture[data-bild=mittag]{opacity:1}
+.sonne{position:absolute;left:0;top:0;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:radial-gradient(circle,#fff 0 34%,#fff6cf 42%,#ffe89a55 60%,#ffe89a00 72%)}
+.kopf{position:relative;z-index:3;display:flex;align-items:center;gap:32px;padding:24px 40px}
+.marke{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.marke svg{width:40px}
+.menue{display:flex;gap:28px;margin-left:auto}
+.menue a{text-decoration:none;font-size:17px;padding:8px 0}.menue a:hover{text-decoration:underline}
+.menue-knopf{display:none}
+.tag-text{position:relative;z-index:2;max-width:640px;padding:clamp(24px,6vh,72px) 40px 40px}
+.tag-text h1{font-size:clamp(40px,5vw,76px)}
+.tag-text p{margin-top:20px;max-width:30em;font-size:19px}
+.pult{position:relative;z-index:3;margin-top:auto;display:grid;grid-template-columns:minmax(240px,1.1fr) 2fr auto;gap:16px 48px;align-items:center;padding:16px 40px;background:#fff;color:var(--tinte)}
+.pult-uhr{font-size:17px;color:var(--leise)}.pult-uhr output{font-size:36px;font-weight:500;letter-spacing:-.02em;color:var(--tinte)}
+.pult-satz{font-size:16px;line-height:1.4;min-height:2.8em}
+.pult-regler label{font-size:16px;font-weight:500}
+.skala{display:flex;justify-content:space-between;padding:0 14px;font-size:14px;color:var(--leise)}.skala span{width:0;display:flex;justify-content:center}
+.pult-werte{display:flex;gap:28px}
+.pult-werte dt{font-size:14px;color:var(--leise);white-space:nowrap}.pult-werte dd{margin:0;font-size:22px;font-weight:500;white-space:nowrap;min-width:3.9em}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#11233b38}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#11233b38}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-14px;border-radius:50%;border:3px solid #fff;background:var(--sonne);box-shadow:0 1px 5px #11233b59}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:3px solid #fff;background:var(--sonne);box-shadow:0 1px 5px #11233b59}
+#zeit::-webkit-slider-runnable-track{background:linear-gradient(90deg,#16294a,#f0b98a 10%,#7db4ee 35% 60%,#ef9d5e 86%,#101f3c)}
+#zeit::-moz-range-track{background:linear-gradient(90deg,#16294a,#f0b98a 10%,#7db4ee 35% 60%,#ef9d5e 86%,#101f3c)}
+.fussnote{padding-top:16px;font-size:15px;color:var(--leise)}
+
+/* Montage */
+.montage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:center;padding-block:104px 128px}
+.montage figure{margin-left:calc((min(1320px,100vw - 64px) - 100vw)/2)}
+.montage img{width:100%;aspect-ratio:5/5.200;object-fit:cover;object-position:42% 50%}
+.montage-text>p{margin-top:16px}
+.tage{list-style:none;padding:0;margin-top:32px}
+.tage li{display:grid;grid-template-columns:148px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--linie)}
+.tage b{font-weight:600}.tage span{color:var(--leise)}
+
+/* Rechner */
+.rechner{background:var(--feld);padding:112px 0}
+.rechner-gitter{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 72px;align-items:start}
+.rechner-kopf{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end}.rechner-kopf p{color:var(--leise)}
+.dach-buehne{position:sticky;top:32px;grid-row:2/span 2}
+.dach{display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(5,1fr);gap:4px;aspect-ratio:1.640;padding:5%;border-top:14px solid #7d3b27;border-bottom:8px solid #5b6672;background:repeating-linear-gradient(90deg,#0000 0 19px,#00000024 19px 22px),repeating-linear-gradient(0deg,#b4603f 0 23px,#8d432d 23px 26px)}
+.dach i{border-radius:2px;background:linear-gradient(90deg,#0000 49%,#38485e 49% 51%,#0000 51%),repeating-linear-gradient(0deg,#141c28 0 12px,#28374b 12px 13px);opacity:0;transform:translateY(-6px);transition:opacity .2s var(--weich),transform .2s var(--weich)}
+.dach i.an{opacity:1;transform:none}
+#dach-text{margin-top:12px;font-weight:500}
+.regler{display:grid;gap:20px}
+.zug span{display:flex;justify-content:space-between;font-weight:500}
+fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-weight:500;margin-bottom:8px}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:block;padding:10px 16px;border:1px solid var(--linie);border-radius:8px;background:#fff;cursor:pointer}
+fieldset input:checked+span{background:var(--tinte);color:#fff}fieldset input:focus-visible+span{outline:3px solid var(--sonne);outline-offset:2px}
+.haken{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500;cursor:pointer}.haken input{width:24px;height:24px;accent-color:var(--tinte)}
+.ergebnis{border-top:2px solid var(--tinte);padding-top:24px}
+.ergebnis-haupt strong{display:block;font-size:clamp(48px,5vw,72px);font-weight:500;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ergebnis dl{margin:24px 0}.ergebnis dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--linie)}
+.ergebnis dt{color:var(--leise)}.ergebnis dd{margin:0;font-weight:500;white-space:nowrap}
+.ergebnis .klein{margin-top:16px}
+
+/* Keller */
+.keller{padding-block:128px 112px}
+.keller h2{max-width:14em}
+.keller-bild{position:relative;margin:40px calc((min(1320px,100vw - 64px) - 100vw)/2) 0}
+.keller-bild img{width:100%;max-height:78vh;object-fit:cover}
+.punkt{position:absolute;width:36px;height:36px;margin:-18px;border-radius:50%;display:grid;place-items:center;background:var(--sonne);font-weight:600}
+.p1{left:26%;top:55%}.p2{left:40.500%;top:73%}.p3{left:57%;top:24%}
+.geraete{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px;counter-reset:g}
+.geraete li{counter-increment:g}.geraete h3::before{content:counter(g) "  ";white-space:pre;color:var(--leise)}.geraete p{margin-top:8px;color:var(--leise)}
+
+/* Fragen */
+.fragen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;padding-bottom:128px}
+details{border-top:1px solid var(--linie)}details:last-child{border-bottom:1px solid var(--linie)}
+summary{display:flex;justify-content:space-between;gap:24px;padding:20px 0;font-size:20px;font-weight:500;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;margin:8px 4px 0;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s var(--weich)}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{padding:0 48px 24px 0;color:var(--leise)}
+
+/* Kontakt am Abend */
+.kontakt{color:#fff;background:linear-gradient(#010f27 calc(100% - 56vw),#010f2700 calc(100% - 40vw)),#010f27 url(bilder/nacht-breit.webp) 50% 100%/100% auto no-repeat}
+.kontakt-gitter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;padding-block:112px 37vw;align-items:start}
+.kontakt-text p{margin-top:20px;max-width:28em}.telefon{font-size:30px;font-weight:500;text-decoration:none}
+.anfrage{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:32px;border-radius:12px;background:var(--grund);color:var(--tinte)}
+.anfrage label{display:grid;gap:4px;font-size:16px;font-weight:500}
+.anfrage input,.anfrage select{width:100%;height:48px;padding:0 12px;border:1px solid #11233b80;border-radius:8px;background:#fff;color:inherit;font:400 18px Familjen,Arial,sans-serif}
+.anfrage .knopf,.werte,.ok{grid-column:1/-1}.werte{padding:12px 16px;border-radius:8px;background:var(--feld)}.ok{font-weight:500}
+[hidden]{display:none!important}
+.mw{padding-block:96px}.mw p{margin-top:16px;max-width:40em}.mw-links{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.muster-hinweis{position:fixed;z-index:10;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:24px;min-height:48px;padding:8px 24px;background:var(--tinte);color:#fff;font-size:15px;line-height:1.3}
+
+@media (max-width:1100px){.menue a:last-child{display:none}.pult{grid-template-columns:1fr auto;}.pult-regler{grid-column:1/-1;order:3}}
+@media (max-width:760px){
+  body{font-size:17px}.rahmen{width:calc(100% - 40px)}
+  .tag{min-height:0}.kopf{padding:16px 20px;gap:12px}.knopf-hell{display:none}
+  .menue-knopf{display:block;margin-left:auto;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#fff;color:var(--tinte);font:500 16px Familjen,Arial,sans-serif}
+  .menue{display:none;position:absolute;left:20px;right:20px;top:72px;flex-direction:column;gap:0;padding:8px 20px;border-radius:12px;background:#fff;color:var(--tinte)}.menue.offen{display:flex}.menue a,.menue a:last-child{display:block;padding:12px 0;font-size:18px}
+  .tag-text{padding:16px 20px 0}.tag-text h1{font-size:38px}.tag-text p{margin-top:12px;font-size:17px}picture[data-bild=abend]::after{background:linear-gradient(#17355a00 20%,#17355a80 45%,#17355a00 68%)}
+  .tag-bilder picture{inset:0;height:auto}
+  .tag-bilder picture::before{content:"";position:absolute;inset:0}
+  picture[data-bild=morgen]::before{background:#8fb6de}picture[data-bild=mittag]::before{background:#5c9fe8}picture[data-bild=abend]::before{background:#456f98}picture[data-bild=nacht]::before{background:#04152f}
+  .tag-bilder img{inset:auto 0 0;height:100vw;-webkit-mask:linear-gradient(#0000,#000 22%);mask:linear-gradient(#0000,#000 22%)}
+  .pult{margin:66vw 0 0;border-radius:0;padding:20px;grid-template-columns:1fr;background:#fff}.pult-regler{order:1}.pult-lage{order:2}.pult-werte{order:3;justify-content:space-between;gap:12px}.pult-werte dd{min-width:0;font-size:20px}.pult-satz{min-height:4.200em}
+  .sonne{width:64px;height:64px;margin:-32px 0 0 -32px}
+  .montage,.rechner-gitter,.rechner-kopf,.fragen,.kontakt-gitter,.geraete{grid-template-columns:minmax(0,1fr)}
+  .montage{gap:32px;padding-block:56px 72px}.montage figure{margin-inline:-20px}.montage img{aspect-ratio:4/3}.tage li{grid-template-columns:1fr;gap:0}
+  .rechner{padding:72px 0}.dach-buehne{position:static;grid-row:auto}.rechner-kopf{gap:12px}
+  .keller{padding-block:72px}.keller-bild{margin:24px -20px 0}.punkt{width:30px;height:30px;margin:-15px;font-size:15px}.geraete{gap:28px}
+  .fragen{gap:24px;padding-bottom:72px}details p{padding-right:0}
+  .kontakt{background:linear-gradient(#010f27 calc(100% - 100vw),#010f2700 calc(100% - 70vw)),#010f27 url(bilder/nacht-handy.webp) 50% 100%/100% auto no-repeat}.kontakt-gitter{gap:32px;padding-block:72px 68vw}.anfrage{grid-template-columns:1fr;padding:20px}
+  .mw{padding-block:64px}.muster-hinweis{justify-content:space-between;gap:12px;padding:8px 20px;font-size:14px}.muster-hinweis span{display:none}.muster-hinweis a{text-align:right}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

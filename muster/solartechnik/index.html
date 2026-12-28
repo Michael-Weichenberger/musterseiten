@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Solartechnik | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website eines Solarbetriebs aussehen. Besucher ziehen die Sonne über das Dach und rechnen ihre Anlage aus. Betrieb und Zahlen sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#5f9fe6">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="schrift/familjen-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="seite.css?v=20261227">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="seitlich"></script>
+    <script src="rechner.js?v=20261227" defer></script>
+    <script src="seite.js?v=20261227" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<div class="mw-vermerk" data-seite="solartechnik"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<section class="tag" id="anfang" data-zeit="mittag" aria-label="Ein Sonnentag auf dem Dach">
+    <div class="tag-bilder" aria-hidden="true">
+        <picture data-bild="morgen"><source media="(max-width: 760px)" srcset="bilder/morgen-handy.webp"><img src="bilder/morgen-breit.webp" alt="" width="2200" height="1236"></picture>
+        <picture data-bild="mittag"><source media="(max-width: 760px)" srcset="bilder/mittag-handy.webp"><img src="bilder/mittag-breit.webp" alt="" width="2200" height="1236" fetchpriority="high"></picture>
+        <picture data-bild="abend"><source media="(max-width: 760px)" srcset="bilder/abend-handy.webp"><img src="bilder/abend-breit.webp" alt="" width="2200" height="1236"></picture>
+        <picture data-bild="nacht"><source media="(max-width: 760px)" srcset="bilder/nacht-handy.webp"><img src="bilder/nacht-breit.webp" alt="" width="2200" height="1236"></picture>
+        <i class="sonne" id="sonne"></i>
+    </div>
+
+    <header class="kopf">
+        <a class="marke" href="#anfang" aria-label="Tagbogen Solartechnik, zum Seitenanfang">
+            <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 25a17 17 0 0 1 34 0" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/><circle cx="28" cy="11" r="5.500" fill="#ffc21a"/></svg>
+            Tagbogen
+        </a>
+        <nav class="menue" id="menue" aria-label="Hauptnavigation">
+            <a href="#montage">Montage</a>
+            <a href="#rechner">Rechner</a>
+            <a href="#keller">Speicher</a>
+            <a href="#fragen">Fragen</a>
+            <a href="tel:+498210000000">0821 000 00 00</a>
+        </nav>
+        <a class="knopf knopf-hell" href="#kontakt">Dach ansehen lassen</a>
+        <button class="menue-knopf" id="menue-knopf" type="button" aria-controls="menue" aria-expanded="false">Menü</button>
+    </header>
+
+    <div class="tag-text">
+        <h1>Ihr Dach macht den Strom für den ganzen Tag</h1>
+        <p>Tagbogen plant und montiert Solaranlagen in und um Augsburg, auf Wunsch mit Speicher und Wallbox. Den Preis kennen Sie, bevor das Gerüst steht.</p>
+    </div>
+
+    <div class="pult">
+        <div class="pult-lage" aria-live="polite">
+            <p class="pult-uhr"><output id="uhr" for="zeit">13:00</output> Uhr</p>
+            <p class="pult-satz" id="satz">Das Dach macht mehr Strom, als das Haus braucht. Der Rest lädt das Auto.</p>
+        </div>
+        <div class="pult-regler">
+            <label for="zeit">Ziehen Sie die Sonne durch den Tag</label>
+            <input type="range" id="zeit" min="300" max="1380" step="5" value="780" aria-valuetext="13:00 Uhr">
+            <div class="skala" aria-hidden="true"><span>5</span><span>8</span><span>11</span><span>14</span><span>17</span><span>20</span><span>23</span></div>
+        </div>
+        <dl class="pult-werte">
+            <div><dt>Vom Dach</dt><dd><span id="w-dach">5,6</span> kW</dd></div>
+            <div><dt>Haus braucht</dt><dd><span id="w-haus">0,7</span> kW</dd></div>
+            <div><dt>Speicher</dt><dd><span id="w-akku">82</span> %</dd></div>
+        </dl>
+    </div>
+</section>
+
+<main id="inhalt">
+    <p class="fussnote rahmen">Beispielanlage mit 16 Modulen und 7 kWp an einem klaren Junitag. Alle Werte sind Musterwerte.</p>
+
+    <section class="montage rahmen" id="montage">
+        <figure>
+            <img src="bilder/montage.webp" srcset="bilder/montage-klein.webp 900w, bilder/montage.webp 1800w" sizes="(max-width: 760px) 100vw, 66vw" alt="Zwei Monteure setzen ein schwarzes Solarmodul auf die Schienen eines Ziegeldachs" width="1800" height="1011" loading="lazy">
+        </figure>
+        <div class="montage-text">
+            <h2>Nach zwei Tagen läuft die Anlage</h2>
+            <p>Beim Einfamilienhaus kommen wir zu dritt. Einer arbeitet im Keller, zwei sind auf dem Dach.</p>
+            <ol class="tage">
+                <li><b>Eine Woche vorher</b><span>Das Gerüst wird gestellt. Dafür müssen Sie nicht zu Hause sein.</span></li>
+                <li><b>Erster Tag</b><span>Dachhaken, Schienen und Kabelweg. Ziegel, die dabei brechen, ersetzen wir aus Ihrem Vorrat oder bringen passende mit.</span></li>
+                <li><b>Zweiter Tag</b><span>Module, Wechselrichter und Zählerschrank. Am Nachmittag schalten wir ein und zeigen Ihnen, wo Sie Ihren Ertrag sehen.</span></li>
+                <li><b>Danach</b><span>Wir melden die Anlage beim Netzbetreiber und im Marktstammdatenregister an.</span></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="rechner" id="rechner">
+        <div class="rahmen rechner-gitter">
+            <div class="rechner-kopf">
+                <h2>Belegen Sie Ihr Dach</h2>
+                <p>Die Fläche schätzen Sie am besten im Luftbild: Länge mal Breite der sonnigen Dachseite, davon etwa zwei Drittel.</p>
+            </div>
+            <div class="dach-buehne" aria-hidden="true"><div class="dach" id="dach"></div><p id="dach-text">27 Module, 11,9 kWp</p></div>
+            <form class="regler" id="rechner-form" novalidate>
+                <label class="zug" for="r-flaeche"><span>Nutzbare Dachfläche <output id="o-flaeche" for="r-flaeche">54 m²</output></span>
+                    <input type="range" id="r-flaeche" name="flaeche" min="20" max="120" step="2" value="54"></label>
+                <label class="zug" for="r-verbrauch"><span>Stromverbrauch im Jahr <output id="o-verbrauch" for="r-verbrauch">4.200 kWh</output></span>
+                    <input type="range" id="r-verbrauch" name="verbrauch" min="1500" max="9000" step="100" value="4200"></label>
+                <fieldset><legend>Dachseite</legend>
+                    <label><input type="radio" name="faktor" value="1" checked><span>Süd</span></label>
+                    <label><input type="radio" name="faktor" value="0.96"><span>Südost, Südwest</span></label>
+                    <label><input type="radio" name="faktor" value="0.9"><span>Ost und West</span></label>
+                </fieldset>
+                <label class="haken"><input type="checkbox" id="r-speicher" name="speicher" checked><span>Mit Speicher im Keller</span></label>
+            </form>
+            <div class="ergebnis" aria-live="polite">
+                <p class="ergebnis-haupt"><strong><span id="e-ersparnis">1.820</span> €</strong> weniger Stromkosten im Jahr</p>
+                <dl>
+                    <div><dt>Richtpreis der Anlage</dt><dd>rund <span id="e-preis">23.200</span> €</dd></div>
+                    <div><dt>Bezahlt nach etwa</dt><dd><span id="e-jahre">13</span> Jahren</dd></div>
+                    <div><dt>Strom vom Dach im Jahr</dt><dd><span id="e-ertrag">11.880</span> kWh</dd></div>
+                    <div><dt>Ihr Verbrauch, der vom Dach kommt</dt><dd><span id="e-autark">80</span> %</dd></div>
+                </dl>
+                <a class="knopf" href="#kontakt" id="uebernehmen">Mit diesen Werten anfragen</a>
+                <p class="klein">Überschlag mit Musterwerten: 1.000 kWh je kWp auf der Südseite, Strompreis 34 ct, Einspeisung 8 ct je kWh.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="keller rahmen" id="keller">
+        <h2>Abends kommt der Strom aus dem Keller</h2>
+        <div class="keller-bild">
+            <img src="bilder/keller.webp" srcset="bilder/keller-klein.webp 900w, bilder/keller.webp 1800w" sizes="100vw" alt="Hauswirtschaftsraum mit weißem Batteriespeicher, Wechselrichter, offenem Zählerschrank und Waschmaschine" width="1800" height="1011" loading="lazy">
+            <span class="punkt p1" aria-hidden="true">1</span><span class="punkt p2" aria-hidden="true">2</span><span class="punkt p3" aria-hidden="true">3</span>
+        </div>
+        <ol class="geraete">
+            <li><h3>Speicher</h3><p>Hebt auf, was mittags übrig ist. Für die meisten Haushalte reichen 5 bis 10 kWh. Er braucht etwa so viel Platz wie ein schmaler Kühlschrank.</p></li>
+            <li><h3>Wechselrichter</h3><p>Macht aus dem Gleichstrom vom Dach den Strom für die Steckdose. Er brummt mittags leise, deshalb kommt er selten ins Wohnzimmer.</p></li>
+            <li><h3>Zählerschrank</h3><p>Hier entscheidet sich oft, was der Umbau kostet. Ist er älter als dreißig Jahre, muss er meist erneuert werden. Das sagen wir Ihnen beim ersten Termin.</p></li>
+        </ol>
+    </section>
+
+    <section class="fragen rahmen" id="fragen">
+        <h2>Fragen, die beim ersten Termin kommen</h2>
+        <div>
+            <details open><summary>Lohnt sich das bei der niedrigen Einspeisevergütung noch?</summary><p>Ja, wenn Sie viel davon selbst verbrauchen. Jede Kilowattstunde vom Dach ersetzt eine aus dem Netz, und die kostet ein Mehrfaches der Vergütung. Deshalb richtet sich die Größe der Anlage nach Ihrem Verbrauch.</p></details>
+            <details><summary>Brauche ich einen Speicher?</summary><p>Er ist kein Muss. Ohne Speicher nutzen viele Haushalte etwa ein Fünftel bis ein Drittel ihres Solarstroms selbst, mit Speicher deutlich mehr. Im Angebot rechnen wir beide Fassungen durch.</p></details>
+            <details><summary>Eignet sich mein Dach?</summary><p>Süd, Ost und West gehen gut, Flachdächer auch. Entscheidend sind der Zustand der Ziegel, die Statik und der Schatten von Bäumen oder Gauben.</p></details>
+            <details><summary>Was liefert die Anlage im Winter?</summary><p>Deutlich weniger. Den größten Teil des Jahresertrags bringt sie von März bis Oktober. Im Dezember kommt der meiste Strom weiter aus dem Netz.</p></details>
+            <details><summary>Wie lange warte ich auf einen Termin?</summary><p>Ihr Dach sehen wir uns meist innerhalb von zwei Wochen an. Wann der Netzbetreiber den Zähler tauscht, liegt bei ihm, oft dauert das einige Wochen.</p></details>
+        </div>
+    </section>
+
+    <section class="kontakt" id="kontakt">
+        <div class="rahmen kontakt-gitter">
+            <div class="kontakt-text">
+                <h2>Wir kommen vorbei und sehen uns Ihr Dach an</h2>
+                <p>Der Termin dauert eine Stunde und kostet nichts. Legen Sie die letzte Stromrechnung bereit, dann können wir gleich rechnen.</p>
+                <p><a class="telefon" href="tel:+498210000000">0821 000 00 00</a><br>Montag bis Freitag, 7:30 bis 17 Uhr<br>Musterstraße 1, 86150 Augsburg</p>
+            </div>
+            <form class="anfrage" id="anfrage-form" novalidate>
+                <p class="werte" id="k-werte" hidden></p>
+                <label>Name<input type="text" name="name" autocomplete="name" required></label>
+                <label>Telefon<input type="tel" name="telefon" autocomplete="tel" required></label>
+                <label>Postleitzahl<input type="text" name="plz" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required></label>
+                <label>Dach<select name="dach" required><option value="">Bitte wählen</option><option>Ziegeldach</option><option>Blechdach</option><option>Flachdach</option><option>Weiß ich nicht</option></select></label>
+                <button type="submit" class="knopf">Termin anfragen</button>
+                <p class="ok" id="anfrage-ok" tabindex="-1" hidden>Das ist eine Musterseite. Es wurde nichts gesendet und nichts gespeichert.</p>
+            </form>
+        </div>
+    </section>
+
+    <section class="mw rahmen" id="mw">
+        <h2>Den Betrieb Tagbogen gibt es nicht</h2>
+        <p>Diese Seite ist ein Muster von MW Webdesign aus Langweid am Lech. Betrieb, Telefonnummer und Zahlen sind erfunden, alle Fotos sind mit KI erzeugt. Für Ihren Betrieb kommen Ihre Baustellen, Ihre Leute und Ihre Preise hinein.</p>
+        <p class="mw-links"><a class="knopf" href="/kostenloser-entwurf/">Entwurf für Ihren Betrieb anfordern</a> <a href="/#projekte">Weitere Musterseiten</a></p>
+    </section>
+</main>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="solartechnik"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span>Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span></p>
+    <a href="#mw">So eine Seite für Ihren Betrieb</a>
+</aside>
+</body>
+</html>

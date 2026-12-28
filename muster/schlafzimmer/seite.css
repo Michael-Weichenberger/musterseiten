@@ -1,0 +1,170 @@
+/* Musterseite Einrichtungsstudio (Lindner Schlafräume): sechs Bilder aus derselben Kamera liegen übereinander, beim Scrollen kommt Schritt für Schritt eines dazu */
+@font-face{font-family:Fraunces;src:url(schrift/fraunces-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Hanken;src:url(schrift/hanken-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--papier:#f3eee6;--sand:#e7dfd2;--tinte:#2a231c;--leise:#6b6055;--rost:#9a4a2b;--weiss:#fffdf9;--linie:rgba(42,35,28,.16);--rand:clamp(1.25rem,4.5vw,4rem);--hinweis:3.25rem;--kopf-h:4.25rem;--rund:.5rem;--weich:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--kopf-h) + 1rem);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--tinte);font:400 1.0625rem/1.6 Hanken,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+h1,h2,h3,p,dl,dd,dt,ol,ul,figure,fieldset,legend{margin:0;padding:0;border:0}
+ol,ul{list-style:none}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2rem,3.6vw,3.4rem);max-width:16ch}
+.rand{width:min(84rem,100%);margin-inline:auto;padding-inline:var(--rand)}
+.lauf{max-width:33rem;color:var(--leise)}
+.lauf + .lauf{margin-top:1rem}
+.sprung{position:absolute;left:-999px}
+.sprung:focus{left:1rem;top:1rem;z-index:99;background:#fff;color:#000;padding:.5rem 1rem}
+:focus-visible{outline:2px solid var(--tinte);outline-offset:3px}
+.nur-schmal{display:none}
+.muster-hinweis{position:fixed;z-index:60;inset:auto 0 0;height:var(--hinweis);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 .4rem 0 var(--rand);background:var(--tinte);color:#fff;font-size:.9rem}
+.muster-hinweis p{line-height:1.25}
+.muster-hinweis a{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 1rem;border-radius:var(--rund);background:var(--weiss);color:var(--tinte);font-weight:500;text-decoration:none;white-space:nowrap}
+.muster-hinweis :focus-visible{outline-color:#fff}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:0 1.5rem;border:0;border-radius:var(--rund);background:var(--tinte);color:#fff;font:inherit;font-weight:500;text-decoration:none;cursor:pointer;transition:background-color .25s}
+.knopf:hover{background:#463a2e}
+
+.kopf{left:0;right:0;top:0;height:var(--kopf-h);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--rand);background:var(--papier);border-bottom:1px solid var(--linie)}
+.marke{font-family:Fraunces,Georgia,serif;font-size:1.4rem;letter-spacing:-.01em;text-decoration:none}
+.nav{display:flex;gap:1.75rem}
+.nav a{text-decoration:none;font-size:.95rem}
+.nav a:hover{text-decoration:underline;text-underline-offset:.35em}
+.kopf-rechts{display:flex;gap:.6rem;align-items:center}
+.anruf{display:inline-flex;align-items:center;min-height:2.6rem;padding:0 1.15rem;border-radius:var(--rund);background:var(--tinte);color:#fff;font-weight:500;text-decoration:none}
+.menue{display:none;min-height:2.6rem;padding:0 1.1rem;border:1px solid var(--linie);border-radius:var(--rund);background:none;color:inherit;font:inherit;cursor:pointer}
+
+/* ---- Der Raum entsteht ---- */
+.bau{height:560vh}
+.buehne{position:sticky;top:var(--kopf-h);height:calc(100vh - var(--kopf-h) - var(--hinweis));height:calc(100svh - var(--kopf-h) - var(--hinweis));overflow:hidden;background:#cfc8bd;color:#fff}
+.stapel,.lage{position:absolute;inset:0;width:100%;height:100%}
+.lage{object-fit:cover;object-position:50% 62%;will-change:opacity}
+.lage:not([data-n="1"]){opacity:0}
+.buehne::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:46%;background:linear-gradient(180deg,rgba(30,24,18,.62),rgba(30,24,18,0));pointer-events:none;opacity:var(--oben,1)}
+.titel{position:absolute;z-index:2;left:var(--rand);right:var(--rand);top:clamp(1.5rem,5vh,3.5rem);opacity:var(--oben,1);translate:0 calc((1 - var(--oben,1)) * -1.5rem)}
+.ort{font-size:.95rem;margin-bottom:.9rem;opacity:.9}
+h1{font-size:clamp(2.2rem,4.6vw,4.5rem);max-width:17ch}
+.weiter-unten{margin-top:1.1rem;font-size:.95rem;opacity:.9}
+.karte{position:absolute;z-index:2;left:var(--rand);bottom:clamp(1.25rem,4vh,2.5rem);width:min(23rem,calc(100% - 2 * var(--rand)));padding:1.25rem 1.4rem 1.4rem;border-radius:var(--rund);background:var(--weiss);color:var(--tinte)}
+.karte.wechsel .k-name,.karte.wechsel .k-satz{animation:rein .5s var(--weich)}
+@keyframes rein{from{opacity:0;translate:0 .7rem}to{opacity:1;translate:0 0}}
+.k-zahl{font-size:.85rem;color:var(--leise);font-variant-numeric:tabular-nums}
+.k-name{font-family:Fraunces,Georgia,serif;font-size:2.1rem;line-height:1.1;margin:.15rem 0 .5rem}
+.k-satz{font-size:.98rem;line-height:1.5;color:var(--leise)}
+.leiter{position:absolute;z-index:2;right:var(--rand);bottom:clamp(1.25rem,4vh,2.5rem);display:grid;gap:.3rem}
+.sprosse{display:flex;align-items:center;gap:.7rem;width:100%;min-height:2.5rem;padding:0 .9rem 0 .45rem;border:0;border-radius:var(--rund);background:rgba(255,253,249,.72);color:var(--tinte);font:inherit;font-size:.92rem;cursor:pointer;transition:background-color .25s}
+.sprosse i{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;border:1px solid var(--linie);font-style:normal;font-size:.8rem;font-variant-numeric:tabular-nums}
+.sprosse b{font-weight:400}
+.sprosse:hover{background:var(--weiss)}
+.sprosse.war i{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.sprosse[aria-current]{background:var(--weiss)}
+.sprosse[aria-current] i{background:var(--rost);border-color:var(--rost);color:#fff}
+.sprosse[aria-current] b{font-weight:600}
+
+/* ---- Hintergrund unten: fünf Materialflächen bauen sich beim Scrollen auf, die Abschnitte liegen als Bögen davor ---- */
+.unten{--bild-h:calc(100vh - var(--kopf-h));position:relative;padding-bottom:clamp(8rem,34vh,20rem);background:#cfcbc4}
+@supports (height:100svh){.unten{--bild-h:calc(100svh - var(--kopf-h))}}
+.grund{position:sticky;z-index:0;top:var(--kopf-h);height:var(--bild-h);margin-bottom:calc(-1 * var(--bild-h));overflow:hidden}
+.g-lage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.g-lage[data-g="1"]{opacity:1}
+.g-lage:not([data-g="1"]){opacity:0}
+.unten > section{position:relative;z-index:1;width:min(88rem,calc(100% - 2 * var(--rand)));margin:clamp(12rem,52vh,30rem) auto 0;border-radius:1rem;background:var(--papier);box-shadow:0 1px 2px rgba(30,24,18,.12),0 18px 40px rgba(30,24,18,.16)}
+.unten > section:first-of-type{margin-top:clamp(7rem,26vh,15rem)}
+.unten > .material,.unten > .anfrage{background:var(--sand)}
+.unten > .preise{padding-top:clamp(4rem,8vw,8rem)}
+@media (max-width:700px){
+  .unten > section{width:calc(100% - 1.5rem);border-radius:.75rem;margin-top:clamp(10rem,44vh,22rem)}
+  .unten > section:first-of-type{margin-top:clamp(6rem,22vh,12rem)}
+  .unten > section > .rand{padding-inline:1.25rem}
+}
+
+/* ---- Zahlen ---- */
+.zahlen{padding:clamp(4rem,8vw,8rem) 0}
+.zahlen-gitter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2.5rem clamp(2rem,6vw,6rem);align-items:start}
+.zahlen h2{margin-bottom:1.25rem}
+.werte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--linie)}
+.werte div{display:grid;gap:.2rem;padding:1.4rem 1rem 1.5rem 0;border-bottom:1px solid var(--linie)}
+.werte dd{font-family:Fraunces,Georgia,serif;font-size:clamp(3rem,5.2vw,5rem);line-height:1;font-variant-numeric:tabular-nums}
+.werte dt{color:var(--leise);font-size:.98rem}
+
+/* ---- Material ---- */
+.material{padding:clamp(4rem,8vw,8rem) 0;background:var(--sand)}
+.m-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem 4rem;align-items:end;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.m-gitter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.m-karte:nth-child(2){margin-top:clamp(0rem,5vw,5rem)}
+.m-karte figure{overflow:hidden}
+.m-bild{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--rund)}
+.m-karte figcaption{padding:1.1rem 0 0}
+.m-karte h3{font-size:1.6rem;margin-bottom:.45rem}
+.m-karte p{color:var(--leise);font-size:.98rem}
+
+/* ---- Ablauf ---- */
+.ablauf{padding:clamp(4rem,8vw,8rem) 0}
+.ablauf-gitter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:2.5rem clamp(2rem,6vw,6rem);align-items:start}
+.schritte{border-top:1px solid var(--linie);counter-reset:s}
+.schritte li{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;gap:.2rem 1rem;align-items:baseline;padding:1.3rem 0;border-bottom:1px solid var(--linie);counter-increment:s}
+.schritte li::before{content:counter(s);grid-row:1 / span 2;font-family:Fraunces,Georgia,serif;font-size:2rem;line-height:1;color:var(--rost)}
+.schritte b{font-family:Fraunces,Georgia,serif;font-size:1.45rem;font-weight:400}
+.schritte span{grid-column:2;color:var(--leise);max-width:34rem}
+.schritte em{grid-column:3;grid-row:1;font-style:normal;font-size:.9rem;color:var(--leise);white-space:nowrap}
+
+/* ---- Preise ---- */
+.preise{padding:0 0 clamp(4rem,8vw,8rem)}
+.preise h2{margin-bottom:clamp(1.75rem,3vw,2.75rem)}
+.p-gitter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.p-karte{display:grid;align-content:start;gap:.4rem;padding:1.6rem 1.6rem 1.8rem;border:1px solid var(--linie);border-radius:var(--rund);background:var(--weiss)}
+.p-karte h3{font-size:1.5rem}
+.p-preis{font-family:Fraunces,Georgia,serif;font-size:clamp(2.2rem,3.4vw,3.2rem);line-height:1.1;font-variant-numeric:tabular-nums;margin-bottom:.4rem}
+.p-karte p:last-child{color:var(--leise);font-size:.98rem}
+.p-karte:last-child{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.p-karte:last-child p:last-child{color:rgba(255,255,255,.75)}
+
+/* ---- Anfrage ---- */
+.anfrage{padding:clamp(4rem,8vw,8rem) 0;background:var(--sand)}
+.anfrage-gitter{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,26rem);gap:2.5rem clamp(2rem,6vw,6rem);align-items:start}
+.anfrage h2{margin-bottom:1.25rem}
+.zettel{display:grid;gap:.45rem;padding:1.6rem;border-radius:var(--rund);background:var(--weiss)}
+.zettel-kopf{font-family:Fraunces,Georgia,serif;font-size:1.6rem;margin-bottom:.4rem}
+.zettel legend,.zettel label{font-size:.9rem;font-weight:500;margin-top:.5rem}
+.groessen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin-top:.45rem}
+.gr{min-height:2.9rem;border:1px solid var(--linie);border-radius:var(--rund);background:none;color:inherit;font:inherit;font-size:.92rem;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.gr[aria-pressed="true"]{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.zettel input{width:100%;min-height:3rem;padding:0 1rem;border:1px solid var(--linie);border-radius:var(--rund);background:var(--papier);font:inherit;color:inherit}
+.zettel .knopf{margin-top:.9rem}
+.meldung{font-size:.92rem;margin-top:.4rem}
+.fehler{color:#9b2c1f}
+
+.fuss{padding:3rem 0 calc(var(--hinweis) + 2rem);background:var(--tinte);color:rgba(255,255,255,.75);font-size:.92rem}
+.fuss-gitter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.5rem 4rem}
+.fuss-marke{font-family:Fraunces,Georgia,serif;font-size:1.4rem;color:#fff;margin-bottom:.3rem}
+.fuss :focus-visible{outline-color:#fff}
+
+@media (max-width:1000px){
+  .nav{display:none;position:absolute;left:0;right:0;top:var(--kopf-h);flex-direction:column;gap:0;padding:.5rem var(--rand) 1rem;background:var(--papier);border-bottom:1px solid var(--linie)}
+  .nav.offen{display:flex}
+  .nav a{padding:.8rem 0;border-bottom:1px solid var(--linie)}
+  .menue{display:inline-flex;align-items:center}
+  .zahlen-gitter,.m-kopf,.ablauf-gitter,.anfrage-gitter,.fuss-gitter{grid-template-columns:1fr}
+  .p-gitter{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .nur-breit{display:none}.nur-schmal{display:inline}
+  .muster-hinweis{font-size:.82rem}
+  .anruf{display:none}
+  .lage{object-position:50% 70%}
+  h1{font-size:2.1rem}
+  .karte{left:.75rem;right:.75rem;bottom:3.6rem;width:auto;padding:1rem 1.1rem 1.1rem}
+  .k-name{font-size:1.7rem}
+  .leiter{left:.75rem;right:.75rem;bottom:.75rem;grid-template-columns:repeat(6,minmax(0,1fr));gap:.25rem}
+  .sprosse{justify-content:center;padding:0;min-height:2.4rem}
+  .sprosse b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .m-gitter{grid-template-columns:1fr}
+  .m-karte:nth-child(2){margin-top:0}
+  .schritte li{grid-template-columns:2.5rem minmax(0,1fr)}
+  .schritte em{grid-column:2;grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

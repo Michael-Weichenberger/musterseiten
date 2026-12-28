@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musterseite Kachelofen- und Kaminbau | MW Webdesign</title>
+<meta name="description" content="Musterseite von MW Webdesign: So könnte die Website eines Kachelofenbauers aussehen, mit einem Ofen, den Sie selbst anheizen. Betrieb und Angaben sind erfunden, alle Bilder sind mit KI erzeugt.">
+<!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+<meta name="robots" content="noindex, follow">
+<!-- Musterseite von MW Webdesign. Herdfeuer und alle Angaben sind erfunden. Alle Bilder sind mit KI erzeugt. -->
+<meta name="theme-color" content="#14110d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+<link rel="preload" href="schrift/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="bilder/stube-kalt.webp" imagesrcset="bilder/stube-kalt-1000.webp 1000w, bilder/stube-kalt.webp 2000w" imagesizes="max(100vw, 178vh)" fetchpriority="high">
+<link rel="stylesheet" href="seite.css?v=1">
+<link rel="stylesheet" href="/muster/vermerk.css?v=20261227b">
+<link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+<script src="/muster/bewegung.js?v=20261228b" defer data-art="vorhang"></script>
+<script src="seite.js?v=1" defer></script>
+</head>
+<body>
+
+<a class="sprung" href="#anfang">Zum Inhalt</a>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+  <p><strong>Musterseite von MW Webdesign.</strong> <span class="nur-breit">Betrieb und Adresse sind erfunden, Bilder mit KI erzeugt.</span><span class="nur-schmal">Erfunden, KI-Bilder.</span></p>
+  <a href="/kostenloser-entwurf/">So eine Seite für Ihren Betrieb</a>
+</aside>
+
+<div class="mw-vermerk" data-seite="kachelofenbau"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<div class="kopf-halter"><header class="kopf" id="kopf">
+  <a class="marke" href="#anfang" aria-label="Herdfeuer, zum Seitenanfang">
+    <svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1c1 6 8 8 8 17a8 8 0 0 1-16 0c0-4 2-6 3-9 1 3 2 4 3 4 0-4 0-8 2-12z"/></svg>
+    Herdfeuer
+  </a>
+  <nav class="menue" aria-label="Abschnitte">
+    <a href="#waerme">Wärme</a>
+    <a href="#oefen">Öfen</a>
+    <a href="#bau">Bau</a>
+    <a href="#betrieb">Betrieb</a>
+  </nav>
+  <a class="knopf klein" href="#kontakt">Ofen besprechen</a>
+</header></div>
+
+<main id="anfang">
+
+<section class="auftakt" id="auftakt" aria-labelledby="titel">
+  <img class="raum r1" src="bilder/stube-kalt.webp" srcset="bilder/stube-kalt-1000.webp 1000w, bilder/stube-kalt.webp 2000w" sizes="max(100vw, 178vh)" fetchpriority="high" width="2000" height="1125" alt="Stube in der Dämmerung mit grünem Kachelofen, das Feuer ist noch aus">
+  <img class="raum r2" src="bilder/stube-feuer.webp" srcset="bilder/stube-feuer-1000.webp 1000w, bilder/stube-feuer.webp 2000w" sizes="max(100vw, 178vh)" width="2000" height="1125" alt="">
+  <i class="russ"></i>
+  <canvas class="funken" id="funken" aria-hidden="true"></canvas>
+  <p class="name" id="name" aria-hidden="true"><svg viewBox="0 0 24 30"><path d="M12 1c1 6 8 8 8 17a8 8 0 0 1-16 0c0-4 2-6 3-9 1 3 2 4 3 4 0-4 0-8 2-12z"/></svg><span class="wort">Herdfeuer</span></p>
+  <div class="auftakt-text">
+    <p class="ort">Kachelofen- und Kaminbau in Dinkelscherben</p>
+    <h1 id="titel">Einmal anheizen, zwölf Stunden warm</h1>
+    <a class="glutknopf" id="glutknopf" href="#waerme">Ofen anheizen</a>
+  </div>
+  <a class="weiter" href="#waerme">So lange hält ein Kachelofen die Wärme</a>
+</section>
+
+<section class="waerme" id="waerme" aria-labelledby="w-titel">
+  <div class="rand kopfzeile">
+    <h2 id="w-titel">Ein Korb Buchenholz reicht bis zum Frühstück</h2>
+    <p>Ein Kachelofen brennt nur kurz. Die Wärme steckt danach in zwei Tonnen Schamotte und Kacheln und kommt über Stunden in die Stube. Heizen Sie ihn an und sehen Sie zu.</p>
+  </div>
+  <div class="ofen rand" id="ofen" data-phase="kalt">
+    <div class="ofen-bilder" id="ofen-bilder">
+      <img class="da" data-p="kalt" src="bilder/stube-kalt-1000.webp" srcset="bilder/stube-kalt-1000.webp 1000w, bilder/stube-kalt.webp 2000w" sizes="(min-width: 900px) 62vw, 100vw" width="2000" height="1125" loading="lazy" alt="Kachelofen in der Dämmerung, Feuerraum dunkel">
+      <img data-p="feuer" src="bilder/stube-feuer-1000.webp" srcset="bilder/stube-feuer-1000.webp 1000w, bilder/stube-feuer.webp 2000w" sizes="(min-width: 900px) 62vw, 100vw" width="2000" height="1125" loading="lazy" alt="Kachelofen mit hell brennendem Feuer hinter der Glastür">
+      <img data-p="glut" src="bilder/stube-glut-1000.webp" srcset="bilder/stube-glut-1000.webp 1000w, bilder/stube-glut.webp 2000w" sizes="(min-width: 900px) 62vw, 100vw" width="2000" height="1125" loading="lazy" alt="Kachelofen bei Nacht, im Feuerraum liegt rote Glut">
+      <img data-p="morgen" src="bilder/stube-morgen-1000.webp" srcset="bilder/stube-morgen-1000.webp 1000w, bilder/stube-morgen.webp 2000w" sizes="(min-width: 900px) 62vw, 100vw" width="2000" height="1125" loading="lazy" alt="Kachelofen im Morgenlicht, das Feuer ist aus, auf der Bank steht eine Tasse">
+      <p class="uhr"><span id="uhr">18:00</span> Uhr</p>
+    </div>
+    <div class="ofen-seite">
+      <p class="phase" id="phase-titel" aria-live="polite">Der Ofen ist kalt</p>
+      <p class="phase-text" id="phase-text">Vier Scheite Buche liegen im Feuerraum. Ein Streichholz genügt.</p>
+      <dl class="werte">
+        <div><dt>Kacheln</dt><dd><span id="kachel-temp">19</span> °C</dd></div>
+        <div><dt>Stube</dt><dd><span id="raum-temp">18</span> °C</dd></div>
+        <div><dt>Holz verbrannt</dt><dd><span id="holz">0</span> kg</dd></div>
+      </dl>
+      <svg class="kurve" viewBox="0 0 300 90" aria-hidden="true"><path class="k-grund" d=""/><path class="k-weg" id="k-weg" d=""/><circle id="k-punkt" r="4" cx="0" cy="80"/></svg>
+      <label class="regler"><span>Stunden nach dem Anheizen: <b id="stunde-zahl">0</b></span>
+        <input type="range" id="stunde" min="0" max="12" step="0.25" value="0"></label>
+      <button class="knopf" type="button" id="anheizen">Anheizen</button>
+    </div>
+  </div>
+</section>
+
+<section class="oefen" id="oefen" aria-labelledby="o-titel">
+  <div class="rand kopfzeile hell">
+    <h2 id="o-titel">Drei Öfen, die wir am häufigsten setzen</h2>
+    <p>Jeder Ofen wird für den Raum gezeichnet, in dem er steht. Die Preise sind Richtwerte mit Aufbau und Abnahme durch den Kaminkehrer.</p>
+  </div>
+  <article class="ofenart rand">
+    <img src="bilder/kachel-1000.webp" srcset="bilder/kachel-1000.webp 1000w, bilder/kachel.webp 1600w" sizes="(min-width: 900px) 48vw, 100vw" width="1600" height="900" loading="lazy" alt="Dunkelgrün glasierte Ofenkacheln mit Relief aus der Nähe">
+    <div>
+      <h3>Der Grundofen mit Bank</h3>
+      <p>Der klassische Kachelofen. Er speichert am längsten und gibt milde Strahlungswärme ab, ohne die Luft auszutrocknen. Die Kacheln brennt eine Hafnerei im Allgäu nach Ihrem Muster.</p>
+      <ul><li>Wärme für 10 bis 14 Stunden</li><li>Aufbau in 8 bis 10 Arbeitstagen</li><li>ab 14.800 €</li></ul>
+    </div>
+  </article>
+  <article class="ofenart rand gedreht">
+    <img src="bilder/heizkamin-1000.webp" srcset="bilder/heizkamin-1000.webp 1000w, bilder/heizkamin.webp 1600w" sizes="(min-width: 900px) 48vw, 100vw" width="1600" height="900" loading="lazy" alt="Verputzter Heizkamin mit großer Glasscheibe in einem hellen Wohnzimmer">
+    <div>
+      <h3>Der Heizkamin mit großer Scheibe</h3>
+      <p>Für alle, die das Feuer sehen wollen. Er wird schnell warm und speichert über einen gemauerten Aufsatz noch vier bis fünf Stunden nach.</p>
+      <ul><li>Wärme für 4 bis 5 Stunden</li><li>Aufbau in 5 bis 6 Arbeitstagen</li><li>ab 9.600 €</li></ul>
+    </div>
+  </article>
+  <article class="ofenart rand">
+    <img src="bilder/herd-1000.webp" srcset="bilder/herd-1000.webp 1000w, bilder/herd.webp 1600w" sizes="(min-width: 900px) 48vw, 100vw" width="1600" height="900" loading="lazy" alt="Gekachelter Küchenherd mit Stahlplatte und Backrohr in einer Wohnküche">
+    <div>
+      <h3>Der Küchenherd zum Kochen und Heizen</h3>
+      <p>Stahlplatte, Backrohr und Wasserschiff, gemauert wie früher und geprüft wie heute. Auf Wunsch heizt er die Bank im Nebenzimmer mit.</p>
+      <ul><li>Kochen ohne Strom</li><li>Aufbau in 6 bis 7 Arbeitstagen</li><li>ab 11.200 €</li></ul>
+    </div>
+  </article>
+</section>
+
+<section class="bau" id="bau" aria-labelledby="b-titel">
+  <div class="rand bau-innen">
+    <div class="bau-text">
+      <h2 id="b-titel">Vom Aufmaß bis zum ersten Feuer vergehen sechs Wochen</h2>
+      <ol class="schritte">
+        <li><b>Aufmaß bei Ihnen.</b> Wir messen den Raum und den Kamin und rechnen aus, wie viel Wärme das Haus braucht.</li>
+        <li><b>Zeichnung und Kacheln.</b> Sie bekommen eine Zeichnung im Maßstab und suchen Glasur und Form in der Werkstatt aus.</li>
+        <li><b>Setzen.</b> Zwei Ofensetzer mauern den Ofen Schicht für Schicht. Der Boden ist abgedeckt, abends ist gekehrt.</li>
+        <li><b>Trocknen und erstes Feuer.</b> Nach drei Wochen Trockenzeit heizen wir gemeinsam an und zeigen Ihnen, wie viel Holz der Ofen will.</li>
+      </ol>
+    </div>
+    <img src="bilder/setzen-1000.webp" srcset="bilder/setzen-1000.webp 1000w, bilder/setzen.webp 1600w" sizes="(min-width: 900px) 44vw, 100vw" width="1600" height="900" loading="lazy" alt="Ofensetzer setzt eine grüne Kachel in den halb fertigen Ofen">
+  </div>
+</section>
+
+<section class="betrieb" id="betrieb" aria-labelledby="m-titel">
+  <div class="rand betrieb-innen">
+    <img src="bilder/meister-1000.webp" srcset="bilder/meister-1000.webp 1000w, bilder/meister.webp 1600w" sizes="(min-width: 900px) 40vw, 100vw" width="1600" height="900" loading="lazy" alt="Ofenbaumeister in der Werkstatt vor einem Regal mit Musterkacheln">
+    <div>
+      <h2 id="m-titel">Seit 1987 setzt die Familie Brandl Öfen im Zusamtal</h2>
+      <p>Korbinian Brandl hat den Betrieb 2014 von seinem Vater übernommen. Er ist Ofen- und Luftheizungsbauermeister und arbeitet mit zwei Gesellen und einem Lehrling.</p>
+      <p>Jeder Ofen, den wir gesetzt haben, steht in unserem Buch. Wer mag, darf vor dem Auftrag bei einem Kunden in der Nähe probesitzen.</p>
+      <p class="zahlen"><span><b>412</b> gesetzte Öfen</span><span><b>4</b> Leute im Betrieb</span><span><b>30 km</b> Umkreis</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt" aria-labelledby="k-titel">
+  <div class="rand kontakt-innen">
+    <div>
+      <h2 id="k-titel">Erzählen Sie uns von Ihrer Stube</h2>
+      <p>Wir rufen innerhalb von zwei Werktagen zurück und kommen zum Aufmaß vorbei. Das Aufmaß kostet nichts.</p>
+      <address>Herdfeuer Kachelofenbau<br>Hafnergasse 6, 86424 Dinkelscherben<br>Telefon <a href="tel:+498292555018">08292 555 018</a><br>Montag bis Freitag, 7 bis 17 Uhr</address>
+    </div>
+    <form class="anfrage" id="anfrage-form" novalidate>
+      <label>Ihr Name<input name="name" type="text" autocomplete="name" required></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+      <label class="breit">Was soll der Ofen können?<select name="ofen"><option>Grundofen mit Bank</option><option>Heizkamin mit Scheibe</option><option>Küchenherd</option><option>Alten Ofen neu setzen</option><option>Weiß ich noch nicht</option></select></label>
+      <label class="breit">Ein paar Sätze zum Raum<textarea name="nachricht" rows="3"></textarea></label>
+      <p class="fehler breit" id="anfrage-fehler" role="alert" hidden>Bitte tragen Sie Namen und Telefonnummer ein.</p>
+      <button class="knopf breit" type="submit">Rückruf anfragen</button>
+      <p class="danke breit" id="anfrage-ok" role="status" tabindex="-1" hidden>Danke. Dies ist eine Musterseite, deshalb wurde nichts gesendet. Bei einem echten Betrieb käme Ihre Anfrage jetzt in der Werkstatt an.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <div class="rand">
+    <p class="fuss-marke">Herdfeuer</p>
+    <p>Kachelofen- und Kaminbau, Hafnergasse 6, 86424 Dinkelscherben. Telefon <a href="tel:+498292555018">08292 555 018</a>.</p>
+    <p>Dies ist eine Musterseite von <a href="/">MW Webdesign</a>. Der Betrieb, die Personen, die Adresse, die Preise und alle Zahlen sind erfunden. Alle Bilder sind mit KI erzeugt. <a href="/#projekte">Weitere Musterseiten</a></p>
+  </div>
+</footer>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="kachelofenbau"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+</body>
+</html>

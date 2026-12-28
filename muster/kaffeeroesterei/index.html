@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musterseite Onlineshop einer Kaffeerösterei | MW Webdesign</title>
+<meta name="description" content="Musterseite von MW Webdesign: So könnte der Onlineshop einer kleinen Kaffeerösterei aussehen, mit Tüten zum Drehen und einem Warenkorb. Betrieb und Angaben sind erfunden, alle Bilder sind mit KI erzeugt.">
+<!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+<meta name="robots" content="noindex, follow">
+<!-- Musterseite von MW Webdesign. Röstgut und alle Angaben sind erfunden. Alle Bilder sind mit KI erzeugt. -->
+<meta name="theme-color" content="#17110c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+<link rel="preload" href="schrift/archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="bilder/roester-1000.webp" imagesrcset="bilder/roester-1000.webp 1000w, bilder/roester.webp 2000w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="seite.css?v=1">
+<link rel="stylesheet" href="/muster/vermerk.css?v=20261227c">
+<link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+<script src="/muster/bewegung.js?v=20261228b" defer data-art="seitlich"></script>
+<script src="seite.js?v=1" defer></script>
+<link rel="preload" as="image" href="/muster/kaffeeroesterei/bilder/tuete-1000.webp">
+<link rel="preload" as="image" href="/muster/kaffeeroesterei/bilder/bohnen-1000.webp">
+</head>
+<body>
+
+<a class="sprung" href="#anfang">Zum Inhalt</a>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+  <p><strong>Musterseite von MW Webdesign.</strong> <span class="nur-breit">Betrieb und Preise sind erfunden, Bilder mit KI erzeugt, hier wird nichts verkauft.</span><span class="nur-schmal">Erfunden, KI-Bilder.</span></p>
+  <a href="/kostenloser-entwurf/">So ein Shop für Ihren Betrieb</a>
+</aside>
+
+<div class="mw-vermerk" data-seite="kaffeeroesterei"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<div class="kopf-halter"><header class="kopf" id="kopf">
+  <a class="marke" href="#anfang" aria-label="Röstgut, zum Seitenanfang">Röstgut</a>
+  <nav class="menue" aria-label="Abschnitte">
+    <a href="#woche">So rösten wir</a>
+    <a href="#regal">Kaffees</a>
+    <a href="#plan">Röstplan</a>
+    <a href="#leute">Über uns</a>
+  </nav>
+  <button class="korb-knopf" id="korb-knopf" type="button" aria-controls="korb" aria-expanded="false">Warenkorb <b id="korb-zahl">0</b></button>
+</header></div>
+
+<main id="anfang">
+
+<section class="auftakt" id="auftakt" aria-labelledby="titel">
+  <img class="szene" id="szene" src="bilder/roester-1000.webp" srcset="bilder/roester-1000.webp 1000w, bilder/roester.webp 2000w" sizes="100vw" width="2000" height="1125" alt="Trommelröster in einer kleinen Rösterei, frisch geröstete Bohnen drehen sich im Kühlsieb">
+  <canvas id="bohnen" aria-hidden="true"></canvas>
+  <p class="name" id="name" aria-hidden="true">Röstgut</p>
+  <div class="auftakt-text rand">
+    <p class="ort">Kaffeerösterei in Augsburg-Lechhausen</p>
+    <h1 id="titel">Am Dienstag geröstet, am Mittwoch in der Post</h1>
+    <p class="vorspann">Sechs Kaffees, jede Woche frisch in kleinen Chargen. Auf jeder Tüte steht der Tag, an dem sie aus der Trommel kam.</p>
+    <p class="knoepfe"><a class="knopf" href="#regal">Kaffee aussuchen</a><a class="textlink" href="#woche">So rösten wir</a></p>
+  </div>
+</section>
+
+<section class="woche" id="woche" aria-label="So läuft eine Woche bei uns">
+  <div class="film" id="film"><div class="stand" id="stand">
+    <div class="bilder" aria-hidden="true">
+      <img data-k="0" src="bilder/trommel-1000.webp" srcset="bilder/trommel-1000.webp 1000w, bilder/trommel.webp 2000w" sizes="100vw" width="2000" height="1125" alt="" loading="lazy">
+      <img data-k="1" src="bilder/verkostung-1000.webp" srcset="bilder/verkostung-1000.webp 1000w, bilder/verkostung.webp 2000w" sizes="100vw" width="2000" height="1125" alt="" loading="lazy">
+      <img data-k="2" src="bilder/packen-1000.webp" srcset="bilder/packen-1000.webp 1000w, bilder/packen.webp 2000w" sizes="100vw" width="2000" height="1125" alt="" loading="lazy">
+    </div>
+    <article class="kapitel" data-k="0">
+      <p class="tag">Dienstag, 6 Uhr</p>
+      <h2>Wir rösten zwölf Kilo auf einmal und keins mehr</h2>
+      <p>Die Trommel fasst zwölf Kilo. Eine Charge dauert vierzehn Minuten, danach kühlen die Bohnen vier Minuten im Sieb.</p>
+    </article>
+    <article class="kapitel" data-k="1">
+      <p class="tag">Dienstag, 14 Uhr</p>
+      <h2>Jede Charge wird verkostet, bevor sie in die Tüte darf</h2>
+      <p>Wir brühen von jeder Röstung drei Schalen auf. Was nicht schmeckt wie beim letzten Mal, geht nicht in den Versand.</p>
+    </article>
+    <article class="kapitel" data-k="2">
+      <p class="tag">Mittwoch, 9 Uhr</p>
+      <h2>Am Mittwoch bringen wir Ihre Bestellung zur Post</h2>
+      <p>Bestellungen bis Montagabend gehen mit der Röstung vom Dienstag raus. Ab 35 Euro zahlen wir den Versand.</p>
+    </article>
+  </div></div>
+</section>
+
+<section class="regal" id="regal" aria-labelledby="r-titel">
+  <div class="rand regal-kopf">
+    <h2 id="r-titel">Nehmen Sie eine Tüte aus dem Regal</h2>
+    <p>Sechs Kaffees, das ganze Jahr dieselben. Wischen oder ziehen Sie, oder nehmen Sie die Pfeile.</p>
+  </div>
+  <div class="buehne" id="buehne" aria-roledescription="Karussell" aria-label="Unsere sechs Kaffees">
+    <div class="ring" id="ring"></div>
+  </div>
+  <div class="rand wahl">
+    <p class="pfeile"><button type="button" id="zurueck" aria-label="Vorheriger Kaffee">←</button><span id="nummer" aria-live="polite">1 von 6</span><button type="button" id="weiter" aria-label="Nächster Kaffee">→</button></p>
+    <div class="blatt" id="blatt" aria-live="polite">
+      <h3 id="k-name">Frühschicht</h3>
+      <p class="art" id="k-art">Espresso, dunkel geröstet</p>
+      <p id="k-text">Brasilien und ein wenig Indien. Schmeckt nach gerösteten Haselnüssen und Kakao, mit dicker Crema.</p>
+      <dl class="angaben">
+        <div><dt>Herkunft</dt><dd id="k-herkunft">Brasilien, Indien</dd></div>
+        <div><dt>Passt für</dt><dd id="k-passt">Siebträger, Herdkanne</dd></div>
+        <div><dt>Geröstet am</dt><dd id="k-datum">Dienstag</dd></div>
+      </dl>
+      <fieldset class="menge"><legend>Menge</legend>
+        <label><input type="radio" name="menge" value="250" checked><span>250 g</span></label>
+        <label><input type="radio" name="menge" value="1000"><span>1 kg</span></label>
+      </fieldset>
+      <fieldset class="menge"><legend>Mahlgrad</legend>
+        <label><input type="radio" name="mahl" value="ganze Bohne" checked><span>Ganze Bohne</span></label>
+        <label><input type="radio" name="mahl" value="für Filter"><span>Filter</span></label>
+        <label><input type="radio" name="mahl" value="für Siebträger"><span>Siebträger</span></label>
+      </fieldset>
+      <p class="kauf"><b id="k-preis">8,90 €</b><button class="knopf" type="button" id="rein">In den Warenkorb</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="plan" id="plan" aria-labelledby="p-titel">
+  <div class="rand">
+    <h2 id="p-titel">Hier sehen Sie, was diese Woche aus der Trommel kommt</h2>
+    <div class="liste" id="liste">
+      <i class="balken" id="balken" aria-hidden="true"></i>
+      <p class="zeile kopfzeile"><span>Kaffee</span><span>Herkunft</span><span>Röstung</span><span>Chargen</span><span>250 g</span></p>
+    </div>
+    <p class="klein">Tippen Sie auf eine Zeile, dann dreht sich das Regal zu diesem Kaffee.</p>
+  </div>
+</section>
+
+<section class="leute" id="leute" aria-labelledby="l-titel">
+  <div class="rand leute-innen">
+    <img src="bilder/leute-1000.webp" srcset="bilder/leute-1000.webp 1000w, bilder/leute.webp 1600w" sizes="(min-width: 900px) 44vw, 100vw" width="1600" height="900" alt="Jonas und Mira Achleitner stehen in ihrer Rösterei neben dem Trommelröster" loading="lazy">
+    <div>
+      <h2 id="l-titel">Wir sind zu zweit und kennen jeden Sack, den wir aufmachen</h2>
+      <p>Jonas Achleitner röstet, Mira Achleitner kauft ein und packt. Angefangen haben wir 2017 mit einem Röster für ein Kilo in einer Garage in Lechhausen.</p>
+      <p>Unseren Rohkaffee kaufen wir bei vier Kooperativen, mit denen wir jedes Jahr neu verhandeln. Was wir dafür zahlen, steht auf jeder Tüte.</p>
+      <ul class="fakten">
+        <li><b>12 kg</b> passen in die Trommel</li>
+        <li><b>6</b> Kaffees, nicht mehr</li>
+        <li><b>2017</b> gegründet</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="kasse" id="kasse" aria-labelledby="ka-titel">
+  <div class="rand kasse-innen">
+    <div>
+      <h2 id="ka-titel">Schreiben Sie uns, wenn Sie für Ihr Büro oder Café bestellen</h2>
+      <p>Ab fünf Kilo im Monat rösten wir für Sie mit und liefern in Augsburg selbst aus. Wir rufen zurück und bringen Proben mit.</p>
+      <address>Röstgut Kaffeerösterei<br>Blücherstraße 41, 86165 Augsburg<br>Telefon <a href="tel:+498215550164">0821 555 01 64</a><br>Ladenverkauf Freitag 10 bis 18 Uhr, Samstag 9 bis 13 Uhr</address>
+    </div>
+    <form class="anfrage" id="anfrage-form" novalidate>
+      <label>Ihr Name<input name="name" type="text" autocomplete="name" required></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+      <label class="breit">Wie viel Kaffee brauchen Sie im Monat?<input name="menge-monat" type="text"></label>
+      <p class="fehler breit" id="anfrage-fehler" role="alert" hidden>Bitte tragen Sie Namen und Telefonnummer ein.</p>
+      <button class="knopf breit" type="submit">Rückruf anfragen</button>
+      <p class="danke breit" id="anfrage-ok" role="status" tabindex="-1" hidden>Danke. Dies ist eine Musterseite, deshalb wurde nichts gesendet. Bei einem echten Betrieb käme Ihre Anfrage jetzt in der Rösterei an.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<aside class="korb" id="korb" aria-label="Warenkorb" hidden>
+  <div class="korb-kopf"><p>Ihr Warenkorb</p><button type="button" id="korb-zu" aria-label="Warenkorb schließen">Schließen</button></div>
+  <ul class="posten" id="posten"></ul>
+  <p class="leer" id="korb-leer">Noch ist nichts im Warenkorb.</p>
+  <div class="versand"><p id="versand-text">Noch 35,00 € bis zum kostenlosen Versand</p><i class="versand-bahn"><i id="versand-stand"></i></i></div>
+  <p class="summe"><span>Summe mit Versand</span><b id="summe">0,00 €</b></p>
+  <button class="knopf" type="button" id="bestellen" disabled>Zur Kasse</button>
+  <p class="korb-ok" id="korb-ok" role="status" tabindex="-1" hidden>Dies ist eine Musterseite, deshalb wird hier nichts bestellt und nichts abgebucht. In einem echten Shop kämen jetzt Adresse und Bezahlung.</p>
+</aside>
+
+<footer class="fuss">
+  <div class="rand">
+    <p class="fuss-marke">Röstgut</p>
+    <p>Kaffeerösterei, Blücherstraße 41, 86165 Augsburg. Telefon <a href="tel:+498215550164">0821 555 01 64</a>.</p>
+    <p>Dies ist eine Musterseite von <a href="/">MW Webdesign</a>. Der Betrieb, die Personen, die Adresse, die Preise und alle Zahlen sind erfunden. Alle Bilder sind mit KI erzeugt. <a href="/#projekte">Weitere Musterseiten</a></p>
+  </div>
+</footer>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="kaffeeroesterei"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+</body>
+</html>

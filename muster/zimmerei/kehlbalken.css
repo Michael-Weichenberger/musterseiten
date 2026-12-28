@@ -1,0 +1,305 @@
+/* Kehlbalken, Zimmerei und Holzbau. Musterseite von MW Webdesign. */
+@font-face{font-family:"Archivo";src:url("schriften/archivo-variable-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+
+:root{
+    --schwarz:#171513;
+    --kohle:#24201c;
+    --fichte:#e8cf9f;
+    --hell:#f5ecd9;
+    --holz:#c9a56a;
+    --rot:#ad4127;
+    --rot-hell:#e9896a;
+    --tinte:#1b1815;
+    --rand:clamp(1.25rem,5vw,5.5rem);
+    --kopf:4.25rem;
+    --hinweis:3.5rem;
+    --ecke:1rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--kopf)}
+html.lebt{scroll-behavior:smooth}
+body{margin:0;padding-bottom:var(--hinweis);background:var(--hell);color:var(--tinte);font-family:"Archivo",system-ui,sans-serif;font-size:1.0625rem;line-height:1.6;font-stretch:100%;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+p{margin:0 0 1rem}
+a{color:inherit}
+h1,h2,h3{margin:0;font-stretch:62%;font-weight:800;line-height:.94;letter-spacing:.004em;text-wrap:balance}
+h2{font-size:clamp(2.7rem,6.4vw,5.6rem)}
+h3{font-size:clamp(1.7rem,2.4vw,2.15rem);font-stretch:66%;font-weight:760;line-height:1}
+:focus-visible{outline:3px solid var(--rot);outline-offset:3px}
+.rand{padding-left:var(--rand);padding-right:var(--rand)}
+.zeile{margin:0 0 1rem;color:var(--rot);font-stretch:78%;font-weight:700;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase}
+.abschnitt-kopf{max-width:52rem;margin-bottom:clamp(2.5rem,5vw,4.5rem)}
+.abschnitt-kopf h2{margin-bottom:1.5rem}
+.abschnitt-kopf p:last-child{max-width:38rem;margin-bottom:0;font-size:1.15rem}
+.lebt-nur{display:none}
+.lebt .lebt-nur{display:block}
+.lebt .ruhig-nur{display:none}
+.nur-schmal{display:none}
+.sprung{position:fixed;z-index:80;left:1rem;top:1rem;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;background:var(--fichte);color:var(--tinte);font-weight:700;transform:translateY(-250%)}
+.sprung:focus{transform:none}
+
+/* Schaltflächen: Balkenkopf mit abgeschrägter Ecke, beim Überfahren schiebt sich ein Zapfen aus Holz hinein */
+.knopf{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:3.35rem;padding:0 2.1rem 0 1.6rem;border:0;border-radius:0;background:var(--rot);color:#fff;font:inherit;font-stretch:82%;font-weight:700;font-size:1.05rem;letter-spacing:.02em;line-height:1.1;text-decoration:none;white-space:nowrap;cursor:pointer;clip-path:polygon(0 0,calc(100% - var(--ecke)) 0,100% var(--ecke),100% 100%,0 100%);transition:color .28s,transform .12s;-webkit-tap-highlight-color:transparent}
+.knopf::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--fichte);clip-path:polygon(0 0,calc(100% - .8rem) 0,calc(100% - .8rem) 30%,100% 30%,100% 70%,calc(100% - .8rem) 70%,calc(100% - .8rem) 100%,0 100%);transform:translateX(-101%);transition:transform .42s cubic-bezier(.2,.75,.2,1),background-color .15s}
+.knopf:hover,.knopf:focus-visible{color:var(--tinte)}
+.knopf:hover::before,.knopf:focus-visible::before{transform:none}
+.knopf:active{transform:translateY(2px)}
+.knopf:active::before{background:var(--holz)}
+.knopf:focus-visible{outline:2px solid currentColor;outline-offset:-7px}
+.knopf.hell{background:var(--hell);color:var(--tinte)}
+.knopf.hell::before{background:var(--rot)}
+.knopf.hell:hover,.knopf.hell:focus-visible{color:#fff}
+.knopf.hell:active::before{background:#8c331d}
+.knopf.dunkel{background:var(--schwarz);color:var(--hell)}
+.knopf.dunkel:hover,.knopf.dunkel:focus-visible{color:var(--tinte)}
+.knopf.klein{min-height:2.75rem;padding:0 1.5rem 0 1.1rem;font-size:1rem;--ecke:.8rem}
+.knopf[disabled]{opacity:.38;cursor:default}
+.knopf[disabled]::before{display:none}
+.knopf[disabled]:hover{color:var(--tinte)}
+.knopf:not(.hell)[disabled]:hover{color:#fff}
+
+/* Kopfzeile */
+.kopf{position:fixed;z-index:50;top:0;left:0;right:0;height:var(--kopf);display:flex;align-items:center;gap:1.5rem;padding:0 var(--rand);color:var(--hell);transition:background-color .3s}
+.kopf.fest{background:var(--schwarz)}
+.kopf :focus-visible{outline-color:var(--fichte)}
+.marke{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;font-stretch:62%;font-weight:800;font-size:1.75rem;letter-spacing:.01em;text-decoration:none}
+.marke svg{width:2.1rem;height:auto;fill:none;stroke:var(--fichte);stroke-width:3.4;stroke-linejoin:miter}
+.menue{display:flex;gap:.25rem;margin-left:auto}
+.menue a{position:relative;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .85rem;font-stretch:85%;font-weight:560;text-decoration:none}
+.menue a::after{content:"";position:absolute;left:.85rem;right:.85rem;bottom:.45rem;height:2px;background:var(--fichte);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.menue a:hover::after,.menue a:focus-visible::after{transform:none}
+
+/* Einstieg */
+.einstieg{position:relative;display:flex;align-items:flex-end;min-height:calc(100vh - var(--hinweis));min-height:calc(100svh - var(--hinweis));overflow:hidden;background:var(--schwarz);color:#fff}
+.einstieg-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.lebt .einstieg-bild{animation:naeher 24s cubic-bezier(.2,.5,.3,1) both}
+@keyframes naeher{from{transform:scale(1)}to{transform:scale(1.1)}}
+.einstieg::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:9rem;background:linear-gradient(to bottom,rgba(15,13,11,.62),rgba(15,13,11,0))}
+.einstieg-text{position:relative;z-index:2;width:100%;padding:0 var(--rand) clamp(1.75rem,5vh,3.5rem)}
+.einstieg-text::before{content:"";position:absolute;z-index:-1;inset:-11rem 0 0;background:linear-gradient(to top,rgba(15,13,11,.95) 0,rgba(15,13,11,.8) 38%,rgba(15,13,11,.38) 70%,rgba(15,13,11,0) 100%)}
+.firstlinie{width:calc(100% + 2*var(--rand));max-width:none;height:clamp(3rem,6.2vw,5.6rem);margin:0 calc(-1*var(--rand)) 1.1rem}
+.firstlinie path{fill:none;stroke:var(--fichte);stroke-width:2;vector-effect:non-scaling-stroke}
+.firstlinie .marken{stroke-width:1;opacity:.75}
+.lebt .firstlinie path{stroke-dasharray:1;stroke-dashoffset:1;animation:zieh 2s .35s cubic-bezier(.55,0,.2,1) forwards}
+.lebt .firstlinie .marken{animation-duration:.9s;animation-delay:1.7s}
+@keyframes zieh{to{stroke-dashoffset:0}}
+.betrieb{margin:0 0 .9rem;color:var(--fichte);font-stretch:80%;font-weight:650;font-size:1.05rem;letter-spacing:.03em}
+h1{max-width:12em;font-size:clamp(3.5rem,11.2vw,11.5rem);line-height:.86;letter-spacing:0}
+.vorspann{max-width:36rem;margin:1.6rem 0 1.8rem;font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.5}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.9rem}
+
+/* Leistungen als Holzliste */
+.leistungen{padding-top:clamp(4.5rem,10vw,9rem);padding-bottom:clamp(4.5rem,10vw,9rem)}
+.holzliste{list-style:none;margin:0;padding:0;counter-reset:holz;border-bottom:2px solid var(--tinte)}
+.holzliste li{counter-increment:holz;display:grid;grid-template-columns:3.5rem minmax(0,5fr) minmax(0,6fr) minmax(0,3fr);gap:.5rem 2rem;align-items:baseline;padding:1.6rem 0 1.5rem;border-top:2px solid var(--tinte)}
+.holzliste li::before{content:counter(holz,decimal-leading-zero);color:var(--rot);font-stretch:62%;font-weight:800;font-size:1.5rem;line-height:1}
+.holzliste h3{font-size:clamp(1.9rem,3.2vw,2.9rem)}
+.holzliste p{margin:0}
+.holzliste .mass{justify-self:end;padding-left:.8rem;border-left:3px solid var(--rot);font-stretch:75%;font-weight:700;line-height:1.25}
+
+/* Kernstück: Ein Dachstuhl entsteht */
+.stuhl{background:var(--schwarz);color:var(--hell);overflow-x:clip}
+.stuhl .zeile{color:var(--rot-hell)}
+.stuhl :focus-visible{outline-color:var(--fichte)}
+.stuhl .abschnitt-kopf{margin-bottom:2rem}
+.stuhl .abschnitt-kopf p:last-child{font-size:1.05rem}
+.buehne{padding:clamp(4.5rem,9vw,8rem) var(--rand) clamp(4rem,8vw,7rem)}
+.zeichnung{position:relative;max-width:70rem;margin:0 auto 3rem}
+.zeichnung{aspect-ratio:16/9;overflow:hidden;background:#221f1b}
+.zeichnung .stand{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.schritte{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem 3rem;margin:0;padding:0}
+.schritt .nr{margin:0 0 .5rem;color:var(--rot-hell);font-stretch:78%;font-weight:700;font-size:.9rem;letter-spacing:.06em}
+.schritt h3{margin-bottom:.7rem;color:var(--fichte);font-size:clamp(2rem,3vw,2.8rem)}
+.schritt p:last-child{margin:0;max-width:34rem}
+.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:3rem}
+.fotos figure{position:relative;margin:0;overflow:hidden;background:var(--kohle)}
+.fotos img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.lebt .fotos img{height:100%}
+.fotos figcaption{padding:.55rem .7rem .6rem;font-size:.86rem;line-height:1.3}
+.lebt .fotos figcaption{position:absolute;left:0;bottom:0;max-width:92%;padding:.45rem .7rem .4rem;background:var(--schwarz)}
+.steuer,.lauf{display:none}
+
+.lebt .bahn{height:380vh}
+.lebt .buehne{position:sticky;top:var(--kopf);display:grid;grid-template-columns:minmax(0,2fr) minmax(19rem,1fr);gap:clamp(1.5rem,3vw,3.5rem);align-items:center;height:calc(100vh - var(--kopf) - var(--hinweis));height:calc(100svh - var(--kopf) - var(--hinweis));padding-top:1.25rem;padding-bottom:1.25rem}
+.lebt .links{display:flex;flex-direction:column;justify-content:center;gap:clamp(.5rem,2vh,1.5rem);height:100%;min-height:0}
+.lebt .stuhl .abschnitt-kopf{margin:0}
+.lebt .stuhl h2{margin-bottom:.9rem;font-size:clamp(2.3rem,4.6vw,4.4rem)}
+.lebt .zeichnung{width:100%;max-width:none;margin:0}
+.lebt .zeichnung .stand[data-s]{opacity:0;transition:opacity .8s}
+.lebt .zeichnung .stand.an{opacity:1}
+.lebt .zeichnung{flex:0 1 auto;max-height:100%}
+.lebt .seite{display:flex;flex-direction:column;justify-content:center;gap:1.1rem;height:100%;max-height:43rem;min-height:0}
+.lebt .lauf{display:flex;gap:.3rem}
+.lauf span{flex:1;height:.3rem;background:#3b352e;transition:background-color .3s}
+.lauf .voll{background:var(--fichte)}
+.lauf .jetzt{background:var(--rot-hell)}
+.lebt .schritte{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.lebt .schritt{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(.8rem);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.lebt .schritt.aktiv{opacity:1;visibility:visible;transform:none;transition:opacity .45s .15s,transform .45s .15s,visibility 0s}
+.lebt .fotos{flex:1 1 0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;min-height:6rem;max-height:17rem;margin:0}
+.lebt .fotos figure{grid-area:1/1;height:100%;opacity:0;transition:opacity .7s}
+.lebt .fotos figure.zeigt{opacity:1;z-index:1}
+.lebt .fotos img{aspect-ratio:auto;transform:scale(1.06);transition:transform 2.4s cubic-bezier(.2,.6,.2,1)}
+.lebt .fotos .zeigt img{transform:none}
+.lebt .steuer{display:flex;gap:.8rem}
+.lebt .baum{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .25s}
+.lebt .baum.an{transform:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1) .15s}
+
+/* Arbeiten */
+.arbeiten{padding-top:clamp(4.5rem,10vw,9rem);padding-bottom:clamp(4.5rem,10vw,9rem)}
+.werke{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3rem,6vw,6rem) 2rem}
+.werk{margin:0}
+.w-a{grid-column:1/8}
+.w-b{grid-column:9/13;margin-top:clamp(3rem,9vw,9rem)}
+.w-c{grid-column:2/7}
+.w-d{grid-column:7/13;margin-top:clamp(-6rem,-5vw,-2rem)}
+.rahmen{position:relative;overflow:hidden;aspect-ratio:4/3;background:#dcc9a2}
+.rahmen.hoch{aspect-ratio:3/4}
+.rahmen img{width:100%;height:100%;object-fit:cover}
+.rahmen .zug{width:100%;height:100%}
+.lebt .zug{transform:translate3d(0,var(--zug,0px),0) scale(1.14);will-change:transform}
+.lebt .auf{clip-path:inset(0 100% 0 0);transition:clip-path 1.15s cubic-bezier(.65,0,.2,1)}
+.lebt .w-b .auf,.lebt .w-d .auf{clip-path:inset(100% 0 0 0)}
+.lebt .auf.da{clip-path:inset(0)}
+.werk figcaption{margin-top:1rem;max-width:30rem;padding-left:.9rem;border-left:3px solid var(--rot)}
+.werk figcaption strong{display:block;margin-bottom:.2rem;font-stretch:66%;font-weight:760;font-size:1.6rem;line-height:1.05}
+
+/* Altbau */
+.altbau{background:var(--fichte);padding:clamp(4.5rem,10vw,9rem) 0}
+.altbau-innen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.altbau-bild{margin:0}
+.altbau-bild .zug{position:relative}
+.masse{position:absolute;inset:0;width:100%;height:100%}
+.masse path{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:1}
+.masse circle{fill:none;stroke:#fff;stroke-width:3}
+.masse rect{fill:var(--schwarz)}
+.masse text{fill:var(--hell);font-size:27px;font-stretch:74%;font-weight:700}
+.masse .fein{font-size:23px;font-weight:400}
+.lebt .masse path{stroke-dashoffset:1}
+.lebt .masse circle,.lebt .masse .schild{opacity:0}
+.lebt .da .masse path{stroke-dashoffset:0;transition:stroke-dashoffset .8s 1s}
+.lebt .da .masse circle{opacity:1;transition:opacity .4s .9s}
+.lebt .da .masse .schild{opacity:1;transition:opacity .5s 1.6s}
+.altbau-text h2{margin-bottom:1.6rem;font-size:clamp(2.5rem,5.2vw,4.6rem)}
+.altbau-text>p{max-width:36rem}
+.befund{margin:2rem 0 2.2rem;border-bottom:2px solid var(--tinte)}
+.befund div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-top:2px solid var(--tinte)}
+.befund dt{font-stretch:66%;font-weight:760;font-size:1.5rem;line-height:1.1}
+.befund dd{margin:0}
+
+/* Ablauf */
+.ablauf{padding-top:clamp(4.5rem,10vw,9rem);padding-bottom:clamp(4.5rem,10vw,9rem)}
+.riegel{width:100%;height:2.1rem}
+.riegel path{fill:var(--fichte);stroke:var(--tinte);stroke-width:2;vector-effect:non-scaling-stroke}
+.riegel .kerben{fill:none}
+.stationen{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin:1.5rem 0 0;padding:0}
+.stationen li{padding-right:1rem}
+.ziffer{margin:0 0 .6rem;color:var(--rot);font-stretch:62%;font-weight:800;font-size:clamp(4rem,7vw,6.5rem);line-height:.85}
+.stationen h3{margin-bottom:.7rem}
+.stationen p:last-child{margin:0}
+
+/* Betrieb */
+.betrieb-teil{background:var(--schwarz);color:var(--hell);padding:clamp(4.5rem,10vw,9rem) 0}
+.betrieb-teil .zeile{color:var(--rot-hell)}
+.betrieb-innen{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2.5rem,6vw,6rem);align-items:start}
+.betrieb-text h2{margin-bottom:1.6rem;font-size:clamp(2.5rem,5.2vw,4.6rem)}
+.betrieb-text p{max-width:36rem}
+.zahlen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2rem 2rem;margin:0}
+.zahlen div{padding-top:.9rem;border-top:2px solid var(--holz)}
+.zahlen dt{color:var(--fichte);font-stretch:62%;font-weight:800;font-size:clamp(3rem,5.4vw,4.8rem);line-height:.9}
+.zahlen dd{margin:.5rem 0 0;max-width:15rem}
+
+/* Kontakt */
+.kontakt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2.5rem,6vw,6rem);padding-top:clamp(4.5rem,10vw,9rem);padding-bottom:clamp(4.5rem,10vw,9rem)}
+.kontakt-text h2{margin-bottom:1.6rem;font-size:clamp(2.5rem,5.2vw,4.6rem)}
+.kontakt-text p{max-width:32rem}
+address{margin-top:2rem;padding-left:1rem;border-left:3px solid var(--rot);font-style:normal;line-height:1.75}
+.anfrage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem 1.5rem;align-content:start}
+.breit{grid-column:1/-1}
+.feld label{display:block;margin-bottom:.35rem;font-stretch:80%;font-weight:700}
+.feld input,.feld select,.feld textarea{display:block;width:100%;min-height:3.2rem;padding:.7rem .9rem;border:0;border-bottom:3px solid var(--tinte);border-radius:0;background:#fffaf0;color:var(--tinte);font:inherit}
+.feld textarea{resize:vertical}
+.feld input:focus-visible,.feld select:focus-visible,.feld textarea:focus-visible{outline:3px solid var(--rot);outline-offset:0}
+.fehler,.danke{margin:0;padding:.9rem 1.1rem;border-left:4px solid var(--rot);background:#fffaf0}
+.fehler{color:#8c2f18;font-weight:650}
+.danke{border-color:var(--tinte);font-weight:560}
+
+/* Fuß */
+.fuss{background:var(--kohle);color:#d9cfbd;padding:3rem 0 3.5rem}
+.fuss-marke{margin:0 0 1rem;color:var(--hell);font-stretch:62%;font-weight:800;font-size:2.4rem;line-height:1}
+.fuss p{max-width:46rem}
+.fuss p:last-child{margin:0}
+
+/* Hinweis zur Musterseite */
+.muster-hinweis{position:fixed;z-index:60;inset:auto 0 0;height:var(--hinweis);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 .4rem 0 var(--rand);border-top:1px solid #3b352e;background:var(--schwarz);color:#fff;font-size:.92rem}
+.muster-hinweis p{margin:0;line-height:1.25}
+.muster-hinweis a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.1rem;background:var(--fichte);color:var(--tinte);font-weight:650;text-decoration:none;white-space:nowrap}
+.muster-hinweis a:hover{background:var(--hell)}
+.muster-hinweis :focus-visible{outline-color:#fff}
+
+@media (max-width:1100px){
+    .menue{display:none}
+    .kopf .knopf{margin-left:auto}
+    .holzliste li{grid-template-columns:3rem minmax(0,1fr) minmax(0,1.2fr)}
+    .holzliste .mass{grid-column:2/-1;justify-self:start;margin-top:.4rem}
+}
+@media (max-width:900px){
+    .schritte{grid-template-columns:minmax(0,1fr)}
+    .fotos{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .lebt .buehne{display:flex;flex-direction:column;align-items:stretch;gap:.6rem;padding-top:.5rem;padding-bottom:.8rem}
+    .lebt .links{flex:none;display:block;height:auto}
+    .lebt .stuhl .zeile,.lebt .stuhl .abschnitt-kopf p{display:none}
+    .lebt .stuhl h2{margin:0;font-size:2rem}
+    .lebt .seite{flex:1 1 0;justify-content:flex-start;gap:.7rem;height:auto;max-height:none}
+    .lebt .fotos{max-height:none;min-height:4.5rem}
+    .lebt .steuer .knopf{flex:1}
+    .schritt h3{margin-bottom:.4rem}
+    .schritt .nr{margin-bottom:.3rem}
+    .werke{display:block}
+    .werk{margin:0 0 3rem}
+    .werk:last-child{margin-bottom:0}
+    .altbau-innen,.betrieb-innen,.kontakt{grid-template-columns:minmax(0,1fr)}
+    .altbau-bild{max-width:30rem}
+    .stationen{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+    :root{--kopf:3.75rem}
+    .zeichnung{aspect-ratio:1}
+    .lebt .fotos{display:none}
+    .lebt .zeichnung{height:40svh}
+    .lebt .zeichnung{aspect-ratio:auto}
+    body{font-size:1rem}
+    h1{font-size:clamp(3.3rem,16.5vw,5rem)}
+    h1 br{display:none}
+    .firstlinie{margin-bottom:.5rem}
+    .vorspann{margin:1rem 0 1.2rem}
+    .einstieg-text{padding-bottom:1.2rem}
+    .marke{font-size:1.5rem}
+    .knoepfe .knopf{flex:1 1 100%}
+    .holzliste li{grid-template-columns:2.4rem minmax(0,1fr);gap:.5rem .8rem}
+    .holzliste li p{grid-column:2}
+    .holzliste .mass{grid-column:2}
+    .fotos{grid-template-columns:minmax(0,1fr)}
+    .lebt .schritt p:last-child{font-size:.95rem;line-height:1.45}
+    .lebt .fotos figcaption{font-size:.78rem;padding:.3rem .5rem}
+    .befund div{grid-template-columns:minmax(0,1fr);gap:.3rem}
+    .stationen{grid-template-columns:minmax(0,1fr)}
+    .riegel{display:none}
+    .zahlen{gap:1.6rem 1.2rem}
+    .anfrage{grid-template-columns:minmax(0,1fr)}
+    .anfrage .knopf{width:100%}
+    .nur-breit{display:none}
+    .nur-schmal{display:inline}
+    .muster-hinweis{padding-left:1rem;font-size:.82rem}
+    .muster-hinweis a{font-size:.85rem;white-space:normal;line-height:1.15;max-width:10.5rem;text-align:center}
+}
+@media (max-height:740px) and (min-width:901px){
+    .lebt .schritt p:last-child{font-size:.98rem;line-height:1.45}
+    .lebt .fotos{min-height:4rem}
+    .lebt .stuhl .abschnitt-kopf p{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+    html,html.lebt{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+}

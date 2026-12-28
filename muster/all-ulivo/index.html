@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Trattoria | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website einer Trattoria aussehen. Besucher wählen, wie groß der Hunger ist, und der Tisch deckt sich mit Preisen. Betrieb und Zahlen sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#f3eee2">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="schrift/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="seite.css?v=20261227">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="vorhang"></script>
+    <script src="seite.js?v=20261227" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<div class="mw-vermerk" data-seite="all-ulivo"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<header class="kopf" id="anfang">
+    <a class="marke" href="#anfang">All’Ulivo</a>
+    <nav class="menue" id="menue" aria-label="Hauptnavigation"><a href="#hunger">Hunger</a><a href="#karte">Karte</a><a href="#hof">Der Hof</a><a href="#platz">Reservieren</a></nav>
+    <button class="menue-knopf" id="menue-knopf" type="button" aria-controls="menue" aria-expanded="false">Menü</button>
+</header>
+<main id="inhalt">
+    <section class="frage rahmen" id="hunger">
+        <h1>Wie groß ist der Hunger heute?</h1>
+        <p>Sagen Sie es dem Tisch, er deckt sich danach. Darunter steht, was es kostet.</p>
+    </section>
+    <figure class="tisch" id="tisch" data-zustand="klein">
+        <picture><source media="(max-width:760px)" srcset="bilder/hunger-1-handy.webp"><img class="da" src="bilder/hunger-1.webp" alt="Leinentisch von oben im Schatten eines Olivenzweigs, darauf Espresso, Oliven und Brot" width="2000" height="1125" fetchpriority="high"></picture>
+    </figure>
+    <div class="hunger rahmen" role="radiogroup" aria-label="Wie groß ist der Hunger?">
+        <label><input type="radio" name="hunger" value="klein" checked><strong>Nur auf einen Kaffee</strong><span>Espresso, ein paar Oliven und Brot</span></label><label><input type="radio" name="hunger" value="mittel"><strong>Ein Teller und ein Glas</strong><span>Pasta, Salat und ein Glas Wein</span></label><label><input type="radio" name="hunger" value="gross"><strong>Der ganze Tisch</strong><span>Für vier, die sich alles teilen</span></label>
+    </div>
+    <section class="gedeck rahmen" aria-live="polite">
+        <h2>Das steht dann auf dem Tisch</h2>
+        <div><div class="satz" data-hunger="klein"><ul><li><span>Espresso</span><span>2,40 €</span></li><li><span>Oliven aus Apulien</span><span>4,50 €</span></li><li><span>Brot mit Olivenöl</span><span>3,90 €</span></li></ul><p class="zusammen"><span>Zusammen 10,80 €</span><a class="knopf" href="#platz">Dafür einen Tisch reservieren</a></p></div><div class="satz" data-hunger="mittel" hidden><ul><li><span>Tagliatelle al ragù</span><span>14,90 €</span></li><li><span>Insalata mista</span><span>6,50 €</span></li><li><span>Glas Verdicchio</span><span>6,80 €</span></li></ul><p class="zusammen"><span>Zusammen 28,20 €</span><a class="knopf" href="#platz">Dafür einen Tisch reservieren</a></p></div><div class="satz" data-hunger="gross" hidden><ul><li><span>Pizza Margherita</span><span>12,90 €</span></li><li><span>Tagliatelle al ragù</span><span>14,90 €</span></li><li><span>Prosciutto e burrata</span><span>16,90 €</span></li><li><span>Melanzane alla griglia</span><span>9,80 €</span></li><li><span>Insalata mista</span><span>6,50 €</span></li><li><span>Tiramisù</span><span>7,90 €</span></li><li><span>Karaffe Verdicchio, 0,5 l</span><span>19,00 €</span></li></ul><p class="zusammen"><span>Zusammen 87,90 €, das sind rund 22 € pro Person</span><a class="knopf" href="#platz">Dafür einen Tisch reservieren</a></p></div></div>
+    </section>
+    <section class="karte" id="karte">
+        <div class="rahmen">
+            <h2>Die ganze Karte passt auf eine Seite</h2>
+            <div class="gaenge"><div class="gang"><h3>Antipasti</h3><dl><div><dt>Oliven aus Apulien<span>4,50 €</span></dt><dd>mit Zitrone und Thymian</dd></div><div><dt>Prosciutto e burrata<span>16,90 €</span></dt><dd>San Daniele, Burrata und Basilikum</dd></div><div><dt>Melanzane alla griglia<span>9,80 €</span></dt><dd>gegrillte Aubergine mit Minze</dd></div><div><dt>Insalata mista<span>6,50 €</span></dt><dd>Blattsalat mit Rotweinessig</dd></div></dl></div><div class="gang"><h3>Pasta</h3><dl><div><dt>Tagliatelle al ragù<span>14,90 €</span></dt><dd>sechs Stunden geschmort</dd></div><div><dt>Pappardelle mit Aubergine<span>15,90 €</span></dt><dd>Ricotta salata und Tomate</dd></div><div><dt>Gnocchi mit Burrata<span>16,90 €</span></dt><dd>Prosciutto und Salbeibutter</dd></div><div><dt>Safranrisotto<span>19,90 €</span></dt><dd>mit gebratenen Jakobsmuscheln</dd></div></dl></div><div class="gang"><h3>Pizza</h3><dl><div><dt>Margherita<span>12,90 €</span></dt><dd>Fior di latte und Basilikum</dd></div><div><dt>Salsiccia<span>14,90 €</span></dt><dd>Fenchelwurst und Friarielli</dd></div><div><dt>Bianca<span>13,90 €</span></dt><dd>Ricotta, Zitrone und Rucola</dd></div></dl></div><div class="gang"><h3>Dolci und Caffè</h3><dl><div><dt>Tiramisù<span>7,90 €</span></dt><dd>jeden Morgen frisch angesetzt</dd></div><div><dt>Panna cotta<span>6,90 €</span></dt><dd>mit Amarenakirschen</dd></div><div><dt>Espresso<span>2,40 €</span></dt><dd>Röstung aus Neapel</dd></div><div><dt>Affogato<span>5,40 €</span></dt><dd>Vanilleeis im Espresso</dd></div></dl></div></div>
+        </div>
+    </section>
+    <section class="hof rahmen" id="hof">
+        <img src="bilder/hof.webp" srcset="bilder/hof-klein.webp 900w, bilder/hof.webp 1800w" sizes="(max-width:1000px) 100vw, 56vw" alt="Innenhof mit altem Olivenbaum im Terrakottatopf, gedeckten Tischen und grünen Fensterläden" width="1800" height="1011" loading="lazy">
+        <div>
+            <h2>Mittags sitzt man im Hof unter dem Olivenbaum</h2>
+            <p>Sechs Tische draußen, acht drinnen. Bei Regen rücken wir zusammen.</p>
+            <dl class="zeiten"><div><dt>Dienstag bis Samstag</dt><dd>11:30 bis 14:30 Uhr<br>17:30 bis 22:00 Uhr</dd></div><div><dt>Sonntag</dt><dd>11:30 bis 15:00 Uhr</dd></div><div><dt>Montag</dt><dd>Ruhetag</dd></div></dl>
+        </div>
+    </section>
+    <section class="hand rahmen">
+        <img src="bilder/pasta-hand.webp" srcset="bilder/pasta-hand-klein.webp 900w, bilder/pasta-hand.webp 1800w" sizes="(max-width:1000px) 100vw, 56vw" alt="Bemehlte Hände schneiden Nudelteig mit dem Teigrad, daneben liegen Nester aus Tagliatelle" width="1800" height="1011" loading="lazy">
+        <div><h2>Die Pasta machen wir jeden Morgen von Hand</h2><p>Mehl, Eier und Zeit. Wenn die Nester aus sind, steht das Gericht für den Tag nicht mehr auf der Tafel.</p></div>
+    </section>
+    <section class="platz rahmen" id="platz">
+        <div><h2>Reservieren Sie Ihren Tisch</h2><p>Wir bestätigen am selben Tag per Telefon.</p><address>All’Ulivo<br>Beispielgasse 12, 86150 Augsburg<br>Telefon 0821 / 000 00 00</address></div>
+        <form class="anfrage" id="anfrage-form">
+            <label class="halb">Tag<input name="tag" type="date" required></label>
+            <label class="halb">Uhrzeit<select name="zeit"><option>12:00</option><option>13:00</option><option>18:00</option><option>19:00</option><option>20:00</option></select></label>
+            <label class="halb">Personen<select name="personen"><option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            <label class="halb">Name<input name="name" autocomplete="name" required></label>
+            <label class="halb">Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+            <button class="knopf" type="submit">Tisch reservieren</button>
+            <p class="ok" id="anfrage-ok" tabindex="-1" hidden>Das ist eine Musterseite. Es wurde nichts gesendet und nichts gespeichert.</p>
+        </form>
+    </section>
+    <section class="mw rahmen" id="mw">
+        <h2>Das All’Ulivo gibt es nicht</h2>
+        <p>Diese Seite ist ein Muster von MW Webdesign aus Langweid am Lech. Betrieb, Telefonnummer und Zahlen sind erfunden, alle Fotos sind mit KI erzeugt. Für Ihren Betrieb kommen Ihre Bilder, Ihre Leute und Ihre Preise hinein.</p>
+        <p class="mw-links"><a class="knopf" href="/kostenloser-entwurf/">Entwurf für Ihren Betrieb anfordern</a> <a href="/#projekte">Weitere Musterseiten</a></p>
+    </section>
+</main>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="all-ulivo"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span>Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span></p>
+    <a href="#mw">So eine Seite für Ihren Betrieb</a>
+</aside>
+</body>
+</html>

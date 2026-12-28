@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Fitnessstudio | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website eines Fitnessstudios aussehen, geordnet wie eine Trainingseinheit und mit einer Langhantel, die Sie selbst beladen. Studio und Angaben sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <!-- Musterseite von MW Webdesign. Eisenhof und alle Angaben sind erfunden. Alle Fotos sind mit KI erzeugt. -->
+    <meta name="theme-color" content="#111210">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="eisenhof.css?v=20261215a">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="hart"></script>
+    <script src="../fotoserie.js?v=20261215a" defer></script>
+    <script src="eisenhof.js?v=20261215a" defer></script>
+</head>
+<body>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span class="nur-breit">Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span><span class="nur-schmal">Erfunden, KI-Bilder.</span></p>
+    <a href="/kostenloser-entwurf/">So eine Seite für Ihren Betrieb</a>
+</aside>
+
+<div class="mw-vermerk" data-seite="fitnessstudio"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<header class="kopf" id="kopf">
+    <a class="marke" href="#anfang" aria-label="Eisenhof, zum Seitenanfang">
+        <svg viewBox="0 0 40 20" aria-hidden="true"><path d="M0 9h40v2H0zM6 2h4v16H6zM11 5h3v10h-3zM30 2h4v16h-4zM26 5h3v10h-3z" fill="currentColor"/></svg>
+        <span>Eisenhof</span>
+    </a>
+    <nav class="menue" id="menue" aria-label="Ablauf der Einheit">
+        <a href="#aufwaermen">Aufwärmen</a>
+        <a href="#satz-1">Kursplan</a>
+        <a href="#satz-2">Trainer</a>
+        <a href="#satz-3">Mitgliedschaft</a>
+        <a href="#cooldown">Probetraining</a>
+    </nav>
+    <a class="ruf" href="#cooldown" data-demo>0821 / 000 00 00</a>
+</header>
+
+<main id="anfang">
+
+    <!-- Die Hantel liegt oben quer und bleibt beim Lesen stehen. Der Trainingsplan läuft darunter durch. -->
+    <div class="einheit">
+        <div class="buehne" id="buehne">
+            <section class="auftakt" aria-labelledby="titel">
+                <h1 id="titel">Laden Sie auf.</h1>
+                <div class="auftakt-text">
+                    <p class="betrieb">Eisenhof, Kraft- und Kursstudio im Hinterhof, Augsburg-Oberhausen</p>
+                    <p class="vorspann">Höchstens 25 Leute gleichzeitig auf 450 m². Beim ersten Mal zeigt Ihnen ein Trainer jedes Gerät und schreibt Ihnen einen Plan auf Papier.</p>
+                    <div class="knoepfe">
+                        <a class="knopf" href="#cooldown">Probetraining buchen</a>
+                        <a class="knopf knopf-linie" href="#satz-1">Kursplan</a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="flaeche" id="flaeche">
+                <canvas id="hantel" aria-hidden="true"></canvas>
+                <img class="ersatz" src="bilder/hantel-rack.webp" width="1600" height="1067" alt="Langhantel mit Scheiben auf einer Ablage, daneben Kurzhanteln im Streiflicht">
+                <p class="schild" id="schild-stange" aria-hidden="true">Stange 20 kg</p>
+                <p class="schild" id="schild-seite" aria-hidden="true">je Seite 20 kg</p>
+            </div>
+
+            <div class="leiste" id="leiste" role="group" aria-label="Hantel beladen">
+                <div class="zaehlwerk" id="zaehlwerk" aria-hidden="true">
+                    <span class="rolle"><i>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</i></span><span class="rolle"><i>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</i></span><span class="rolle"><i>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</i></span>
+                    <span class="einheit-kg">kg</span>
+                </div>
+                <p class="aufteilung" id="aufteilung">Stange 20 kg + 2 × 20 kg</p>
+                <p class="ansage" id="ansage" role="status">Gesamtgewicht 60 Kilogramm</p>
+                <div class="lade">
+                    <span class="lade-wort" aria-hidden="true">Scheibe je Seite</span>
+                    <button type="button" data-lade="2.5" aria-label="2,5 Kilogramm je Seite aufladen">+2,5</button>
+                    <button type="button" data-lade="5" aria-label="5 Kilogramm je Seite aufladen">+5</button>
+                    <button type="button" data-lade="10" aria-label="10 Kilogramm je Seite aufladen">+10</button>
+                    <button type="button" data-lade="20" aria-label="20 Kilogramm je Seite aufladen">+20</button>
+                    <button type="button" class="ab" id="abladen" aria-label="Äußerste Scheibe abladen">abladen</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="satz" id="aufwaermen" aria-labelledby="aufwaermen-titel">
+            <div class="innen">
+                <div class="satz-kopf">
+                    <span class="haken" aria-hidden="true"></span>
+                    <h2 id="aufwaermen-titel">Aufwärmen</h2>
+                    <p>Das Studio in vier Sätzen. Oben liegt eine Hantel: Laden Sie Scheiben auf und sehen Sie, was zusammenkommt.</p>
+                </div>
+                <div class="warm">
+                    <div class="warm-text">
+                        <p class="gross">Der Eisenhof ist eine Halle im Hinterhof, kein Labyrinth aus Etagen. Von jeder Hantelbank sehen Sie die Theke, und dort sitzt immer jemand vom Team.</p>
+                        <p>Sie trainieren an zwei Racks, auf einer Plattform zum Kreuzheben, an Kraftstationen und am Kabelzug. Kurse laufen im Nebenraum, damit auf der Fläche Ruhe bleibt.</p>
+                        <dl class="daten">
+                            <div><dt>Fläche</dt><dd>450 m²</dd></div>
+                            <div><dt>Gleichzeitig im Studio</dt><dd>höchstens 25 Leute</dd></div>
+                            <div><dt>Kurzhanteln</dt><dd>1 bis 40 kg</dd></div>
+                            <div><dt>Kursraum</dt><dd>12 Räder, 12 Matten</dd></div>
+                        </dl>
+                    </div>
+                    <div class="zeiten">
+                        <h3>Geöffnet</h3>
+                        <dl>
+                            <div><dt>Montag bis Freitag</dt><dd>6–23</dd></div>
+                            <div><dt>Samstag und Sonntag</dt><dd>8–20</dd></div>
+                            <div><dt>Trainer auf der Fläche</dt><dd>15–21</dd></div>
+                        </dl>
+                        <p class="klein">Uhrzeiten als Beispiel. An Feiertagen gelten die Zeiten vom Sonntag.</p>
+                    </div>
+                    <img class="warm-bild" src="bilder/kniebeuge.webp" srcset="bilder/kniebeuge-klein.webp 900w, bilder/kniebeuge.webp 1800w" sizes="100vw" width="1800" height="1011" loading="lazy" alt="Frau mit Langhantel auf den Schultern am Rack, ein Trainer steht daneben">
+                </div>
+            </div>
+        </section>
+
+        <section class="satz" id="satz-1" aria-labelledby="satz-1-titel">
+            <div class="innen">
+                <div class="satz-kopf">
+                    <span class="haken" aria-hidden="true"></span>
+                    <h2 id="satz-1-titel">Satz 1<br>Kursplan</h2>
+                    <p>Höchstens 12 Plätze je Kurs, alle Kurse sind im Beitrag enthalten. Anmelden an der Theke oder am Telefon. Kurse und Zeiten sind Beispiele.</p>
+                </div>
+                <img class="warm-bild kurs-bild" src="bilder/raeder.webp" srcset="bilder/raeder-klein.webp 900w, bilder/raeder.webp 1800w" sizes="100vw" width="1800" height="1011" loading="lazy" alt="Leerer Kursraum mit einer Reihe Spinningräder vor einer Ziegelwand">
+                <div class="tagwahl" id="tagwahl" role="group" aria-label="Wochentag wählen">
+                    <button type="button" aria-pressed="true" aria-label="Montag">Mo</button>
+                    <button type="button" aria-pressed="false" aria-label="Dienstag">Di</button>
+                    <button type="button" aria-pressed="false" aria-label="Mittwoch">Mi</button>
+                    <button type="button" aria-pressed="false" aria-label="Donnerstag">Do</button>
+                    <button type="button" aria-pressed="false" aria-label="Freitag">Fr</button>
+                    <button type="button" aria-pressed="false" aria-label="Samstag">Sa</button>
+                    <button type="button" aria-pressed="false" aria-label="Sonntag">So</button>
+                </div>
+                <div class="woche">
+                    <p class="zeile z1" aria-hidden="true">07:00</p>
+                    <p class="zeile z2" aria-hidden="true">09:30</p>
+                    <p class="zeile z3" aria-hidden="true">12:15</p>
+                    <p class="zeile z4" aria-hidden="true">17:30</p>
+                    <p class="zeile z5" aria-hidden="true">18:45</p>
+                    <p class="zeile z6" aria-hidden="true">20:00</p>
+                    <div class="tag t1 offen">
+                        <h3>Montag</h3>
+                        <ul role="list">
+                            <li class="z1"><time>07:00</time><b>Spinning früh</b><span>Tim, 40 Min</span></li>
+                            <li class="z4"><time>17:30</time><b>Rücken fit</b><span>Sandra, 45 Min</span></li>
+                            <li class="z5"><time>18:45</time><b>Langhantel Technik</b><span>Murat, 60 Min</span></li>
+                        </ul>
+                    </div>
+                    <div class="tag t2">
+                        <h3>Dienstag</h3>
+                        <ul role="list">
+                            <li class="z2"><time>09:30</time><b>Mobilität</b><span>Sandra, 45 Min</span></li>
+                            <li class="z3"><time>12:15</time><b>Zirkel am Mittag</b><span>Tim, 30 Min</span></li>
+                            <li class="z5"><time>18:45</time><b>Spinning</b><span>Tim, 45 Min</span></li>
+                        </ul>
+                    </div>
+                    <div class="tag t3">
+                        <h3>Mittwoch</h3>
+                        <ul role="list">
+                            <li class="z1"><time>07:00</time><b>Spinning früh</b><span>Tim, 40 Min</span></li>
+                            <li class="z4"><time>17:30</time><b>Kettlebell</b><span>Murat, 45 Min</span></li>
+                            <li class="z6"><time>20:00</time><b>Langhantel für Einsteiger</b><span>Murat, 60 Min</span></li>
+                        </ul>
+                    </div>
+                    <div class="tag t4">
+                        <h3>Donnerstag</h3>
+                        <ul role="list">
+                            <li class="z2"><time>09:30</time><b>Rücken fit</b><span>Sandra, 45 Min</span></li>
+                            <li class="z3"><time>12:15</time><b>Zirkel am Mittag</b><span>Tim, 30 Min</span></li>
+                            <li class="z5"><time>18:45</time><b>Zirkeltraining</b><span>Sandra, 45 Min</span></li>
+                        </ul>
+                    </div>
+                    <div class="tag t5">
+                        <h3>Freitag</h3>
+                        <ul role="list">
+                            <li class="z1"><time>07:00</time><b>Spinning früh</b><span>Tim, 40 Min</span></li>
+                            <li class="z4"><time>17:30</time><b>Langhantel Technik</b><span>Murat, 60 Min</span></li>
+                        </ul>
+                    </div>
+                    <div class="tag t6">
+                        <h3>Samstag</h3>
+                        <ul role="list">
+                            <li class="z2"><time>09:30</time><b>Mobilität und Dehnen</b><span>Tim, 45 Min</span></li>
+                            <li class="z3"><time>12:15</time><b>Offenes Heben</b><span>Murat, 90 Min</span></li>
+                        </ul>
+                    </div>
+                    <div class="tag t7">
+                        <h3>Sonntag</h3>
+                        <ul role="list">
+                            <li class="z2"><time>09:30</time><b>Spinning lang</b><span>Tim, 60 Min</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="satz" id="satz-2" aria-labelledby="satz-2-titel">
+            <div class="innen">
+                <div class="satz-kopf">
+                    <span class="haken" aria-hidden="true"></span>
+                    <h2 id="satz-2-titel">Satz 2<br>Trainer</h2>
+                    <p>Drei feste Trainer, jeden Tag von 15 bis 21 Uhr auf der Fläche. Sie fragen einfach, eine Stunde extra müssen Sie dafür nicht buchen.</p>
+                </div>
+                <div class="betreuung">
+                    <ul class="trainer" role="list">
+                        <li><h3>Sandra</h3><p>Rücken, Mobilität und Training nach einer Verletzung. Gelernte Physiotherapeutin.</p><p class="wann">Mo, Di, Do</p></li>
+                        <li><h3>Murat</h3><p>Langhantel und Kettlebell. Bringt Ihnen Kniebeuge und Kreuzheben sauber bei, bevor Gewicht draufkommt.</p><p class="wann">Mo, Mi, Fr, Sa</p></li>
+                        <li><h3>Tim</h3><p>Ausdauer, Spinning und Zirkel. Schreibt die Pläne für alle, die wenig Zeit haben.</p><p class="wann">Di, Do, Sa, So</p></li>
+                    </ul>
+                    <img class="betreuung-bild" src="bilder/heben.webp" srcset="bilder/heben-klein.webp 900w, bilder/heben.webp 1800w" sizes="(max-width: 900px) 100vw, 40vw" width="1800" height="1011" loading="lazy" alt="Frau hebt eine Langhantel vom Boden, ein Trainer schaut auf ihre Haltung">
+                </div>
+                <div class="plan">
+                    <div class="plan-text">
+                        <h3>Ihr erster Plan</h3>
+                        <p>Der erste Termin dauert 60 Minuten: kurzes Gespräch, Geräte einstellen, jede Übung einmal unter Anleitung. Danach nehmen Sie Ihren Plan auf Papier mit. Alle acht Wochen schreiben wir ihn neu.</p>
+                        <p>Unten steht ein Beispiel. Tippen Sie auf ein Gewicht, dann legen wir es oben auf die Stange.</p>
+                    </div>
+                    <table class="blatt">
+                        <caption>Beispielplan, Woche 3</caption>
+                        <thead><tr><th scope="col">Übung</th><th scope="col">Sätze × Wdh.</th><th scope="col">Gewicht</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Kniebeuge</th><td>3 × 8</td><td><button type="button" data-kg="60" aria-pressed="false">60 kg</button></td></tr>
+                            <tr><th scope="row">Bankdrücken</th><td>3 × 8</td><td><button type="button" data-kg="45" aria-pressed="false">45 kg</button></td></tr>
+                            <tr><th scope="row">Kreuzheben</th><td>3 × 5</td><td><button type="button" data-kg="80" aria-pressed="false">80 kg</button></td></tr>
+                            <tr><th scope="row">Rudern vorgebeugt</th><td>3 × 10</td><td><button type="button" data-kg="40" aria-pressed="false">40 kg</button></td></tr>
+                            <tr><th scope="row">Drücken über Kopf</th><td>3 × 8</td><td><button type="button" data-kg="30" aria-pressed="false">30 kg</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="satz" id="satz-3" aria-labelledby="satz-3-titel">
+            <div class="innen">
+                <div class="satz-kopf">
+                    <span class="haken" aria-hidden="true"></span>
+                    <h2 id="satz-3-titel">Satz 3<br>Mitgliedschaft</h2>
+                    <p>Keine Aufnahmegebühr, alle Kurse inklusive. Wählen Sie einen Tarif, wir legen ihn auf die Stange: ein Euro wiegt ein Kilo. Die Preise sind Beispiele.</p>
+                </div>
+                <div class="tarife" role="group" aria-label="Tarif wählen">
+                    <button type="button" class="tarif" data-preis="45" data-name="Monatstarif" aria-pressed="false">
+                        <span class="t-name">Monatstarif</span>
+                        <span class="t-was">Monatlich kündbar, ohne Mindestlaufzeit. Neuer Trainingsplan alle acht Wochen.</span>
+                        <span class="t-preis">45 €<small>im Monat</small></span>
+                    </button>
+                    <button type="button" class="tarif" data-preis="35" data-name="Jahrestarif" aria-pressed="false">
+                        <span class="t-name">Jahrestarif</span>
+                        <span class="t-was">Zwölf Monate Laufzeit, danach monatlich kündbar. Neuer Trainingsplan alle acht Wochen.</span>
+                        <span class="t-preis">35 €<small>im Monat</small></span>
+                    </button>
+                    <button type="button" class="tarif" data-preis="95" data-name="Zehnerkarte" aria-pressed="false">
+                        <span class="t-name">Zehnerkarte</span>
+                        <span class="t-was">Zehn Besuche ohne Vertrag, sechs Monate gültig. Kurse können Sie damit auch besuchen.</span>
+                        <span class="t-preis">95 €<small>einmalig</small></span>
+                    </button>
+                </div>
+                <p class="tarif-satz" id="tarif-satz" role="status">Noch liegt kein Tarif auf.</p>
+            </div>
+        </section>
+    </div>
+
+    <section class="satz cooldown" id="cooldown" aria-labelledby="cooldown-titel">
+        <div class="innen">
+            <div class="satz-kopf">
+                <span class="haken" aria-hidden="true"></span>
+                <h2 id="cooldown-titel">Cool-down<br>Probetraining</h2>
+                <p>Das Probetraining kostet nichts und dauert eine Stunde. Wir rufen zurück und machen einen Termin aus.</p>
+            </div>
+            <div class="probe-raster">
+                <form class="formular" id="probe" novalidate>
+                    <fieldset>
+                        <legend>Wann passt es Ihnen?</legend>
+                        <div class="auswahl">
+                            <label><input type="radio" name="zeit" value="morgens" checked><span>Morgens, 6 bis 10 Uhr</span></label>
+                            <label><input type="radio" name="zeit" value="mittags"><span>Mittags, 11 bis 14 Uhr</span></label>
+                            <label><input type="radio" name="zeit" value="abends"><span>Abends, 17 bis 21 Uhr</span></label>
+                            <label><input type="radio" name="zeit" value="wochenende"><span>Am Wochenende</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="felder">
+                        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+                        <label>Telefon<input type="tel" name="telefon" autocomplete="tel" inputmode="tel" required></label>
+                        <label class="breit">Welcher Tarif interessiert Sie?
+                            <select name="tarif" id="probe-tarif">
+                                <option>Weiß ich noch nicht</option>
+                                <option>Monatstarif</option>
+                                <option>Jahrestarif</option>
+                                <option>Zehnerkarte</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button class="knopf knopf-signal" type="submit">Probetraining anfragen</button>
+                    <p class="form-ok" id="probe-ok" role="status" hidden>Das ist eine Musterseite: Es wurde nichts gesendet. Auf Ihrer Seite käme diese Anfrage direkt bei Ihnen an.</p>
+                </form>
+                <div class="anfahrt">
+                    <h3>Hinkommen</h3>
+                    <address>Eisenhof<br>Beispielstraße 12, Hinterhof<br>86154 Augsburg-Oberhausen</address>
+                    <p>Parkplätze im Hof. Mit der Straßenbahn bis Oberhausen Bahnhof, von dort fünf Minuten zu Fuß.</p>
+                    <p class="nummer"><a href="#cooldown" data-demo>0821 / 000 00 00</a></p>
+                    <p class="klein">Adresse und Telefonnummer sind erfunden.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mw" id="mw" aria-labelledby="mw-titel">
+        <div class="innen mw-raster">
+            <h2 id="mw-titel">Den Eisenhof gibt es nicht.</h2>
+            <div>
+                <p>Diese Seite ist ein Muster von MW Webdesign, Webdesign aus Langweid bei Augsburg. Studio, Trainer, Kurse, Preise und Telefonnummer sind erfunden. Hantel und Scheiben sind mit KI erzeugt, zum Beladen sind sie eigens für diese Seite gebaut.</p>
+                <p class="knoepfe"><a class="knopf" href="/#kontakt">So eine Seite für Ihren Betrieb</a><a class="knopf knopf-linie" href="/#projekte">Weitere Projekte</a></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="fuss">
+    <div class="innen">
+        <p>Musterseite von MW Webdesign. Eisenhof und alle Angaben sind erfunden. Alle Fotos sind mit KI erzeugt.</p>
+    </div>
+</footer>
+<div class="mw-vermerk mw-vermerk--unten mw-vermerk--luft" data-seite="fitnessstudio"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+
+</body>
+</html>

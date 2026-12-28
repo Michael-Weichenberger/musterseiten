@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Gebäudereinigung | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website einer Gebäudereinigung aussehen. Besucher ziehen eine eingeseifte Scheibe sauber. Betrieb und Zahlen sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#dbe2e6">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="schrift/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="seite.css?v=20261227">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="wischen"></script>
+    <script src="seite.js?v=20261227" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<div class="mw-vermerk" data-seite="gebaeudereinigung"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<header class="kopf" id="anfang">
+    <a class="marke" href="#anfang"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Klarstand</a>
+    <nav class="menue" id="menue" aria-label="Hauptnavigation"><a href="#leistungen">Leistungen</a><a href="#hausverwaltung">Hausverwaltung</a><a href="#angebot">Angebot</a><a href="#kontakt">Rundgang vereinbaren</a></nav>
+    <button class="menue-knopf" id="menue-knopf" type="button" aria-controls="menue" aria-expanded="false">Menü</button>
+</header>
+<main id="inhalt">
+    <section class="einstieg">
+        <div class="einstieg-text">
+            <h1>Morgens ist alles sauber, und niemand hat uns gesehen</h1>
+            <div>
+            <p>Klarstand reinigt Büros, Praxen und Treppenhäuser zwischen Meitingen und Schwabmünchen. Dasselbe Team kommt an festen Tagen, meist nach Büroschluss.</p>
+            <div class="scheibe-fuss"><p id="scheibe-text" aria-live="polite">Ziehen Sie den Abzieher über die Scheibe</p><button type="button" id="scheibe-knopf">Für mich abziehen</button></div>
+            </div>
+        </div>
+        <div class="scheibe" id="scheibe">
+            <picture><source media="(max-width: 760px)" srcset="bilder/sauber-klein.webp"><img src="bilder/sauber.webp" alt="Blick durch ein großes Fenster in ein aufgeräumtes Büro" width="2000" height="1124" fetchpriority="high"></picture>
+            <canvas id="seife" aria-hidden="true"></canvas>
+            <i class="abzieher" id="abzieher" aria-hidden="true"></i>
+        </div>
+            </section>
+    <section class="verzeichnis rahmen" id="leistungen">
+        <div>
+            <h2>Jede Fläche steht mit ihrem Turnus auf dem Papier</h2>
+            <p>So sieht ein Auszug aus einem Leistungsverzeichnis aus. Für Ihr Objekt legen wir jede Zeile einzeln fest, dann können Sie später nachlesen, was vereinbart ist.</p>
+            <div class="objekte" id="objekte" role="group" aria-label="Art des Objekts"><button type="button" aria-pressed="true" data-o="buero">Büro</button><button type="button" aria-pressed="false" data-o="praxis">Arztpraxis</button><button type="button" aria-pressed="false" data-o="treppe">Treppenhaus</button><button type="button" aria-pressed="false" data-o="bau">Nach dem Umbau</button></div>
+        </div>
+        <div class="zettel" aria-live="polite">
+            <header><span id="z-titel">Büro, 14 Arbeitsplätze</span><span id="z-tage">Mo, Mi, Fr ab 18 Uhr</span></header>
+            <table><thead><tr><th>Nr.</th><th>Fläche</th><th></th></tr></thead><tbody id="z-zeilen">
+                <tr><td>1</td><td>Schreibtische und Ablagen feucht wischen</td><td>jedes Mal</td></tr>
+                <tr><td>2</td><td>Böden saugen, Hartböden wischen</td><td>jedes Mal</td></tr>
+                <tr><td>3</td><td>Teeküche, Spülmaschine ausräumen</td><td>jedes Mal</td></tr>
+                <tr><td>4</td><td>WC, Waschbecken und Spiegel</td><td>jedes Mal</td></tr>
+                <tr><td>5</td><td>Heizkörper, Fensterbänke, Türrahmen</td><td>monatlich</td></tr>
+                <tr><td>6</td><td>Fenster innen und außen mit Rahmen</td><td>vierteljährlich</td></tr>
+            </tbody></table>
+        </div>
+    </section>
+    <section class="treppe" id="hausverwaltung">
+        <img src="bilder/treppe.webp" srcset="bilder/treppe-klein.webp 900w, bilder/treppe.webp 1800w" sizes="50vw" alt="Reinigungskraft wischt eine helle Steintreppe, daneben ein Wagen mit blauem und rotem Eimer" width="1800" height="1011" loading="lazy">
+        <div>
+            <h2>Hausverwaltungen bekommen den Nachweis gleich mit</h2>
+            <p>Im Treppenhaus hängt ein Plan. Nach jedem Termin trägt unser Team Datum und Kürzel ein, eine Kopie geht am Monatsende an Sie.</p>
+            <ul><li>Stufen, Podeste, Geländer und Briefkästen jede Woche</li><li>Keller und Dachboden einmal im Quartal</li><li>Winterdienst von November bis März, geräumt bis 7 Uhr</li></ul>
+        </div>
+    </section>
+    <section class="tuecher rahmen" id="tuecher">
+        <h2>Vier Farben sorgen dafür, dass kein Lappen vom WC auf den Schreibtisch kommt</h2>
+        <div class="tuch-bild"><img src="bilder/tuecher.webp" srcset="bilder/tuecher-klein.webp 900w, bilder/tuecher.webp 1800w" sizes="100vw" alt="Vier gefaltete Tücher in Blau, Grün, Gelb und Rot, daneben Sprühflasche, Schlüssel und Klemmbrett" width="1800" height="1011" loading="lazy"></div>
+        <div class="tuch-text" aria-live="polite"><h3 id="t-titel">Blau</h3><p id="t-text">Schreibtische, Schränke, Türen und Fensterbänke.</p></div>
+    </section>
+    <section class="weg rahmen" id="angebot">
+        <h2>Ein Preis entsteht erst nach dem Rundgang</h2>
+        <ol><li><h3>Rundgang</h3><span>Wir sehen uns das Objekt an, meist eine halbe Stunde. Dabei klären wir Flächen, Zeiten und wer den Schlüssel übergibt.</span></li><li><h3>Drei Werktage später</h3><span>Sie bekommen das Leistungsverzeichnis mit einem festen Preis im Monat.</span></li><li><h3>Probereinigung</h3><span>Vor dem Vertrag reinigen wir einmal zur Probe. Danach gehen Sie mit der Objektleitung durch die Räume und sagen, was anders sein soll.</span></li><li><h3>Fester Turnus</h3><span>Der Vertrag läuft drei Monate, danach können Sie jeden Monat kündigen.</span></li></ol>
+    </section>
+    <section class="kontakt" id="kontakt"><div class="rahmen">
+        <div><h2>Wann können wir uns Ihre Räume ansehen?</h2><p>Privathaushalte übernehmen wir nicht. Für Büros, Praxen und Wohnanlagen rufen wir am selben Werktag zurück.</p><p><a class="telefon" href="tel:+498210000000">0821 000 00 00</a><br>Montag bis Freitag, 7 bis 17 Uhr</p></div>
+        <form class="anfrage" id="anfrage-form" novalidate><label>Name<input type="text" name="name" autocomplete="name" required></label><label>Telefon<input type="tel" name="telefon" autocomplete="tel" required></label><label>Objekt<select name="objekt" required><option value="">Bitte wählen</option><option>Büro</option><option>Praxis</option><option>Treppenhaus</option><option>Bauendreinigung</option></select></label><label>Ungefähre Fläche<input type="text" name="flaeche" placeholder="zum Beispiel 250 m²"></label><button class="knopf" type="submit">Rundgang vereinbaren</button><p class="ok" id="anfrage-ok" tabindex="-1" hidden>Das ist eine Musterseite. Es wurde nichts gesendet und nichts gespeichert.</p></form>
+    </div></section>
+
+    <section class="mw rahmen" id="mw">
+        <h2>Die Firma Klarstand gibt es nicht</h2>
+        <p>Diese Seite ist ein Muster von MW Webdesign aus Langweid am Lech. Betrieb, Telefonnummer und Zahlen sind erfunden, alle Fotos sind mit KI erzeugt. Für Ihren Betrieb kommen Ihre Bilder, Ihre Leute und Ihre Preise hinein.</p>
+        <p class="mw-links"><a class="knopf" href="/kostenloser-entwurf/">Entwurf für Ihren Betrieb anfordern</a> <a href="/#projekte">Weitere Musterseiten</a></p>
+    </section>
+</main>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="gebaeudereinigung"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span>Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span></p>
+    <a href="#mw">So eine Seite für Ihren Betrieb</a>
+</aside>
+</body>
+</html>

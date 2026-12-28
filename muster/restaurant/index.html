@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Wirtshaus | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website eines Wirtshauses aussehen. Beim Lesen der Karte vergeht der Abend am Tisch, vom Aperitif bis zum Espresso. Betrieb und Zahlen sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#150e09">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="schrift/vollkorn-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="seite.css?v=20261227">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="faecher"></script>
+    <script src="seite.js?v=20261227" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<div class="mw-vermerk" data-seite="restaurant"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<header class="kopf" id="anfang">
+    <a class="marke" href="#anfang"><i aria-hidden="true"></i>Kerzenwirt</a>
+    <nav class="menue" id="menue" aria-label="Hauptnavigation"><a href="#karte">Karte</a><a href="#kueche">Küche</a><a href="#anfahrt">Anfahrt</a><a href="#reservieren">Tisch reservieren</a></nav>
+    <button class="menue-knopf" id="menue-knopf" type="button" aria-controls="menue" aria-expanded="false">Menü</button>
+</header>
+<main id="inhalt">
+    <section class="abend" id="karte">
+        <figure class="tisch" id="tisch" data-gang="1">
+            <figcaption class="uhr"><strong id="uhr" aria-live="polite">18:00</strong><span id="uhr-name">Ankommen</span><div class="zeiten" role="group" aria-label="Zum Gang springen"><button type="button" data-gang="1" aria-pressed="true">18:00</button><button type="button" data-gang="2" aria-pressed="false">18:40</button><button type="button" data-gang="3" aria-pressed="false">19:30</button><button type="button" data-gang="4" aria-pressed="false">20:40</button><button type="button" data-gang="5" aria-pressed="false">21:30</button></div></figcaption>
+            <div class="fotos" id="fotos"><img class=da src="bilder/abend-1.webp" alt="Der Tisch ist gedeckt, die Kerze frisch angezündet, im Korb liegt Brot aus dem Holzofen" width="2000" height="1125" fetchpriority=high><img src="bilder/abend-2.webp" alt="Zwei Teller Kürbissuppe mit Kernöl stehen auf dem Tisch, draußen wird es dunkel" width="2000" height="1125" loading=lazy><img src="bilder/abend-3.webp" alt="Rinderbraten mit Knödel und Blaukraut, dazu Rotwein, an der Kerze läuft das Wachs herunter" width="2000" height="1125" loading=lazy><img src="bilder/abend-4.webp" alt="Apfelkücherl mit Vanilleeis, auf dem Tischtuch liegen die ersten Krümel" width="2000" height="1125" loading=lazy><img src="bilder/abend-5.webp" alt="Zwei Espresso und zwei Schnapsgläser, die Kerze ist fast heruntergebrannt" width="2000" height="1125" loading=lazy></div>
+        </figure>
+        <div class="gaenge"><div class="platz"><h1>Nehmen Sie Platz und sehen Sie dem Abend am Tisch zu</h1><p>Lesen Sie die Karte von oben nach unten. Mit jedem Gang wird es am Tisch später.</p></div><article class="gang" id="gang-1" data-zeit="18:00" data-name="Ankommen"><p>18:00 Uhr, Ankommen</p><h2>Aperitif und Brot</h2><dl><div><dt>Hausaperitif<span>6,50 €</span></dt><dd>Holunder, Riesling-Sekt und ein Zweig Minze</dd></div><div><dt>Apfel-Quitten-Schorle<span>4,20 €</span></dt><dd>Saft von Streuobstwiesen im Wittelsbacher Land</dd></div><div><dt>Brotkorb mit Griebenschmalz<span>4,80 €</span></dt><dd>Bauernbrot aus dem Holzofen und Kräuterbutter, für zwei</dd></div><div><dt>Obazda mit roten Zwiebeln<span>7,50 €</span></dt><dd>Radieschen und eine Laugenstange</dd></div></dl></article><article class="gang" id="gang-2" data-zeit="18:40" data-name="Erster Gang"><p>18:40 Uhr, Erster Gang</p><h2>Vorspeisen</h2><dl><div><dt>Kürbissuppe mit Kernöl<span>7,90 €</span></dt><dd>Hokkaido, geröstete Kürbiskerne und ein Löffel Rahm</dd></div><div><dt>Rote Bete mit Ziegenfrischkäse<span>11,50 €</span></dt><dd>Walnüsse, Feldsalat und Apfelessig</dd></div><div><dt>Geräucherte Forelle<span>12,90 €</span></dt><dd>Meerrettich, Gurke und Roggenbrot</dd></div><div><dt>Maultaschen in der Brühe<span>9,80 €</span></dt><dd>hausgemacht, mit Schnittlauch</dd></div></dl></article><article class="gang" id="gang-3" data-zeit="19:30" data-name="Zweiter Gang"><p>19:30 Uhr, Zweiter Gang</p><h2>Hauptgänge</h2><dl><div><dt>Rinderbraten in Rotweinsoße<span>24,50 €</span></dt><dd>Semmelknödel und Blaukraut</dd></div><div><dt>Zanderfilet, auf der Haut gebraten<span>26,00 €</span></dt><dd>Rahmwirsing und Petersilienkartoffeln</dd></div><div><dt>Käsespätzle mit Röstzwiebeln<span>16,50 €</span></dt><dd>Bergkäse aus dem Allgäu und grüner Salat</dd></div><div><dt>Geschmorte Kalbsbackerl<span>27,50 €</span></dt><dd>Selleriepüree und Wurzelgemüse</dd></div></dl><p class="zusatz">Drei Gänge nach Ihrer Wahl gibt es als Menü für 44,00 € pro Person.</p></article><article class="gang" id="gang-4" data-zeit="20:40" data-name="Dritter Gang"><p>20:40 Uhr, Dritter Gang</p><h2>Desserts</h2><dl><div><dt>Apfelkücherl<span>8,50 €</span></dt><dd>Zimtzucker und Vanilleeis</dd></div><div><dt>Warmer Schokoladenkuchen<span>9,50 €</span></dt><dd>Vanilleeis und Waldbeeren</dd></div><div><dt>Käse vom Brett<span>12,00 €</span></dt><dd>drei Sorten aus dem Allgäu mit Feigensenf</dd></div></dl></article><article class="gang" id="gang-5" data-zeit="21:30" data-name="Zum Schluss"><p>21:30 Uhr, Zum Schluss</p><h2>Kaffee und Digestif</h2><dl><div><dt>Espresso<span>2,80 €</span></dt><dd>Röstung aus Augsburg, dazu ein Butterkeks</dd></div><div><dt>Kaffee Crème<span>3,40 €</span></dt><dd>auf Wunsch mit Hafermilch</dd></div><div><dt>Tee aus frischer Minze<span>3,90 €</span></dt><dd>im Kännchen, mit Honig</dd></div><div><dt>Obstbrand vom Bodensee, 2&nbsp;cl<span>4,50 €</span></dt><dd>Williamsbirne oder Zwetschge</dd></div></dl><p class="zusatz">Allergene und Zusatzstoffe nennen wir Ihnen gern am Tisch.</p></article></div>
+    </section>
+    <section class="kueche rahmen" id="kueche">
+        <img src="bilder/kueche.webp" srcset="bilder/kueche-klein.webp 900w, bilder/kueche.webp 1800w" sizes="(max-width:1000px) 100vw, 56vw" alt="Koch in weißer Jacke schneidet Braten auf einem Holzbrett, daneben dampft ein Kupfertopf" width="1800" height="1011" loading="lazy">
+        <div><h2>In der Küche steht seit elf Uhr der Braten im Ofen</h2><p>Gekocht wird, was die Bauern aus dem Umland gerade liefern. Deshalb ist die Karte kurz und ändert sich mit den Wochen.</p></div>
+    </section>
+    <section class="weg rahmen" id="anfahrt">
+        <img src="bilder/gasse.webp" srcset="bilder/gasse-klein.webp 900w, bilder/gasse.webp 1800w" sizes="(max-width:1000px) 100vw, 56vw" alt="Fachwerkhaus in einer Altstadtgasse am Abend, die Fenster leuchten warm, die Tür steht offen" width="1800" height="1011" loading="lazy">
+        <div><h2>Sie finden uns in der Gasse hinter dem Moritzplatz</h2>
+            <dl><div><dt>Adresse</dt><dd>Beispielgasse 7, 86150 Augsburg</dd></div><div><dt>Geöffnet</dt><dd>Dienstag bis Samstag ab 17:30 Uhr, Sonntag auch mittags</dd></div><div><dt>Küche</dt><dd>abends bis 21:30 Uhr</dd></div><div><dt>Straßenbahn</dt><dd>Linien 1 und 2 bis Moritzplatz, dann vier Minuten zu Fuß</dd></div><div><dt>Telefon</dt><dd>0821 / 000 00 00</dd></div></dl>
+        </div>
+    </section>
+    <section class="reservieren rahmen" id="reservieren">
+        <div><h2>Wir decken Ihren Tisch für den Abend</h2><p>Ab sieben Personen rufen Sie bitte an, dann stellen wir Tische zusammen.</p></div>
+        <form class="anfrage" id="anfrage-form">
+            <label>Datum<input name="datum" type="date" required></label>
+            <label>Uhrzeit<select name="zeit"><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option></select></label>
+            <label>Personen<select name="personen"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            <label class="zwei">Name<input name="name" autocomplete="name" required></label>
+            <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+            <label class="breit">Wünsche oder Unverträglichkeiten<input name="wunsch"></label>
+            <button class="knopf" type="submit">Tisch anfragen</button>
+            <p class="ok" id="anfrage-ok" tabindex="-1" hidden>Das ist eine Musterseite. Es wurde nichts gesendet und nichts gespeichert.</p>
+        </form>
+    </section>
+    <section class="mw rahmen" id="mw">
+        <h2>Den Kerzenwirt gibt es nicht</h2>
+        <p>Diese Seite ist ein Muster von MW Webdesign aus Langweid am Lech. Betrieb, Telefonnummer und Zahlen sind erfunden, alle Fotos sind mit KI erzeugt. Für Ihren Betrieb kommen Ihre Bilder, Ihre Leute und Ihre Preise hinein.</p>
+        <p class="mw-links"><a class="knopf" href="/kostenloser-entwurf/">Entwurf für Ihren Betrieb anfordern</a> <a href="/#projekte">Weitere Musterseiten</a></p>
+    </section>
+</main>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="restaurant"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span>Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span></p>
+    <a href="#mw">So eine Seite für Ihren Betrieb</a>
+</aside>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Elektriker | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website eines Elektro-Meisterbetriebs aussehen, aufgebaut wie ein Stromlaufplan mit einem Haus, in dem jeder Stromkreis schaltbar ist, und einem Zählerschrank im Streiflicht. Betrieb und Angaben sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <!-- Musterseite von MW Webdesign. Dreiphas Elektrotechnik und alle Angaben sind erfunden. Alle Bilder sind mit KI erzeugt. -->
+    <meta name="theme-color" content="#15181b">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="dreiphas.css?v=20261217b">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="hart"></script>
+    <script src="../fotoserie.js?v=20261217b" defer></script>
+    <script src="dreiphas.js?v=20261217b" defer></script>
+</head>
+<body>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span class="nur-breit">Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span><span class="nur-schmal">Erfunden, Bilder mit KI erzeugt.</span></p>
+    <a href="/kostenloser-entwurf/">So eine Seite für Ihren Betrieb</a>
+</aside>
+
+<div class="mw-vermerk" data-seite="elektro"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<header class="kopf" id="kopf">
+    <a class="marke" href="#anfang" aria-label="Dreiphas Elektrotechnik, zum Seitenanfang">
+        <svg viewBox="0 0 30 24" aria-hidden="true"><path d="M3 4h24M3 12h24M3 20h24" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        <span>Dreiphas</span>
+    </a>
+    <nav class="menue" aria-label="Abschnitte">
+        <a href="#schrank">Zählerschrank</a>
+        <a href="#verteilung">Stromkreise</a>
+        <a href="#ausfall">Stromausfall</a>
+        <a href="#echeck">E-Check</a>
+        <a href="#anfrage">Anfrage</a>
+    </nav>
+    <a class="notruf" href="#ausfall"><span class="nur-breit">Notdienst</span><span>0821 / 000 00 00</span></a>
+</header>
+
+<main id="anfang">
+    <section class="einstieg" aria-labelledby="titel">
+        <div class="einstieg-bild">
+            <img src="bilder/haus-aus.webp" srcset="bilder/haus-aus-1000.webp 1000w, bilder/haus-aus.webp 2000w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2000" height="1131" fetchpriority="high" alt="Wohnhaus am Abend mit Solarmodulen auf dem Dach, erleuchteten Zimmern und einem Elektroauto im Carport">
+            <img class="licht" src="bilder/haus-q1.webp" srcset="bilder/haus-q1-1000.webp 1000w, bilder/haus-q1.webp 2000w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2000" height="1131" alt="">
+            <img class="licht" src="bilder/haus-f5.webp" srcset="bilder/haus-f5-1000.webp 1000w, bilder/haus-f5.webp 2000w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2000" height="1131" alt="">
+            <img class="licht" src="bilder/haus-f1.webp" srcset="bilder/haus-f1-1000.webp 1000w, bilder/haus-f1.webp 2000w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2000" height="1131" alt="">
+            <img class="licht" src="bilder/haus-f2.webp" srcset="bilder/haus-f2-1000.webp 1000w, bilder/haus-f2.webp 2000w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2000" height="1131" alt="">
+            <img class="licht" src="bilder/haus-f3.webp" srcset="bilder/haus-f3-1000.webp 1000w, bilder/haus-f3.webp 2000w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="2000" height="1131" alt="">
+        </div>
+        <div class="einstieg-kopf">
+            <p class="bez">L1 L2 L3 <span>Einspeisung</span></p>
+            <h1 id="titel">Vom Zählerschrank bis zur letzten Steckdose</h1>
+            <p class="betrieb">Dreiphas Elektrotechnik, Meisterbetrieb in Augsburg-Lechhausen</p>
+        </div>
+        <div class="einstieg-fuss">
+            <div class="einstieg-text">
+                <p class="vorspann">Wir planen und bauen Elektroanlagen für Wohnhäuser im Raum Augsburg. <span class="nur-breit">Diese Seite ist aufgebaut wie ein Stromlaufplan: Weiter unten schalten Sie jeden Stromkreis dieses Hauses selbst.</span></p>
+                <div class="knoepfe">
+                    <a class="knopf" href="#anfrage">Anfrage stellen</a>
+                    <a class="knopf knopf-linie" href="#verteilung">Stromkreise schalten</a>
+                </div>
+            </div>
+            <nav class="leiste" aria-label="Stromkreise des Hauses">
+                <p class="leiste-titel">Verteiler</p>
+                <a href="#kreis-q1"><span class="anz"></span><span class="lk">Q1</span><span class="ln">Zählerschrank</span></a>
+                <a href="#kreis-f1"><span class="anz"></span><span class="lk">F1</span><span class="ln">Küche</span></a>
+                <a href="#kreis-f2"><span class="anz"></span><span class="lk">F2</span><span class="ln">Bad</span></a>
+                <a href="#kreis-f3"><span class="anz"></span><span class="lk">F3</span><span class="ln">Wallbox</span></a>
+                <a href="#kreis-f4"><span class="anz"></span><span class="lk">F4</span><span class="ln">Photovoltaik</span></a>
+                <a href="#kreis-f5"><span class="anz"></span><span class="lk">F5</span><span class="ln">Netzwerk</span></a>
+            </nav>
+        </div>
+    </section>
+
+    <div class="plan" id="plan">
+    <!-- Die Leitung läuft über den ganzen Plan; an ihr hängen alle Abschnitte -->
+    <div class="leitung" aria-hidden="true"><i id="leitung-strom"></i></div>
+
+    <section class="streif abzweig" id="schrank" aria-labelledby="schrank-titel">
+        <p class="bez">Z1 <span>Zählerplatz</span></p>
+        <div class="streif-raster">
+            <div class="streif-kopf">
+                <h2 id="schrank-titel">Ein Blick in den Zählerschrank</h2>
+                <p>So sieht ein Schrank nach unserem Umbau aus. <span class="nur-breit">Fahren Sie mit der Maus über das Bild oder wählen Sie einen Punkt.</span><span class="nur-schmal">Scrollen Sie weiter oder tippen Sie auf einen Punkt.</span> Das Licht zeigt, was wo sitzt.</p>
+            </div>
+            <div class="streif-halter">
+                <figure class="streif-bild" id="streif">
+                    <img src="bilder/zaehlerschrank.webp" srcset="bilder/zaehlerschrank-1000.webp 800w, bilder/zaehlerschrank.webp 1400w" sizes="(max-width: 760px) 92vw, 36vw" width="1400" height="1867" loading="lazy" alt="Hoher Zählerschrank mit offener Tür in einem Keller: oben der digitale Zähler, darunter Reihen von Sicherungsautomaten, unten die Klemmen">
+                    <div class="streif-dunkel" aria-hidden="true"></div>
+                    <div class="punkte-bild" aria-hidden="true">
+                        <span class="punkt" data-punkt="0"><b>1</b><i>Zähler</i></span>
+                        <span class="punkt" data-punkt="1"><b>2</b><i>FI und Sicherungen</i></span>
+                        <span class="punkt" data-punkt="2"><b>3</b><i>Klemmen und Erdung</i></span>
+                    </div>
+                </figure>
+            </div>
+            <div class="streif-text">
+                <ol class="punkte">
+                    <li><button type="button" class="punkt-wahl" data-punkt="0"><span class="nr">1</span><span class="punkt-name">Zähler</span><span class="punkt-satz">Der digitale Zähler gehört dem Messstellenbetreiber. Wir bereiten den Platz vor und stimmen den Wechsel mit ihm ab.</span></button></li>
+                    <li><button type="button" class="punkt-wahl" data-punkt="1"><span class="nr">2</span><span class="punkt-name">FI und Sicherungen</span><span class="punkt-satz">Jeder Stromkreis hat seinen eigenen Automaten und ein Schild. Bei einer Störung finden Sie sofort den richtigen Schalter.</span></button></li>
+                    <li><button type="button" class="punkt-wahl" data-punkt="2"><span class="nr">3</span><span class="punkt-name">Klemmen und Erdung</span><span class="punkt-satz">Unten kommen die Leitungen aus dem Haus an. Der grün-gelbe Schutzleiter führt zur Erdungsschiene.</span></button></li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <div class="verteilung" id="verteilung">
+        <!-- Das Haus bleibt oben stehen, darunter laufen die Stromkreise durch -->
+        <div class="buehne" id="buehne">
+            <div class="sicht" id="sicht">
+                <canvas id="haus" role="img" aria-label="Wohnhaus in der Dämmerung mit Solarmodulen auf dem Dach und einem Elektroauto im Carport. Jeder eingeschaltete Stromkreis bringt dort Licht."></canvas>
+                <img class="ersatz" src="bilder/haus-aus.webp" srcset="bilder/haus-aus-1000.webp 1000w, bilder/haus-aus.webp 2000w" sizes="100vw" width="2000" height="1131" loading="lazy" alt="Wohnhaus in der Dämmerung mit Solarmodulen auf dem Dach und Carport">
+                <div class="schilder" id="schilder" aria-hidden="true">
+                    <span data-schild="0"><b>Q1</b><i>Zählerschrank</i></span>
+                    <span data-schild="1"><b>F1</b><i>Küche</i></span>
+                    <span data-schild="2"><b>F2</b><i>Bad</i></span>
+                    <span data-schild="3"><b>F3</b><i>Wallbox</i></span>
+                    <span data-schild="4"><b>F4</b><i>Photovoltaik</i></span>
+                    <span data-schild="5"><b>F5</b><i>Netzwerk</i></span>
+                </div>
+                <div class="zaehler" aria-live="polite">
+                    <p class="zaehler-kopf">Angeschlossene Leistung</p>
+                    <p class="zaehler-wert"><span id="zaehler-kw">0,9</span> kW</p>
+                    <p class="zaehler-fuss" id="zaehler-fuss">Beispielwert, alles aus dem Netz</p>
+                </div>
+            </div>
+            <div class="schiene" role="group" aria-label="Verteiler: alle Stromkreise schalten">
+                <p class="schiene-titel">Verteiler</p>
+                <button type="button" class="automat klein haupt" data-kreis="0" aria-pressed="true" aria-label="Q1 Hauptschalter und FI"><span class="bahn"><span class="hebel"></span></span><span class="kz">Q1</span></button>
+                <button type="button" class="automat klein" data-kreis="1" aria-pressed="false" aria-label="F1 Küche"><span class="bahn"><span class="hebel"></span></span><span class="kz">F1</span></button>
+                <button type="button" class="automat klein" data-kreis="2" aria-pressed="false" aria-label="F2 Bad"><span class="bahn"><span class="hebel"></span></span><span class="kz">F2</span></button>
+                <button type="button" class="automat klein" data-kreis="3" aria-pressed="false" aria-label="F3 Wallbox"><span class="bahn"><span class="hebel"></span></span><span class="kz">F3</span></button>
+                <button type="button" class="automat klein" data-kreis="4" aria-pressed="false" aria-label="F4 Photovoltaik und Speicher"><span class="bahn"><span class="hebel"></span></span><span class="kz">F4</span></button>
+                <button type="button" class="automat klein" data-kreis="5" aria-pressed="true" aria-label="F5 Netzwerk und Smart Home"><span class="bahn"><span class="hebel"></span></span><span class="kz">F5</span></button>
+            </div>
+        </div>
+
+        <section class="kreis abzweig" id="kreis-q1" data-abschnitt="0" aria-labelledby="kreis-q1-titel">
+            <p class="bez">Q1 <span>FI 40 A, 30 mA</span></p>
+            <div class="kreis-schalter">
+                <button type="button" class="automat haupt" data-kreis="0" aria-pressed="true" aria-label="Q1 Hauptschalter und FI"><span class="typ">FI</span><span class="bahn"><span class="hebel"></span></span><span class="stand">EIN</span></button>
+            </div>
+            <div class="kreis-text">
+                <h2 id="kreis-q1-titel">Zählerschrank und FI-Schutzschalter</h2>
+                <p>Hier kommt der Strom ins Haus. Alte Schränke mit Schraubsicherungen haben keinen Platz für Wallbox oder Photovoltaik und oft keinen FI. Wir bauen den Schrank an einem Tag um, beschriften jeden Stromkreis und melden die Anlage beim Netzbetreiber an.</p>
+                <p class="probe">Legen Sie den Schalter um: Ohne Q1 bleibt das ganze Haus dunkel.</p>
+            </div>
+            <dl class="werte">
+                <div><dt>Absicherung</dt><dd>Hauptschalter 3 × 63 A</dd></div>
+                <div><dt>Dauer</dt><dd>1 Tag, Strom ab 16 Uhr wieder da</dd></div>
+                <div><dt>Beispielpreis</dt><dd>Umbau ab 2.400 €</dd></div>
+            </dl>
+        </section>
+
+        <section class="kreis abzweig" id="kreis-f1" data-abschnitt="1" aria-labelledby="kreis-f1-titel">
+            <p class="bez">F1 <span>3 × B16</span></p>
+            <div class="kreis-schalter">
+                <button type="button" class="automat" data-kreis="1" aria-pressed="false" aria-label="F1 Küche"><span class="typ">B16</span><span class="bahn"><span class="hebel"></span></span><span class="stand">AUS</span></button>
+            </div>
+            <div class="kreis-text">
+                <h2 id="kreis-f1-titel">Küche</h2>
+                <p>Herd, Backofen und Spülmaschine brauchen eigene Stromkreise. Hängen sie mit den Steckdosen an einer Sicherung, fliegt sie beim Kochen raus. Wir ziehen die Leitungen neu und setzen die Steckdosen dorthin, wo die Arbeitsplatte sie braucht.</p>
+            </div>
+            <dl class="werte">
+                <div><dt>Absicherung</dt><dd>Herd 3 × B16, Geräte je B16</dd></div>
+                <div><dt>Anschlusswert</dt><dd>7,4 kW</dd></div>
+                <div><dt>Beispielpreis</dt><dd>Küchenanschluss ab 640 €</dd></div>
+            </dl>
+        </section>
+
+        <section class="kreis abzweig" id="kreis-f2" data-abschnitt="2" aria-labelledby="kreis-f2-titel">
+            <p class="bez">F2 <span>B16, FI 30 mA</span></p>
+            <div class="kreis-schalter">
+                <button type="button" class="automat" data-kreis="2" aria-pressed="false" aria-label="F2 Bad"><span class="typ">B16</span><span class="bahn"><span class="hebel"></span></span><span class="stand">AUS</span></button>
+            </div>
+            <div class="kreis-text">
+                <h2 id="kreis-f2-titel">Bad</h2>
+                <p>Im Bad gelten Schutzbereiche rund um Wanne und Dusche. Dort dürfen nur bestimmte Leuchten und Schalter sitzen, und alles hängt am FI. Wir prüfen den Potentialausgleich und schließen Spiegelleuchte, Handtuchheizkörper und Lüfter an.</p>
+            </div>
+            <dl class="werte">
+                <div><dt>Absicherung</dt><dd>B16 mit FI 30 mA</dd></div>
+                <div><dt>Anschlusswert</dt><dd>2,9 kW</dd></div>
+                <div><dt>Beispielpreis</dt><dd>Badinstallation ab 890 €</dd></div>
+            </dl>
+        </section>
+
+        <section class="kreis abzweig" id="kreis-f3" data-abschnitt="3" aria-labelledby="kreis-f3-titel">
+            <p class="bez">F3 <span>3 × B16, FI Typ A-EV</span></p>
+            <div class="kreis-schalter">
+                <button type="button" class="automat" data-kreis="3" aria-pressed="false" aria-label="F3 Wallbox"><span class="typ">B16</span><span class="bahn"><span class="hebel"></span></span><span class="stand">AUS</span></button>
+            </div>
+            <div class="kreis-text">
+                <h2 id="kreis-f3-titel">Wallbox</h2>
+                <p>Eine Wallbox mit 11 kW lädt ein Elektroauto über Nacht voll. Sie muss beim Netzbetreiber angemeldet werden, das übernehmen wir. Vorher prüfen wir, ob Hausanschluss und Zählerschrank die Dauerlast tragen.</p>
+            </div>
+            <dl class="werte">
+                <div><dt>Ladeleistung</dt><dd>11 kW, rund 60 km je Stunde</dd></div>
+                <div><dt>Anmeldung</dt><dd>beim Netzbetreiber, durch uns</dd></div>
+                <div><dt>Beispielpreis</dt><dd>Montage ab 1.350 €, ohne Gerät</dd></div>
+            </dl>
+        </section>
+
+        <section class="kreis abzweig" id="kreis-f4" data-abschnitt="4" aria-labelledby="kreis-f4-titel">
+            <p class="bez">F4 <span>3 × B25</span></p>
+            <div class="kreis-schalter">
+                <button type="button" class="automat" data-kreis="4" aria-pressed="false" aria-label="F4 Photovoltaik und Speicher"><span class="typ">B25</span><span class="bahn"><span class="hebel"></span></span><span class="stand">AUS</span></button>
+            </div>
+            <div class="kreis-text">
+                <h2 id="kreis-f4-titel">Photovoltaik und Speicher</h2>
+                <p>Die Module auf dem Dach laden tagsüber den Speicher im Technikraum, abends versorgt er das Haus. Wir bauen Wechselrichter, Speicher und Zählerplatz ein und kümmern uns um die Anmeldung im Marktstammdatenregister.</p>
+            </div>
+            <dl class="werte">
+                <div><dt>Anlage im Beispiel</dt><dd>20 Module, 8,6 kWp</dd></div>
+                <div><dt>Speicher</dt><dd>10 kWh, gibt abends 4,6 kW ab</dd></div>
+                <div><dt>Beispielpreis</dt><dd>Anschluss und Zählerplatz ab 1.900 €</dd></div>
+            </dl>
+        </section>
+
+        <section class="kreis abzweig" id="kreis-f5" data-abschnitt="5" aria-labelledby="kreis-f5-titel">
+            <p class="bez">F5 <span>B10</span></p>
+            <div class="kreis-schalter">
+                <button type="button" class="automat" data-kreis="5" aria-pressed="true" aria-label="F5 Netzwerk und Smart Home"><span class="typ">B10</span><span class="bahn"><span class="hebel"></span></span><span class="stand">EIN</span></button>
+            </div>
+            <div class="kreis-text">
+                <h2 id="kreis-f5-titel">Netzwerk und Smart Home</h2>
+                <p>WLAN reicht selten durch zwei Betondecken. Wir verlegen Netzwerkkabel in jedes Zimmer, setzen Zugangspunkte an die Decke und bauen einen kleinen Netzwerkschrank. Licht, Rollläden und Heizung lassen sich später daran anbinden.</p>
+            </div>
+            <dl class="werte">
+                <div><dt>Leitung</dt><dd>Cat 7, zwei Dosen je Raum</dd></div>
+                <div><dt>Zugangspunkte</dt><dd>4 Stück an der Decke</dd></div>
+                <div><dt>Beispielpreis</dt><dd>ab 180 € je Doppeldose</dd></div>
+            </dl>
+        </section>
+    </div>
+
+    <section class="arbeit abzweig" id="arbeit" aria-labelledby="arbeit-titel">
+        <p class="bez">A1 <span>Ausführung</span></p>
+        <h2 id="arbeit-titel">So sieht unsere Arbeit aus</h2>
+        <div class="arbeit-raster">
+            <figure>
+                <img src="bilder/verteiler.webp" srcset="bilder/verteiler-1000.webp 1000w, bilder/verteiler.webp 2000w" sizes="(max-width: 760px) 92vw, 36vw" width="2000" height="1500" loading="lazy" alt="Offener Verteilerkasten mit sauber gebündelten Adern, eine Hand im Handschuh zieht mit einem isolierten Schraubendreher eine Klemme an">
+                <figcaption>
+                    <h3>Verteiler, in denen man sich zurechtfindet</h3>
+                    <p>Wir bündeln die Adern, beschriften jede Klemme und lassen Platz für später. Wer nach uns den Deckel abnimmt, versteht die Anlage ohne Suchen.</p>
+                </figcaption>
+            </figure>
+            <figure>
+                <img src="bilder/wallbox-garage.webp" srcset="bilder/wallbox-garage-1000.webp 1000w, bilder/wallbox-garage.webp 2000w" sizes="(max-width: 760px) 92vw, 50vw" width="2000" height="1125" loading="lazy" alt="Wallbox an der Garagenwand lädt am Abend ein Elektroauto, an der Decke leuchtet ein warmes Lichtband">
+                <figcaption>
+                    <h3>Laden zu Hause</h3>
+                    <p>Die Wallbox sitzt dort, wo das Kabel ohne Stolperfalle zum Auto reicht. Leitung, Absicherung und Anmeldung beim Netzbetreiber erledigen wir zusammen.</p>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="ausfall abzweig" id="ausfall" aria-labelledby="ausfall-titel">
+        <p class="bez">S1 <span>Störung</span></p>
+        <div class="ausfall-kopf">
+            <h2 id="ausfall-titel">Bei Stromausfall prüfen Sie diese fünf Punkte selbst</h2>
+            <p>Oft hat nur eine Sicherung ausgelöst. Gehen Sie die Schritte der Reihe nach durch. Bleibt es dunkel, rufen Sie an.</p>
+        </div>
+        <ol class="schritte">
+            <li><h3>Ist es nur bei Ihnen dunkel?</h3><p>Sehen Sie aus dem Fenster. Sind Straßenlaternen und Nachbarhäuser ebenfalls dunkel, liegt es am Netz. Dann hilft die Störungsnummer Ihres Netzbetreibers, sie steht auf der Stromrechnung.</p></li>
+            <li><h3>Sehen Sie in den Sicherungskasten</h3><p>Steht ein Schalter unten? Ist es der breite mit der Prüftaste, hat der FI ausgelöst. Ist es ein schmaler, war ein Stromkreis überlastet.</p></li>
+            <li><h3>Schalten Sie in dieser Reihenfolge ein</h3><p>Alle schmalen Schalter nach unten, den FI nach oben, dann die schmalen einzeln wieder ein. Der Schalter, bei dem der FI erneut fällt, bleibt unten.</p></li>
+            <li><h3>Stecken Sie die Geräte an diesem Kreis aus</h3><p>Häufig ist ein einzelnes Gerät schuld, etwa der Wasserkocher oder die Waschmaschine. Hält die Sicherung ohne das Gerät, bleibt es ausgesteckt.</p></li>
+            <li class="anruf"><h3>Rufen Sie an</h3><p>Bleibt es dunkel oder fällt die Sicherung sofort wieder, kommen wir.</p><p class="gross-nummer"><a href="#anfrage" data-demo>0821 / 000 00 00</a></p><p class="klein">Notdienst täglich von 6 bis 22 Uhr. Anfahrt im Stadtgebiet 49 €, je Viertelstunde 24 € (Beispielpreise).</p></li>
+        </ol>
+        <p class="warnung"><strong>Nichts mehr schalten und sofort anrufen,</strong> wenn es verschmort riecht, eine Steckdose warm wird oder Wasser am Sicherungskasten steht. Bei Rauch oder Feuer wählen Sie 112.</p>
+    </section>
+
+    <section class="echeck abzweig" id="echeck" aria-labelledby="echeck-titel">
+        <p class="bez">P1 <span>Prüfung</span></p>
+        <div class="echeck-raster">
+            <div class="echeck-text">
+                <h2 id="echeck-titel">E-Check mit Prüfprotokoll</h2>
+                <p>Vermieter, Hausverwaltungen und Betriebe müssen ihre Anlage regelmäßig prüfen lassen. Auch nach einem Hauskauf lohnt sich die Prüfung. Wir messen jeden Stromkreis durch und Sie erhalten ein Protokoll mit allen Werten und einer Liste, was zu tun ist.</p>
+                <dl class="werte">
+                    <div><dt>Wohnung bis 80 m²</dt><dd>189 €</dd></div>
+                    <div><dt>Einfamilienhaus</dt><dd>289 €</dd></div>
+                    <div><dt>Gewerbe</dt><dd>nach Zahl der Stromkreise</dd></div>
+                </dl>
+                <p class="klein">Beispielpreise einschließlich Protokoll und Prüfplakette.</p>
+            </div>
+            <figure class="protokoll">
+                <img src="bilder/messung.webp" srcset="bilder/messung-1000.webp 1000w, bilder/messung.webp 2000w" sizes="(max-width: 760px) 92vw, 50vw" width="2000" height="1500" loading="lazy" alt="Elektriker kniet im Neubau vor einer Steckdose und misst mit einem Installationstester, daneben liegt das Protokoll auf einem Klemmbrett">
+                <table>
+                    <caption>Auszug aus einem Musterprotokoll, Werte erfunden</caption>
+                    <thead><tr><th scope="col">Kreis</th><th scope="col">Isolation</th><th scope="col" class="nur-breit-zelle">FI löst aus nach</th><th scope="col">Ergebnis</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">F1 Küche</th><td>&gt; 500 MΩ</td><td class="nur-breit-zelle">22 ms</td><td>in Ordnung</td></tr>
+                        <tr class="mangel"><th scope="row">F2 Bad</th><td>0,8 MΩ</td><td class="nur-breit-zelle">24 ms</td><td>Mangel: Leitung zur Spiegelleuchte erneuern</td></tr>
+                        <tr><th scope="row">F3 Wallbox</th><td>&gt; 500 MΩ</td><td class="nur-breit-zelle">19 ms</td><td>in Ordnung</td></tr>
+                        <tr><th scope="row">F5 Netzwerk</th><td>&gt; 500 MΩ</td><td class="nur-breit-zelle">21 ms</td><td>in Ordnung</td></tr>
+                    </tbody>
+                </table>
+            </figure>
+        </div>
+    </section>
+
+    <section class="anfrage abzweig" id="anfrage" aria-labelledby="anfrage-titel">
+        <p class="bez">X1 <span>Anschluss</span></p>
+        <div class="anfrage-raster">
+            <div>
+                <h2 id="anfrage-titel">Anfrage stellen</h2>
+                <p>Schreiben Sie kurz, worum es geht. Wir rufen am nächsten Werktag zurück und vereinbaren einen Termin vor Ort. Danach bekommen Sie einen festen Preis.</p>
+                <dl class="werte">
+                    <div><dt>Büro</dt><dd>Mo bis Do 7 bis 17 Uhr, Fr 7 bis 14 Uhr</dd></div>
+                    <div><dt>Notdienst</dt><dd>täglich 6 bis 22 Uhr</dd></div>
+                    <div><dt>Werkstatt</dt><dd>Beispielstraße 12, 86165 Augsburg</dd></div>
+                    <div><dt>Anfahrt</dt><dd>Parkplätze im Hof, Tram 1 bis Lechhausen</dd></div>
+                </dl>
+            </div>
+            <form class="formular" id="anfrage-form" novalidate>
+                <fieldset>
+                    <legend>Worum geht es?</legend>
+                    <div class="auswahl">
+                        <label><input type="radio" name="was" value="Zählerschrank" checked><span>Zählerschrank</span></label>
+                        <label><input type="radio" name="was" value="Wallbox"><span>Wallbox</span></label>
+                        <label><input type="radio" name="was" value="Photovoltaik"><span>Photovoltaik</span></label>
+                        <label><input type="radio" name="was" value="E-Check"><span>E-Check</span></label>
+                        <label><input type="radio" name="was" value="Störung"><span>Störung</span></label>
+                        <label><input type="radio" name="was" value="Etwas anderes"><span>Etwas anderes</span></label>
+                    </div>
+                </fieldset>
+                <div class="felder">
+                    <label>Name<input type="text" name="name" autocomplete="name" required></label>
+                    <label>Telefon<input type="tel" name="telefon" autocomplete="tel" inputmode="tel" required></label>
+                    <label>Postleitzahl<input type="text" name="plz" autocomplete="postal-code" inputmode="numeric" maxlength="5"></label>
+                    <label class="breit">Kurz beschrieben<textarea name="text" rows="3"></textarea></label>
+                </div>
+                <button class="knopf" type="submit">Anfrage senden</button>
+                <p class="form-ok" id="anfrage-ok" role="status" hidden>Das ist eine Musterseite: Es wurde nichts gesendet. Auf Ihrer Seite käme diese Anfrage direkt bei Ihnen an.</p>
+            </form>
+        </div>
+    </section>
+
+    <section class="mw abzweig erde" id="mw" aria-labelledby="mw-titel">
+        <p class="bez">PE <span>Erdung</span></p>
+        <div class="mw-raster">
+            <h2 id="mw-titel">Dreiphas gibt es nicht.</h2>
+            <div>
+                <p>Diese Seite ist ein Muster von MW Webdesign, Webdesign aus Langweid bei Augsburg. Betrieb, Adresse, Telefonnummer, Preise und Messwerte sind erfunden. Alle Bilder sind mit KI erzeugt.</p>
+                <p class="knoepfe"><a class="knopf" href="/#kontakt">So eine Seite für Ihren Betrieb</a><a class="knopf knopf-linie" href="/#projekte">Weitere Musterseiten</a></p>
+            </div>
+        </div>
+    </section>
+    </div>
+</main>
+
+<footer class="fuss">
+    <p>Musterseite von MW Webdesign. Dreiphas Elektrotechnik und alle Angaben sind erfunden. Alle Bilder sind mit KI erzeugt.</p>
+</footer>
+<div class="mw-vermerk mw-vermerk--unten mw-vermerk--luft" data-seite="elektro"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+
+</body>
+</html>

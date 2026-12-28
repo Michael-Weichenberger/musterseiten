@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Physiotherapie | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website einer Physiotherapie aussehen. Besucher tippen auf die schmerzende Stelle und sehen eine Übung. Betrieb und Zahlen sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#fffefb">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="schrift/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="seite.css?v=20261227">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="weich"></script>
+    <script src="seite.js?v=20261227" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<div class="mw-vermerk" data-seite="physiotherapie"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<header class="kopf" id="anfang">
+    <a class="marke" href="#anfang"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 18a18 16 0 0 1 36 0M12 18a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Wertachbogen</a>
+    <nav class="menue" id="menue" aria-label="Hauptnavigation"><a href="#behandlung">Behandlung</a><a href="#rezept">Rezept</a><a href="#praxis">Praxis und Preise</a><a href="#kontakt">Rückruf</a><a href="tel:+498210000000">0821 000 00 00</a></nav>
+    <button class="menue-knopf" id="menue-knopf" type="button" aria-controls="menue" aria-expanded="false">Menü</button>
+</header>
+<main id="inhalt">
+    <section class="uebung" id="uebung" aria-label="Übung zu einer schmerzenden Stelle">
+        <div class="uebung-text"><h1>Zeigen Sie uns, wo es weh tut</h1><p>Tippen Sie auf eine Stelle. Sie sehen dann eine Übung, die wir dafür in der Praxis oft zeigen.</p></div>
+        <div class="bilder" id="bilder"><picture data-b="stand" class="an"><source media="(max-width: 760px)" srcset="bilder/stand-handy.webp"><img src="bilder/stand.webp" alt="Frau um die fünfzig steht barfuß auf einer grünen Matte in einem hellen Übungsraum" width="2000" height="1123" fetchpriority="high"></picture><picture data-b="nacken"><source media="(max-width: 760px)" srcset="bilder/nacken-handy.webp"><img src="bilder/nacken.webp" alt="Die Frau übt: Kopf zur Seite neigen" width="2000" height="1123"></picture><picture data-b="schulter"><source media="(max-width: 760px)" srcset="bilder/schulter-handy.webp"><img src="bilder/schulter.webp" alt="Die Frau übt: Band auseinanderziehen" width="2000" height="1123"></picture><picture data-b="ruecken"><source media="(max-width: 760px)" srcset="bilder/ruecken-handy.webp"><img src="bilder/ruecken.webp" alt="Die Frau übt: Katzenbuckel" width="2000" height="1123"></picture><picture data-b="kreuz"><source media="(max-width: 760px)" srcset="bilder/kreuz-handy.webp"><img src="bilder/kreuz.webp" alt="Die Frau übt: Becken anheben" width="2000" height="1123"></picture><picture data-b="knie"><source media="(max-width: 760px)" srcset="bilder/knie-handy.webp"><img src="bilder/knie.webp" alt="Die Frau übt: Halbe Kniebeuge" width="2000" height="1123"></picture><picture data-b="sprunggelenk"><source media="(max-width: 760px)" srcset="bilder/sprunggelenk-handy.webp"><img src="bilder/sprunggelenk.webp" alt="Die Frau übt: Auf die Zehenspitzen" width="2000" height="1123"></picture><button type="button" class="punkt" data-s="nacken" data-x="50.2" data-y="28.5" aria-label="Nacken"></button><button type="button" class="punkt" data-s="schulter" data-x="45.6" data-y="34.5" aria-label="Schulter"></button><button type="button" class="punkt" data-s="ruecken" data-x="50.2" data-y="41" aria-label="Oberer Rücken"></button><button type="button" class="punkt" data-s="kreuz" data-x="50.2" data-y="51.5" aria-label="Kreuz"></button><button type="button" class="punkt" data-s="knie" data-x="48" data-y="72" aria-label="Knie"></button><button type="button" class="punkt" data-s="sprunggelenk" data-x="47.8" data-y="87.5" aria-label="Sprunggelenk"></button></div>
+        <div class="stellen" role="group" aria-label="Stelle wählen"><button type="button" data-s="nacken" aria-pressed="false">Nacken</button><button type="button" data-s="schulter" aria-pressed="false">Schulter</button><button type="button" data-s="ruecken" aria-pressed="false">Oberer Rücken</button><button type="button" data-s="kreuz" aria-pressed="false">Kreuz</button><button type="button" data-s="knie" aria-pressed="false">Knie</button><button type="button" data-s="sprunggelenk" aria-pressed="false">Sprunggelenk</button></div>
+        <div class="karte" id="karte" aria-live="polite"><h2 class="klein" id="k-stelle">Physiotherapie in Augsburg-Pfersee</h2><h3 id="k-titel">Termine meist innerhalb von zwei Wochen</h3><p id="k-woher">Wir behandeln mit Rezept aller Kassen, privat und auf eigene Rechnung.</p><p id="k-uebung">Der Eingang ist ebenerdig, drei Parkplätze liegen im Hof.</p><p class="achtung" id="k-achtung">Die Übungen sind Beispiele und ersetzen keine Untersuchung.</p><button type="button" id="k-zurueck" hidden>Andere Stelle zeigen</button></div>
+    </section>
+    <section class="haende rahmen" id="behandlung">
+        <img src="bilder/behandlung.webp" srcset="bilder/behandlung-klein.webp 900w, bilder/behandlung.webp 1800w" sizes="58vw" alt="Physiotherapeut bewegt das angewinkelte Knie eines älteren Mannes auf der Liege" width="1800" height="1011" loading="lazy">
+        <div><h2>Beim ersten Termin wird vor allem gefragt und geprüft</h2><p>Seit wann, wobei, wie stark? Dann testen wir Beweglichkeit und Kraft und sagen Ihnen in einfachen Worten, was wir vermuten.</p><p>Sie gehen mit zwei oder drei Übungen nach Hause. Mehr macht erfahrungsgemäß niemand.</p></div>
+    </section>
+    <section class="rezept" id="rezept"><div class="rahmen">
+        <div class="kopfzeile"><h2>So kommen Sie zu Ihrem Termin</h2><div class="art" role="group" aria-label="Art der Abrechnung"><button type="button" data-a="kasse" aria-pressed="true">Mit Kassenrezept</button><button type="button" data-a="selbst" aria-pressed="false">Privat oder selbst</button></div></div>
+        <ol id="schritte"><li><h3>Rezept holen</h3><p>Ihre Ärztin schreibt Behandlung und Anzahl auf, oft sechs Termine.</p></li><li><h3>Bald anrufen</h3><p>Die Behandlung muss in der Regel innerhalb von 28 Tagen beginnen.</p></li><li><h3>Zum ersten Termin kommen</h3><p>Bringen Sie Rezept, Karte und bequeme Kleidung mit.</p></li><li><h3>Zuzahlung</h3><p>10 € je Rezept und zehn Prozent der Kosten, wenn Sie nicht befreit sind.</p></li></ol>
+        <p class="hinweis">Angaben als Beispiel. Was für Sie gilt, sagt Ihnen Ihre Krankenkasse.</p>
+    </div></section>
+    <section class="praxis rahmen" id="praxis">
+        <img src="bilder/empfang.webp" srcset="bilder/empfang-klein.webp 900w, bilder/empfang.webp 1800w" sizes="100vw" alt="Heller Empfang mit Holztheke, drei Stühlen und Glastür zur Straße" width="1800" height="1011" loading="lazy">
+        <div><h2>Von der Straße bis zur Liege gibt es keine Stufe</h2><p>Uferweg 4, 86157 Augsburg-Pfersee (erfunden). Zur Straßenbahn sind es fünf Minuten zu Fuß. Einer der drei Parkplätze ist breiter.</p><p>Montag bis Donnerstag 7:30 bis 19 Uhr<br>Freitag 7:30 bis 15 Uhr</p></div>
+        <div><table><caption>Preise für Selbstzahler</caption><tbody><tr><td>Erster Befund</td><td>40 Minuten</td><td>70 €</td></tr><tr><td>Krankengymnastik</td><td>25 Minuten</td><td>45 €</td></tr><tr><td>Manuelle Therapie</td><td>25 Minuten</td><td>52 €</td></tr><tr><td>Massage</td><td>20 Minuten</td><td>38 €</td></tr></tbody></table><small>Beispielpreise</small></div>
+    </section>
+    <section class="kontakt" id="kontakt"><div class="rahmen">
+        <div><h2>Wir rufen Sie zurück</h2><p>Während der Behandlung geht bei uns niemand ans Telefon. Hinterlassen Sie Ihre Nummer, wir melden uns am selben oder am nächsten Werktag.</p><p><a class="telefon" href="tel:+498210000000">0821 000 00 00</a><br>Montag bis Freitag, 8 bis 12 Uhr</p></div>
+        <form class="anfrage" id="anfrage-form" novalidate><label>Name<input type="text" name="name" autocomplete="name" required></label><label>Telefon<input type="tel" name="telefon" autocomplete="tel" required></label><label>Wo tut es weh?<select name="stelle" id="f-stelle"><option value="">Bitte wählen</option><option>Nacken</option><option>Schulter</option><option>Oberer Rücken</option><option>Kreuz</option><option>Knie</option><option>Sprunggelenk</option><option>Etwas anderes</option></select></label><label>Erreichbar<select name="zeit"><option>vormittags</option><option>nachmittags</option><option>abends</option></select></label><button class="knopf" type="submit">Rückruf anfordern</button><p class="ok" id="anfrage-ok" tabindex="-1" hidden>Das ist eine Musterseite. Es wurde nichts gesendet und nichts gespeichert.</p></form>
+    </div></section>
+
+    <section class="mw rahmen" id="mw">
+        <h2>Die Praxis am Wertachbogen gibt es nicht</h2>
+        <p>Diese Seite ist ein Muster von MW Webdesign aus Langweid am Lech. Betrieb, Telefonnummer und Zahlen sind erfunden, alle Fotos sind mit KI erzeugt. Für Ihren Betrieb kommen Ihre Bilder, Ihre Leute und Ihre Preise hinein.</p>
+        <p class="mw-links"><a class="knopf" href="/kostenloser-entwurf/">Entwurf für Ihren Betrieb anfordern</a> <a href="/#projekte">Weitere Musterseiten</a></p>
+    </section>
+</main>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="physiotherapie"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span>Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span></p>
+    <a href="#mw">So eine Seite für Ihren Betrieb</a>
+</aside>
+</body>
+</html>

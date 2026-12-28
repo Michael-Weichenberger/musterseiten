@@ -1,0 +1,208 @@
+/* Vorlauf, Musterseite von MW Webdesign. Kalkweiß und Fliesengrün, Rot nur für Warm, Blau nur für Kalt. */
+@font-face{font-family:"Archivo";src:url(archivo-variable-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--kalk:#eef0ec;--weiss:#fbfcfa;--gruen:#0b3a31;--tief:#07261f;--tinte:#10231e;--grau:#51625c;--linie:#c6cec8;--rot:#c8321f;--blau:#1c5fc0;--rand:clamp(1.25rem,4.5vw,4.5rem);--hinweis:3.2rem;--kopf:4rem;--h:100vh}
+@supports (height:1svh){:root{--h:100svh}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--kopf) + 1rem);-webkit-text-size-adjust:100%}
+body{margin:0;padding-bottom:var(--hinweis);background:var(--kalk);color:var(--tinte);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.6;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0 0 1rem}
+h1,h2,h3{margin:0;font-weight:640;font-stretch:108%;letter-spacing:-.022em;line-height:1.03;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.3vw,4rem)}
+h3{font-size:1.4rem;letter-spacing:-.012em;line-height:1.15}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blau);outline-offset:3px}
+.klein{font-size:.9rem;color:var(--grau)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.6rem;border:2px solid var(--rot);border-radius:2rem;background:var(--rot);color:#fff;font-weight:650;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.knopf:hover{background:#a52615;border-color:#a52615}
+.knopf:active{transform:translateY(1px)}
+
+.kopf{position:fixed;z-index:50;inset:0 0 auto;height:var(--kopf);display:flex;align-items:center;gap:2rem;padding:0 var(--rand);background:var(--kalk)}
+.marke{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;margin-right:auto;font-size:1.45rem;font-weight:680;font-stretch:112%;letter-spacing:-.03em;text-decoration:none}
+.marke svg{width:2.1rem;fill:none;stroke-width:4;stroke-linecap:round}
+.marke .rot{stroke:var(--rot)}.marke .blau{stroke:var(--blau)}
+.kopf nav{display:flex;gap:1.8rem}
+.kopf nav a{padding:.7rem 0;font-size:.98rem;text-decoration:none;text-underline-offset:.4em}
+.kopf nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.kopf-ruf{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.2rem;border-radius:2rem;background:var(--gruen);color:#fff;font-weight:620;text-decoration:none;white-space:nowrap}
+.kopf-ruf:hover{background:var(--tief)}
+
+/* Röntgenblick */
+.wand{position:relative;background:var(--kalk)}
+.js .wand{height:calc(var(--h) * 4.4)}
+.wand-feld{position:relative;height:var(--h);min-height:30rem;overflow:hidden}
+.js .wand-feld{position:sticky;top:0;touch-action:pan-y;cursor:none}
+.raum{--v:1.7686;--b:max(100vw,calc((var(--h) - var(--kopf) - var(--hinweis)) * var(--v)));position:absolute;width:var(--b);height:calc(var(--b) / var(--v));left:calc(50% - var(--b) / 2);top:calc(var(--kopf) + (var(--h) - var(--kopf) - var(--hinweis) - var(--b) / var(--v)) / 2)}
+.raum picture,.raum img,.raum video,.dahinter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+#dusche{opacity:0;transition:opacity .7s}
+#dusche.an{opacity:1}
+.dahinter{clip-path:inset(0 0 100% 0)}
+html:not(.js) .dahinter{display:none}
+.linse{position:absolute;left:0;top:0;width:0;height:0;border-radius:50%;border:3px solid #fff;box-shadow:0 12px 40px rgba(4,24,19,.5),inset 0 0 26px rgba(4,24,19,.55);pointer-events:none;will-change:transform}
+html:not(.js) .linse,html:not(.js) .schilder{display:none}
+.wand-titel{position:absolute;left:30.2%;top:15.5%;width:27.5%;color:#fff;pointer-events:none;text-shadow:0 1px 22px rgba(4,24,19,.55)}
+h1{font-size:calc(var(--b) * .0455);font-weight:660;line-height:1;letter-spacing:-.03em;text-wrap:initial}
+.wand-titel p{margin-top:1.3rem;font-size:1.1rem;font-weight:500;max-width:21rem;line-height:1.4;text-wrap:balance}
+.mit-finger{display:none}
+@media (hover:none){.mit-finger{display:inline}.mit-maus{display:none}}
+.schilder{list-style:none;margin:0;padding:0}
+.schilder li{--f:var(--tinte);position:absolute;display:flex;align-items:center;gap:.5rem;padding:.35rem .8rem;border-radius:1.2rem;background:var(--weiss);color:var(--tinte);font-size:.95rem;font-weight:620;line-height:1.3;white-space:nowrap;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.schilder li::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--f)}
+.schilder.da li{opacity:1;transform:translate(-50%,-50%)}
+.schilder li:nth-child(2){transition-delay:.08s}.schilder li:nth-child(3){transition-delay:.16s}.schilder li:nth-child(4){transition-delay:.24s}.schilder li:nth-child(5){transition-delay:.32s}
+.s-dusche{left:69%;top:44%;--f:#b98a35!important}.s-warm{left:13.8%;top:68.3%;--f:var(--rot)!important}.s-kalt{left:59.2%;top:71.2%;--f:var(--blau)!important}.s-ab{left:34.8%;top:80%;--f:#7d8485!important}.s-wc{left:89.4%;top:55%;--f:#e3b100!important}
+.zettel{position:absolute;left:calc(50% - 14rem);top:calc(var(--kopf) + 5.5vh);width:min(25rem,86vw);padding:1.7rem 1.8rem 1rem;background:var(--weiss);border-radius:.4rem;opacity:0;transform:translateY(1.5rem);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.zettel h2{font-size:1.85rem;margin-bottom:.9rem}
+.fertig{position:absolute;left:calc(50% - var(--fb,0px));top:26%;width:min(24rem,80vw);color:#fff;opacity:0;visibility:hidden;transform:translateY(1.5rem);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+.fertig h2{margin-bottom:1.6rem;text-shadow:0 1px 22px rgba(4,24,19,.55)}
+.zettel.da,.fertig.da{opacity:1;transform:none}
+.fertig.da{visibility:visible;transition-delay:0s}
+html:not(.js) .zettel,html:not(.js) .fertig{display:none}
+@media (min-aspect-ratio:4/5){.fertig{left:calc(50% - 17.5vw)}}
+
+/* Leistungen */
+.leistungen,.tausch,.anfrage{padding:clamp(4.5rem,11vh,8rem) var(--rand)}
+.leistungen h2{max-width:17em}
+.satz{margin:1.4rem 0 3.5rem;max-width:34rem;font-size:1.2rem}
+.liste{list-style:none;margin:0 0 1.4rem;padding:0;border-top:2px solid var(--tinte)}
+.liste li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,4fr);gap:1rem clamp(1.5rem,4vw,4rem);padding:1.7rem 0;border-bottom:1px solid var(--linie)}
+.liste h3{font-size:clamp(1.5rem,2.2vw,2.1rem)}
+.liste p{margin:0;max-width:34rem}
+.liste dl{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0}
+dt{font-size:.9rem;color:var(--grau)}
+dd{margin:0;font-weight:620;font-variant-numeric:tabular-nums}
+
+/* Löten */
+.naht{position:relative;height:min(100vh,56.5vw);min-height:34rem;background:#0a0f10;color:#fff;overflow:hidden}
+.naht video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.naht-text{position:absolute;left:var(--rand);bottom:clamp(2rem,7vh,5rem);width:min(29rem,calc(100% - 2*var(--rand)));padding:1.8rem 2rem 1rem;background:#0c1b1a;border-radius:.4rem}
+.naht-text h2{font-size:clamp(1.9rem,2.9vw,2.7rem);margin-bottom:.9rem}
+.film-knopf{position:absolute;right:var(--rand);top:1.5rem;min-height:2.75rem;padding:0 1.1rem;border:0;border-radius:2rem;background:#0c1b1a;color:#fff;font-size:.95rem;font-weight:600}
+.film-knopf:hover{background:#1b3330}
+
+/* Wärme */
+.waerme{display:grid;grid-template-columns:minmax(0,1fr) minmax(22rem,31rem);background:var(--gruen);color:#fff}
+.stube{position:relative;overflow:hidden;min-height:min(46rem,92vh)}
+.stube img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+.stube .warm{opacity:0}
+.regler{display:flex;flex-direction:column;justify-content:center;padding:3.5rem clamp(1.5rem,3vw,3rem)}
+.regler h2{font-size:clamp(2.1rem,3.2vw,3rem)}
+.drehknopf{position:relative;width:min(17rem,74vw);margin:1.6rem 0 1rem -.6rem;touch-action:none;cursor:grab;border-radius:50%}
+.drehknopf:active{cursor:grabbing}
+.drehknopf:focus-visible{outline-color:#fff}
+.drehknopf svg{display:block;width:100%}
+.bogen,.bogen-an{fill:none;stroke-width:12;stroke-linecap:round;stroke:#2c5a50}
+.bogen-an{stroke:#fff;stroke-dasharray:0 200}
+.koerper{fill:var(--weiss)}
+.kerbe{stroke:var(--rot);stroke-width:7;stroke-linecap:round}
+#griff{transform-origin:120px 120px}
+#grad{position:absolute;inset:0;display:grid;place-items:center;color:var(--tinte);font-size:3.3rem;font-weight:660;letter-spacing:-.04em;font-variant-numeric:tabular-nums;pointer-events:none;padding-left:.2em}
+.grad-text{min-height:3.4em;max-width:24rem;font-size:1.15rem;margin-bottom:1rem}
+.kosten{margin:0 0 .5rem;padding-top:1rem;border-top:1px solid #3a6a5f}
+.kosten strong{display:block;font-size:1.6rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.waerme .klein{color:#b9cdc6;margin:0}
+
+/* Heizungstausch */
+.tausch h2{margin-bottom:clamp(2rem,5vh,3.5rem)}
+.tausch-raster{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.tausch figure{margin:0 0 0 calc(var(--rand) * -1)}
+.tausch figure img{width:100%}
+.tage{--t:0;position:relative;list-style:none;margin:0;padding:0 0 0 2.6rem}
+.tage::before,.tage::after{content:"";position:absolute;left:.35rem;top:.4rem;bottom:.4rem;width:.6rem;border-radius:.3rem;background:var(--blau)}
+.tage::after{background:var(--rot);clip-path:inset(0 0 calc(100% - var(--t) * 100%) 0 round .3rem)}
+.tage li{padding:0 0 1.7rem}
+.tage li:last-child{padding-bottom:0}
+.tage h3{margin-bottom:.35rem}
+.tage p{margin:0;max-width:30rem}
+
+/* Haupthahn */
+.haupthahn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--weiss)}
+.hahn-bild{position:relative;aspect-ratio:1;max-height:56rem;width:100%;overflow:hidden;container-type:size}
+.hahn-bild>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rad{--s:58.6cqmax;position:absolute;left:calc(50% - 1.04cqmax);top:calc(50% - .71cqmax);width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);padding:0;border:0;border-radius:50%;background:none;touch-action:pan-y;cursor:grab}
+.rad:active{cursor:grabbing}
+.rad img{width:100%;filter:drop-shadow(0 10px 12px rgba(30,20,10,.35));pointer-events:none;will-change:transform}
+.wasser{position:absolute;left:0;right:0;top:100%;height:100%;background:rgba(28,95,192,.45);pointer-events:none;z-index:2}
+.wasser svg{position:absolute;left:0;bottom:calc(100% - 1px);width:200%;height:22px;fill:rgba(28,95,192,.45);animation:welle 5s linear infinite}
+@keyframes welle{to{transform:translateX(-50%)}}
+.hahn-text{align-self:center;padding:3.5rem clamp(1.5rem,5vw,5rem)}
+.hahn-text h2{font-size:clamp(2.1rem,3.6vw,3.4rem)}
+.liter{margin:1.8rem 0 1.3rem;max-width:26rem;min-height:8.2rem}
+.liter strong{display:block;font-size:clamp(3.2rem,6.4vw,5.6rem);font-weight:660;font-stretch:108%;letter-spacing:-.045em;line-height:1.05;color:var(--blau);font-variant-numeric:tabular-nums}
+.hahn-text>p{max-width:30rem}
+.knopf-linie{min-width:12rem;margin-bottom:1.8rem;background:transparent;border-color:var(--tinte);color:var(--tinte)}
+.knopf-linie:hover{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.ruf{margin:1.6rem 0 0}
+.ruf a{display:inline-flex;align-items:center;min-height:2.9rem;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:660;letter-spacing:-.03em;text-decoration-thickness:3px;text-underline-offset:.16em;line-height:1.4;font-variant-numeric:tabular-nums}
+.ruf span{display:block;color:var(--grau)}
+
+/* Anfrage */
+.anfrage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem clamp(2.5rem,7vw,7rem)}
+.anfrage h2{margin-bottom:1.4rem}
+.anfrage>div>p{max-width:28rem}
+.daten{margin:2rem 0 0}
+.daten div{display:grid;grid-template-columns:6.5rem 1fr;align-items:center;min-height:2.75rem;border-top:1px solid var(--linie)}
+.daten a{display:inline-flex;align-items:center;min-height:2.75rem}
+fieldset{margin:0 0 1.5rem;padding:0;border:0}
+legend{padding:0;margin-bottom:.6rem;font-weight:620}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips label{position:relative}
+.chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:2.9rem;padding:0 1.2rem;border:2px solid var(--linie);border-radius:2rem;background:var(--weiss);font-weight:580}
+.chips input:checked+span{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--blau);outline-offset:2px}
+.felder{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.5rem}
+.felder label{font-weight:620}
+.ganz{grid-column:1/-1}
+.felder input,.felder textarea{display:block;width:100%;min-height:3.25rem;margin-top:.4rem;padding:.7rem .9rem;border:2px solid var(--linie);border-radius:.4rem;background:var(--weiss);color:inherit;font:inherit;font-weight:400;resize:vertical}
+.felder input:focus,.felder textarea:focus{border-color:var(--gruen);outline:none}
+.meldung{margin:1.2rem 0 0;padding:1rem 1.2rem;border-radius:.4rem;background:var(--gruen);color:#fff}
+
+.fuss{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 3rem;padding:2.5rem var(--rand);background:var(--tief);color:#cfddd7;font-size:.95rem}
+.fuss p{margin:0;max-width:36rem}
+.muster-hinweis{position:fixed;z-index:60;inset:auto 0 0;height:var(--hinweis);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 .4rem 0 var(--rand);background:var(--tief);color:#fff;font-size:.92rem}
+.muster-hinweis p{margin:0;line-height:1.25}
+.muster-hinweis a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.1rem;border-radius:.3rem;background:var(--kalk);color:var(--tinte);font-weight:620;text-decoration:none;white-space:nowrap}
+.muster-hinweis.blinkt{animation:blinkt 1.2s}
+@keyframes blinkt{30%,70%{background:var(--rot)}}
+
+@media (max-aspect-ratio:4/5){
+    .raum{--v:.5655}
+    .wand-titel{left:calc(50% - 50vw + var(--rand));top:13%;width:calc(100vw - 2*var(--rand))}
+    h1{font-size:clamp(2.6rem,12.4vw,6rem);max-width:6.6em}
+    .wand-titel p{margin-top:.9rem}
+    .zettel{left:var(--rand);right:var(--rand);width:auto;max-width:30rem;top:calc(var(--kopf) + 1.2rem);padding:1.2rem 1.3rem .5rem}
+    .zettel h2{font-size:1.55rem;margin-bottom:.6rem}.zettel p{font-size:1rem;line-height:1.5}
+    .fertig{left:var(--rand);top:19%;width:calc(100vw - 2*var(--rand))}
+    .fertig h2{font-size:clamp(2.6rem,12vw,5.5rem)}
+    .s-wc{display:none!important}
+    .s-dusche{left:69%;top:53%}.s-warm{left:28%;top:74.2%}.s-kalt{left:66%;top:75.7%}.s-ab{left:52%;top:79.9%}
+}
+@media (min-width:600px) and (max-aspect-ratio:4/5){.wand-titel{top:17%}h1{font-size:9.6vw}.fertig h2{font-size:8.6vw}.fertig .knopf{width:auto}}
+@media (max-width:1250px) and (min-aspect-ratio:4/5){.zettel{left:calc(50% - 21rem)}.s-wc{left:86%}}
+@media (max-width:1000px){.kopf nav{display:none}}
+@media (max-width:900px){
+    .nur-breit{display:none}
+    :root{--kopf:3.6rem}
+    .liste li{grid-template-columns:1fr;gap:.6rem}
+    .liste dl{margin-top:.5rem}
+    .naht{height:auto;min-height:0;background:#0c1b1a}
+    .naht video{position:static;height:auto;aspect-ratio:4/3.4;object-position:60% 50%}
+    .naht-text{position:static;width:auto;border-radius:0;padding:2rem var(--rand) 2.2rem}
+    .film-knopf{top:1rem}
+    .waerme{grid-template-columns:1fr}
+    .stube{min-height:0;aspect-ratio:4/3}
+    .regler{padding:2.5rem var(--rand) 3.5rem}
+    .drehknopf{margin-inline:auto}
+    .tausch-raster,.haupthahn,.anfrage{grid-template-columns:1fr}
+    .tausch figure{margin:0 calc(var(--rand) * -1)}
+    .hahn-text{padding:2.5rem var(--rand) 4rem}
+    .liter{min-height:7.5rem}
+    .muster-hinweis{padding-left:1rem;font-size:.82rem}
+    .muster-hinweis a{font-size:.85rem;white-space:normal;line-height:1.15;max-width:10.5rem;text-align:center}
+}
+@media (max-width:480px){.felder{grid-template-columns:1fr}.kopf-ruf{padding:0 1rem;font-size:.95rem}.knopf{width:100%}}
+
+.ruhig{scroll-behavior:auto}
+.ruhig *,.ruhig *::before,.ruhig *::after{animation:none!important;transition:none!important}

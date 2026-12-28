@@ -1,0 +1,184 @@
+/* Blauweite, Musterseite von MW Webdesign. Papier, Lagunentürkis, Messing. */
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("archivo-variable-latin.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-style:normal;font-weight:100 900;font-display:swap;src:url("onest-latin.woff2") format("woff2")}
+
+:root{
+    --papier:#F5EFE4; --papier-2:#EDE4D3; --tinte:#0F3437; --tinte-2:#3E5C5E; --linie:rgba(15,52,55,.16);
+    --lagune:#1A8F8C; --lagune-hell:#BFE6E2; --messing:#A87B36; --messing-hell:#E3C68F;
+    --rand:clamp(20px,5vw,80px); --weich:cubic-bezier(.2,.7,.2,1);
+    --titel:"Archivo","Helvetica Neue",Arial,sans-serif; --text:"Onest","Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--papier);color:var(--tinte);font:400 1.0625rem/1.65 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lagune);outline-offset:3px}
+h1,h2{font-family:var(--titel);font-weight:300;font-stretch:112%;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(2rem,4.4vw,3.6rem)}
+h3{font-family:var(--titel);font-weight:500;font-stretch:104%;font-size:1.35rem;line-height:1.2;letter-spacing:-.005em}
+.nur-schmal{display:none}
+
+/* ---------- Kopf ---------- */
+.kopf{position:fixed;z-index:50;inset:0 0 auto 0;display:flex;align-items:center;gap:2rem;padding:18px var(--rand);color:#fff;transition:background .4s,color .4s,padding .4s,box-shadow .4s}
+.kopf.flaeche{background:rgba(245,239,228,.92);color:var(--tinte);padding-block:12px;box-shadow:0 1px 0 var(--linie);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.marke{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--titel);font-stretch:118%;font-weight:450;font-size:1.15rem;letter-spacing:.04em}
+.marke svg{width:34px;height:20px}
+.menue{display:flex;gap:1.8rem;margin-left:auto;font-size:.95rem}
+.menue a{text-decoration:none;opacity:.86}
+.menue a:hover{opacity:1;text-decoration:underline;text-underline-offset:.3em}
+.termin{display:inline-flex;align-items:center;min-height:42px;padding:0 1.1rem;border:1px solid currentColor;border-radius:99px;text-decoration:none;font-size:.95rem;white-space:nowrap;transition:background .3s,color .3s}
+.termin:hover{background:var(--tinte);color:var(--papier);border-color:var(--tinte)}
+
+/* ---------- Auftakt ---------- */
+.auftakt{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.auftakt-bild,.auftakt-bild img{position:absolute;inset:0;width:100%;height:100%}
+.auftakt-bild img{object-fit:cover;object-position:50% 60%}
+.auftakt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,33,.35) 0%,rgba(8,30,33,0) 28%,rgba(8,30,33,0) 45%,rgba(8,30,33,.72) 100%)}
+.auftakt-text{position:relative;z-index:1;width:min(1240px,100%);margin:0 auto;padding:0 var(--rand) clamp(48px,9vh,110px)}
+.ort{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:1.2rem}
+.auftakt h1{font-size:clamp(2.6rem,7.6vw,6.6rem);max-width:13ch}
+.vorspann{max-width:46ch;margin-top:1.6rem;font-size:clamp(1.05rem,1.4vw,1.2rem);color:rgba(255,255,255,.88)}
+.auftakt-wege{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem 2rem;margin-top:2.2rem}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6rem;border:0;border-radius:99px;background:var(--papier);color:var(--tinte);text-decoration:none;font-weight:550;cursor:pointer;transition:background .3s,transform .3s var(--weich)}
+.knopf:hover{background:#fff;transform:translateY(-2px)}
+.leise{text-underline-offset:.35em;text-decoration-thickness:1px}
+
+/* ---------- Route: Paar vor wechselnden Orten ---------- */
+.route{padding:clamp(80px,12vw,160px) 0 clamp(40px,6vw,80px)}
+.route-kopf{width:min(1240px,100%);margin:0 auto;padding:0 var(--rand)}
+.route-kopf h2{max-width:16ch}
+.route-kopf p{max-width:48ch;margin-top:1.2rem;color:var(--tinte-2)}
+.route-feld{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);margin-top:clamp(32px,5vw,64px)}
+.szene{grid-column:1/-1;grid-row:1;align-self:start;position:sticky;top:0;height:100svh;overflow:hidden;background:#0f3437}
+.ort-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+.paar{position:absolute;left:36%;bottom:7svh;height:min(72svh,700px);width:auto;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 18px 14px rgba(0,0,0,.35));will-change:opacity,transform}
+.ort-bild[data-ort="0"],.paar[data-ort="0"]{opacity:1}
+.szene::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(180deg,transparent,rgba(8,30,32,.45));pointer-events:none}
+.flug{position:absolute;z-index:2;left:36%;top:calc(64px + 3svh + 56px);transform:translateX(-50%);padding:.45rem 1rem;border-radius:99px;background:rgba(245,239,228,.92);font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ziel-wahl{position:absolute;z-index:2;left:36%;top:calc(64px + 3svh);transform:translateX(-50%);display:flex;gap:.4rem;padding:.3rem;border-radius:99px;background:rgba(245,239,228,.92)}
+.ziel-wahl button{min-height:38px;padding:0 1rem;border:0;border-radius:99px;background:none;cursor:pointer;font-size:.9rem;color:var(--tinte-2);transition:background .3s,color .3s}
+.ziel-wahl button[aria-pressed="true"]{background:var(--tinte);color:var(--papier)}
+.ziele{grid-column:2;grid-row:1;position:relative;z-index:3;display:grid;gap:70vh;padding:95vh var(--rand) 60vh 0}
+.ziel{padding:clamp(1.4rem,2.4vw,2.2rem);border-radius:6px;background:rgba(245,239,228,.95);box-shadow:0 30px 60px -30px rgba(8,30,32,.6)}
+.ziel-ort{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lagune)}
+.ziel h3{margin-top:.5rem;font-size:clamp(1.6rem,2.4vw,2.1rem);font-weight:350;font-stretch:110%}
+.ziel>p:not(.ziel-ort){margin-top:.9rem;color:var(--tinte-2);max-width:44ch}
+.ziel-daten{margin-top:1.4rem;border-top:1px solid var(--linie)}
+.ziel-daten div{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--linie);font-size:.95rem}
+.ziel-daten dt{color:var(--tinte-2)}
+.ziel-daten dd{text-align:right;font-weight:500}
+
+/* ---------- Atelier ---------- */
+.atelier{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,90px);padding:clamp(60px,9vw,130px) var(--rand) clamp(60px,9vw,130px) 0}
+.atelier-bild img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:0 3px 3px 0}
+.atelier-text p{margin-top:1.2rem;max-width:44ch;color:var(--tinte-2)}
+.atelier-klein{margin-top:2rem;width:min(100%,420px);aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+
+/* ---------- Zeit ---------- */
+.zeit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,90px);width:min(1320px,100%);margin:0 auto;padding:clamp(40px,7vw,100px) var(--rand)}
+.zahl{font-family:var(--titel);font-weight:200;font-stretch:120%;font-size:clamp(6rem,16vw,13rem);line-height:.8;color:var(--messing);letter-spacing:-.04em}
+.zeit h2{margin-top:1.4rem;max-width:14ch}
+.zeit-text>p:last-child{margin-top:1.2rem;max-width:46ch;color:var(--tinte-2)}
+.zeit-bild{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:60% 50%;border-radius:50% 50% 3px 3px}
+
+/* ---------- Reiseentwurf ---------- */
+.entwurf{margin-top:clamp(40px,6vw,90px);padding:clamp(70px,10vw,140px) var(--rand);background:var(--papier-2)}
+.entwurf-kopf{width:min(1240px,100%);margin:0 auto}
+.entwurf-kopf h2{max-width:15ch}
+.entwurf-kopf p{max-width:52ch;margin-top:1.2rem;color:var(--tinte-2)}
+.entwurf-feld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;width:min(1240px,100%);margin:clamp(36px,5vw,64px) auto 0}
+.entwurf-bild{position:sticky;top:110px;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.tage{padding:clamp(26px,3.4vw,48px);background:#FBF8F2;border:1px solid var(--linie);box-shadow:0 30px 60px -40px rgba(15,52,55,.5)}
+.tage li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);column-gap:1.2rem;padding:1.3rem 0;border-bottom:1px dashed var(--linie);opacity:.32;transform:translateY(10px);transition:opacity .7s var(--weich),transform .7s var(--weich)}
+.tage li:last-child{border-bottom:0}
+.tage li.da{opacity:1;transform:none}
+.tage b{grid-row:span 2;font-family:var(--titel);font-weight:500;font-stretch:115%;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--messing);padding-top:.25rem}
+.tage h3{font-size:1.15rem}
+.tage p{margin-top:.35rem;color:var(--tinte-2);font-size:.98rem}
+
+/* ---------- Berater und Gäste ---------- */
+.berater,.gaeste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,90px);width:min(1320px,100%);margin:0 auto;padding:clamp(70px,10vw,140px) var(--rand) 0}
+.berater-bild,.gaeste-bild{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.berater-bild{object-position:72% 50%}
+.gaeste-bild{object-position:70% 50%}
+.berater-text p,.gaeste-text p{margin-top:1.2rem;max-width:46ch;color:var(--tinte-2)}
+.berater-text h2,.gaeste-text h2{max-width:14ch}
+.zitat,.stimme{font-family:var(--titel);font-weight:300;font-stretch:108%;font-size:clamp(1.3rem,2vw,1.7rem)!important;line-height:1.3;color:var(--tinte)!important;padding-left:1.2rem;border-left:2px solid var(--messing)}
+.zitat-name{margin-top:.7rem!important;font-size:.9rem;padding-left:1.2rem}
+
+/* ---------- Reisewunsch ---------- */
+.wunsch{position:relative;margin-top:clamp(70px,10vw,140px);padding:clamp(60px,9vw,130px) var(--rand);display:flex;justify-content:flex-end;min-height:100svh;align-items:center}
+.wunsch-bild,.wunsch-bild img{position:absolute;inset:0;width:100%;height:100%}
+.wunsch-bild img{object-fit:cover}
+.wunsch-karte{position:relative;z-index:1;width:min(560px,100%);padding:clamp(26px,3.4vw,46px);background:rgba(245,239,228,.95);border-radius:3px;box-shadow:0 40px 80px -40px rgba(8,30,33,.7)}
+.wunsch-karte>p{margin-top:1rem;color:var(--tinte-2)}
+.formular{display:grid;gap:1rem;margin-top:1.6rem}
+.formular label{display:grid;gap:.35rem;font-size:.88rem;color:var(--tinte-2)}
+.formular input,.formular select,.formular textarea{width:100%;min-height:46px;padding:.6rem .8rem;border:1px solid var(--linie);border-radius:3px;background:#FBF8F2;color:var(--tinte);font-size:1rem}
+.formular textarea{resize:vertical}
+.formular input:focus,.formular select:focus,.formular textarea:focus{outline:2px solid var(--lagune);outline-offset:0;border-color:transparent}
+.zeile{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.formular .knopf{background:var(--tinte);color:var(--papier);margin-top:.4rem}
+.formular .knopf:hover{background:var(--lagune)}
+.formular-ok{padding:.9rem 1rem;border-left:2px solid var(--lagune);background:rgba(26,143,140,.08);font-size:.95rem}
+
+/* ---------- Fuß ---------- */
+.fuss{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;padding:clamp(48px,6vw,80px) var(--rand) 110px;background:var(--tinte);color:rgba(245,239,228,.78);font-size:.95rem}
+.fuss h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--messing-hell);font-weight:500;margin-bottom:.6rem}
+.fuss-name{font-family:var(--titel);font-stretch:118%;font-size:1.3rem;color:var(--papier);margin-bottom:.4rem}
+.fuss a{color:var(--papier)}
+.fuss-recht{grid-column:1/-1;padding-top:1.6rem;border-top:1px solid rgba(245,239,228,.16);font-size:.85rem}
+
+/* ---------- Muster-Hinweis ---------- */
+.muster-hinweis{position:fixed;z-index:60;right:1rem;bottom:1rem;max-width:calc(100% - 2rem);display:flex;align-items:center;gap:.9rem;padding:.5rem .5rem .5rem 1rem;background:var(--tinte);color:rgba(245,239,228,.82);border-radius:99px;font-size:.85rem;box-shadow:0 .6rem 1.6rem rgba(8,30,33,.3)}
+.muster-hinweis strong{color:var(--papier);font-weight:600}
+.muster-hinweis a{flex:none;padding:.45rem .9rem;border-radius:99px;background:var(--papier);color:var(--tinte);text-decoration:none;font-weight:550}
+.muster-hinweis.blinkt{animation:blink .9s 2}
+@keyframes blink{50%{box-shadow:0 0 0 6px rgba(26,143,140,.5)}}
+
+/* ---------- Schmal ---------- */
+@media (max-width:980px){
+    .menue{display:none}
+    .route-feld{grid-template-columns:1fr}
+    .ziele{grid-column:1;gap:60vh;padding:90vh var(--rand) 50vh}
+    .paar,.flug,.ziel-wahl{left:50%}
+    .paar{bottom:9svh;height:auto;width:min(94vw,50svh)}
+    .ziel-wahl{top:calc(56px + 2svh)}
+    .flug{top:calc(56px + 2svh + 54px);font-size:.8rem}
+    .atelier,.zeit,.entwurf-feld,.berater,.gaeste{grid-template-columns:1fr}
+    .atelier{padding-left:var(--rand)}
+    .atelier-bild img{border-radius:3px}
+    .entwurf-bild{position:static;aspect-ratio:16/10}
+    .gaeste-bild{order:-1}
+    .berater-bild,.gaeste-bild{aspect-ratio:4/3}
+    .zeit-bild{aspect-ratio:4/3;border-radius:3px}
+    .fuss{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+    .nur-breit{display:none}.nur-schmal{display:inline}
+    .kopf{gap:1rem}
+    .termin{min-height:38px;padding:0 .9rem;font-size:.85rem}
+    .zeile{grid-template-columns:1fr}
+    .tage li{grid-template-columns:1fr}
+    .tage b{grid-row:auto;padding:0 0 .2rem}
+    .muster-hinweis{left:.6rem;right:.6rem;bottom:.6rem;max-width:none;justify-content:space-between;font-size:.78rem;gap:.6rem}
+    .muster-hinweis strong{font-weight:600}
+    .muster-hinweis p{line-height:1.3}
+    .muster-hinweis a{padding:.4rem .75rem}
+    .ziel-wahl button{padding:0 .75rem;font-size:.85rem}
+    .wunsch{padding-inline:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    .tage li{opacity:1;transform:none}
+}
+.ruhig *,.ruhig *::before,.ruhig *::after{transition:none!important;animation:none!important}
+.ruhig{scroll-behavior:auto}
+.ruhig .tage li{opacity:1;transform:none}
+@media print{.kopf,.muster-hinweis,.szene{display:none!important}}

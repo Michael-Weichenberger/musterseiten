@@ -1,0 +1,58 @@
+/* All'Ulivo, Trattoria bei Tag. Idee: Der Besucher sagt, wie groß der Hunger ist, und der Leinentisch füllt sich. */
+@font-face{font-family:Fraunces;src:url(schrift/fraunces-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--schrift:Fraunces,Georgia,serif;--tinte:#2b2a1c;--leise:#62604a;--grund:#f3eee2;--fokus:#b4502a;--knopf:#4a5527;--knopftext:#fbf8ef;--fett:600;--feld:#fffdf7;--feldrand:#2b2a1c80;--rund:999px;--leiste:#3a421f;--leistentext:#fbf8ef;--linie:#2b2a1c2b;--oliv:#4a5527;--tomate:#a8431f;--leinen:#fbf8ef}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 var(--schrift);color:var(--tinte);background:var(--grund);padding-bottom:48px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+[hidden]{display:none!important}
+.rahmen{width:min(1320px,100% - 80px);margin-inline:auto}
+.sprung{position:absolute;left:-999px}.sprung:focus{left:16px;top:16px;z-index:30;padding:12px 16px;background:#fff;color:#111}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;text-align:center;line-height:1.25;border:0;background:var(--knopf);color:var(--knopftext);font-weight:var(--fett);text-decoration:none;cursor:pointer;transition:background-color .18s}
+.menue-knopf{display:none}
+.anfrage label{display:grid;gap:4px}
+.anfrage input,.anfrage select,.anfrage textarea{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--feldrand);background:var(--feld);border-radius:var(--rund)}
+.muster-hinweis{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:24px;min-height:48px;padding:8px 24px;background:var(--leiste);color:var(--leistentext);font-size:15px;line-height:1.3}
+@media (max-width:760px){body{font-size:17px}.rahmen{width:calc(100% - 40px)}.menue-knopf{display:block;margin-left:auto;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:var(--rund);background:none}
+.menue{display:none!important}.menue.offen{display:flex!important;position:absolute;z-index:15;left:12px;right:12px;top:68px;flex-direction:column;gap:0;padding:8px 20px;background:var(--leiste);color:var(--leistentext);border-radius:var(--rund)}.menue.offen a{padding:12px 0;font-size:18px}
+.muster-hinweis{justify-content:space-between;gap:12px;padding:8px 20px;font-size:14px}.muster-hinweis span{display:none}.muster-hinweis a{text-align:right}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+body{font-size:19px;font-variation-settings:"opsz" 14}
+h1,h2{font-weight:400;letter-spacing:-.025em;line-height:1.02;font-variation-settings:"opsz" 144}h1{font-size:clamp(44px,6.6vw,104px)}h2{font-size:clamp(34px,4vw,60px)}h3{font-weight:600;font-size:21px}
+.knopf{border-radius:28px;padding:10px 28px;text-align:center;line-height:1.25}.knopf:hover{background:#39421d}
+.anfrage input,.anfrage select{border-radius:8px}
+.kopf{position:relative;display:flex;align-items:center;gap:32px;padding:22px 40px}
+.marke{font-size:30px;letter-spacing:-.02em;text-decoration:none;font-variation-settings:"opsz" 144}.marke::first-letter{color:var(--oliv)}
+.menue{display:flex;gap:28px;margin-left:auto}.menue a{text-decoration:none}.menue a:hover{text-decoration:underline}
+.frage{padding:40px 0 36px;display:grid;grid-template-columns:8fr 4fr;gap:24px 72px;align-items:end}.frage p{color:var(--leise)}
+.tisch{position:relative;height:min(52vw,680px);overflow:hidden;background:#e6dfcf}
+.tisch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.tisch img.da{opacity:1}
+.hunger{position:relative;z-index:2;margin-top:-44px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--leinen);border-radius:20px;box-shadow:0 18px 40px #2b2a1c1f;overflow:hidden}
+.hunger label{position:relative;display:block;padding:22px 28px 24px;border-left:1px solid var(--linie);cursor:pointer}.hunger label:first-child{border-left:0}
+.hunger input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.hunger strong{display:block;font-size:26px;font-weight:500;letter-spacing:-.015em;line-height:1.15}.hunger span{display:block;margin-top:4px;color:var(--leise);font-size:17px}
+.hunger label:has(input:checked){background:var(--oliv);color:var(--leinen)}.hunger label:has(input:checked) span{color:#fbf8efd0}
+.hunger label:has(input:focus-visible){outline:3px solid var(--fokus);outline-offset:-3px}
+.gedeck{padding-top:64px;display:grid;grid-template-columns:4fr 8fr;gap:24px 72px}
+.gedeck h2{font-size:clamp(28px,2.8vw,40px)}
+.gedeck ul{list-style:none;padding:0}.gedeck li{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid var(--linie);font-size:22px}.gedeck li span:last-child{color:var(--tomate);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gedeck .zusammen{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px;margin-top:20px;font-weight:600}
+.karte{margin-top:120px;padding-block:104px;background:var(--oliv);color:var(--leinen)}
+.karte h2{max-width:14em}.gaenge{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px 48px}
+.gang h3{padding-bottom:12px;border-bottom:1px solid #fbf8ef59;color:#e8d9a6}
+.gang dl div{padding:14px 0;border-bottom:1px solid #fbf8ef26}.gang dt{display:flex;justify-content:space-between;gap:16px;font-weight:500}.gang dt span{font-variant-numeric:tabular-nums;white-space:nowrap}.gang dd{margin:2px 0 0;color:#fbf8efc4;font-size:17px}
+.hof{padding-top:120px;display:grid;grid-template-columns:7fr 5fr;gap:40px 72px;align-items:center}.hof img{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:20px}.hof p{margin-top:16px}
+.zeiten{margin-top:28px;border-top:1px solid var(--tinte)}.zeiten div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--linie);font-variant-numeric:tabular-nums}.zeiten dd{margin:0;text-align:right;white-space:nowrap}
+.hand{padding-top:120px;display:grid;grid-template-columns:5fr 7fr;gap:40px 72px;align-items:center}.hand img{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:20px;order:2}.hand p{margin-top:16px;max-width:28em}
+.platz{padding-top:120px;display:grid;grid-template-columns:5fr 7fr;gap:40px 72px}.platz h2+p{margin-top:16px;color:var(--leise)}.platz address{margin-top:28px;font-style:normal}
+.anfrage{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 20px;padding:32px;background:var(--leinen);border-radius:20px}.anfrage .halb{grid-column:span 3}.anfrage .knopf{justify-self:start;grid-column:1/-1}.ok{grid-column:1/-1;padding:16px 20px;background:var(--oliv);color:var(--leinen);border-radius:12px}
+.mw{margin-top:120px;padding-block:56px 72px;border-top:1px solid var(--linie)}.mw h2{font-size:clamp(28px,2.8vw,40px)}.mw p{margin-top:16px;max-width:44em}.mw-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+@media (min-width:761px){.anfrage .halb{grid-column:auto}.anfrage label:nth-of-type(4),.anfrage label:nth-of-type(5){grid-column:span 1}.anfrage label:nth-of-type(4){grid-column:1/3}}
+@media (max-width:1000px){.frage,.gedeck,.hof,.hand,.platz{grid-template-columns:1fr}.gaenge{grid-template-columns:1fr 1fr}.hand img{order:0}}
+@media (max-width:760px){.kopf{padding:14px 20px}.marke{font-size:26px}.frage{padding:20px 0 24px}.tisch{height:100vw}.hunger{margin-top:-28px;grid-template-columns:1fr;border-radius:16px}.hunger label{padding:14px 20px;border-left:0;border-top:1px solid var(--linie)}.hunger label:first-child{border-top:0}.hunger strong{font-size:22px}.hunger span{font-size:16px}
+.gedeck{padding-top:48px}.gedeck li{font-size:19px}.karte{margin-top:72px;padding-block:64px}.gaenge{grid-template-columns:1fr;margin-top:32px}.hof,.hand,.platz{padding-top:72px}.anfrage{grid-template-columns:1fr;padding:20px}.anfrage .halb{grid-column:auto}.mw{margin-top:72px}.menue.offen{border-radius:16px}}

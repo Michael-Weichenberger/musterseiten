@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Steuerkanzlei | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website einer Steuerkanzlei aussehen. Ein Schuhkarton voller Belege wird beim Scrollen zu einem geordneten Regal. Kanzlei und Angaben sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <!-- Musterseite von MW Webdesign. Kanzlei Lindhof und alle Angaben sind erfunden. Alle Fotos sind mit KI erzeugt. -->
+    <meta name="theme-color" content="#16233f">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="lindhof.css?v=20261215a">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="wischen"></script>
+    <script src="../fotoserie.js?v=20261215a" defer></script>
+    <script src="lindhof.js?v=20261215a" defer></script>
+</head>
+<body>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span class="nur-breit">Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span><span class="nur-schmal">Erfunden, KI-Bilder.</span></p>
+    <a href="/">← Zurück zu mw-itservices.de</a>
+    <a class="v-breit" href="/kostenloser-entwurf/">So eine Seite für Ihren Betrieb</a>
+</aside>
+
+<header class="kopf">
+    <a class="marke" href="#anfang" aria-label="Kanzlei Lindhof, zum Seitenanfang">
+        <svg viewBox="0 0 20 30" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="27" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="10" cy="21" r="3" fill="currentColor"/><path d="M6 7h8M6 11h8" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Kanzlei Lindhof</span>
+    </a>
+    <nav class="menue" aria-label="Abschnitte">
+        <a href="#ordnen">Ordnen</a>
+        <a href="#jahr">Steuerjahr</a>
+        <a href="#kosten">Kosten</a>
+        <a href="#belege">Belege abgeben</a>
+        <a href="#gespraech">Erstgespräch</a>
+    </nav>
+    <a class="ruf" href="#gespraech" data-demo>0821 / 000 00 00</a>
+</header>
+
+<main id="anfang">
+
+    <section class="auftakt" aria-labelledby="titel">
+        <div class="auftakt-bild">
+            <picture>
+                <source media="(max-width:820px)" srcset="bilder/tisch-voll-1000.webp">
+                <img src="bilder/tisch-voll.webp" width="2000" height="1131" fetchpriority="high" alt="Ein überquellender Schuhkarton mit Belegen auf dem Schreibtisch, rechts ein blaues Regal mit sechs farbigen Ordnern">
+            </picture>
+            <div class="auftakt-titel">
+                <p class="ort">Steuerberatung in Augsburg, Maximilianstraße</p>
+                <h1 id="titel">Aus dem Schuhkarton wird ein Regal.</h1>
+            </div>
+        </div>
+        <div class="innen">
+            <p class="vorspann">Bringen Sie Belege, Briefe und Bescheide so, wie sie sind. Wir sortieren, buchen und erklären. Sagen Sie zuerst, wer Sie sind. Danach zeigt diese Seite nur, was für Sie gilt.</p>
+
+            <div class="wer" role="group" aria-labelledby="wer-frage">
+                <p class="wer-frage" id="wer-frage">Wer sind Sie?</p>
+                <button type="button" data-typ="angestellt" data-sprung aria-pressed="false">
+                    <span class="wer-name">Angestellt</span>
+                    <span class="wer-was">Lohnsteuerbescheinigung, Fahrtkosten, Handwerkerrechnungen</span>
+                    <span class="wer-zahl">3 Ordner</span>
+                </button>
+                <button type="button" data-typ="selbst" data-sprung aria-pressed="true">
+                    <span class="wer-name">Selbstständig</span>
+                    <span class="wer-was">Ausgangsrechnungen, Quittungen, Umsatzsteuer</span>
+                    <span class="wer-zahl">4 Ordner</span>
+                </button>
+                <button type="button" data-typ="gmbh" data-sprung aria-pressed="false">
+                    <span class="wer-name">GmbH</span>
+                    <span class="wer-was">Buchhaltung, Löhne, Jahresabschluss</span>
+                    <span class="wer-zahl">5 Ordner</span>
+                </button>
+                <button type="button" data-typ="vermieter" data-sprung aria-pressed="false">
+                    <span class="wer-name">Vermieter</span>
+                    <span class="wer-was">Mieteinnahmen, Nebenkosten, Darlehenszinsen</span>
+                    <span class="wer-zahl">3 Ordner</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Der Schreibtisch: Scrollen sortiert den Haufen Ordner für Ordner ins Regal. -->
+    <section class="ordnen" id="ordnen" aria-labelledby="ordnen-titel">
+        <div class="innen ordnen-kopf">
+            <h2 id="ordnen-titel">So sieht Ihr Jahr bei uns aus: vorher und nachher</h2>
+            <p>Links liegt, was sich über das Jahr ansammelt. Scrollen Sie weiter, dann leert sich der Tisch und ein Ordner nach dem anderen steht im Regal. Ordner, die Sie nicht brauchen, bleiben grau.</p>
+        </div>
+
+        <div class="lauf" id="lauf">
+            <div class="buehne" id="buehne">
+                <div class="leiste-oben">
+                    <div class="wahl" role="group" aria-label="Mandantentyp">
+                        <button type="button" data-typ="angestellt" aria-pressed="false">Angestellt</button>
+                        <button type="button" data-typ="selbst" aria-pressed="true">Selbstständig</button>
+                        <button type="button" data-typ="gmbh" aria-pressed="false">GmbH</button>
+                        <button type="button" data-typ="vermieter" aria-pressed="false">Vermieter</button>
+                    </div>
+                </div>
+
+                <div class="flaeche" id="flaeche">
+                    <canvas id="szene" aria-hidden="true"></canvas>
+                    <img class="ersatz" src="bilder/tisch-voll.webp" width="2000" height="1131" loading="lazy" alt="Schreibtisch mit einem Schuhkarton voller Belege, rechts ein Regal mit sechs farbigen Ordnern">
+                    <p class="schild" id="schild" aria-hidden="true"></p>
+
+                    <div class="akte" id="akte" hidden>
+                        <button type="button" class="akte-zu" id="akte-zu" aria-label="Ordner zurückstellen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                        <p class="akte-kopf"><i id="akte-farbe"></i><span id="akte-name">Ordner</span></p>
+                        <div id="akte-voll">
+                            <p class="akte-zeile">Das gehört hinein</p>
+                            <ul id="akte-rein"></ul>
+                            <p class="akte-zeile">Das machen wir damit</p>
+                            <p id="akte-wir"></p>
+                        </div>
+                        <p id="akte-leer" hidden></p>
+                    </div>
+                </div>
+
+                <div class="leiste-unten">
+                    <p class="stand" id="stand" aria-live="polite">Ihr Schuhkarton, bevor wir anfangen.</p>
+                    <div class="ordner-wahl" id="ordner-wahl" role="group" aria-label="Ordner im Regal">
+                        <button type="button" data-ordner="0" aria-pressed="false"><i class="o0"></i><span>Einnahmen</span></button>
+                        <button type="button" data-ordner="1" aria-pressed="false"><i class="o1"></i><span>Ausgaben</span></button>
+                        <button type="button" data-ordner="2" aria-pressed="false"><i class="o2"></i><span>Lohn</span></button>
+                        <button type="button" data-ordner="3" aria-pressed="false"><i class="o3"></i><span>Umsatzsteuer</span></button>
+                        <button type="button" data-ordner="4" aria-pressed="false"><i class="o4"></i><span>Miete</span></button>
+                        <button type="button" data-ordner="5" aria-pressed="false"><i class="o5"></i><span>Bescheide</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="jahr" id="jahr" aria-labelledby="jahr-titel">
+        <div class="innen">
+            <div class="abschnitt-kopf">
+                <h2 id="jahr-titel">Ihr Steuerjahr von Januar bis Dezember</h2>
+                <div>
+                    <p>Diese Termine kommen in der Regel jedes Jahr wieder. Wir führen den Kalender für Sie und melden uns, bevor etwas fällig wird.</p>
+                    <div class="wahl" role="group" aria-label="Mandantentyp für den Kalender">
+                        <button type="button" data-typ="angestellt" aria-pressed="false">Angestellt</button>
+                        <button type="button" data-typ="selbst" aria-pressed="true">Selbstständig</button>
+                        <button type="button" data-typ="gmbh" aria-pressed="false">GmbH</button>
+                        <button type="button" data-typ="vermieter" aria-pressed="false">Vermieter</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kalender" id="kalender" role="table" aria-label="Typische Termine im Jahr">
+                <p>Mit eingeschaltetem JavaScript sehen Sie hier die typischen Termine für Angestellte, Selbstständige, GmbH und Vermieter als Jahresleiste.</p>
+            </div>
+
+            <ul class="legende">
+                <li><i class="l-a"></i>abgeben oder einreichen</li>
+                <li><i class="l-z"></i>zahlen</li>
+                <li><i class="l-k"></i>Vorschlag der Kanzlei</li>
+            </ul>
+            <p class="gewaehr"><strong>Vereinfachtes Beispiel ohne Gewähr, keine Steuerberatung.</strong> Fristen verschieben sich an Wochenenden und Feiertagen und hängen von Ihrem Fall ab. Maßgeblich sind die Schreiben des Finanzamts und das Gesetz.</p>
+        </div>
+    </section>
+
+    <section class="kosten" id="kosten" aria-labelledby="kosten-titel">
+        <div class="innen">
+            <div class="abschnitt-kopf">
+                <h2 id="kosten-titel">Was kostet das?</h2>
+                <div>
+                    <p>Steuerberater rechnen nach der Steuerberatervergütungsverordnung ab. Sie gibt für jede Tätigkeit einen Rahmen vor. Wo Sie darin liegen, hängt vom Umfang und vom Gegenstandswert ab, also zum Beispiel von Ihren Einkünften oder Ihrem Umsatz.</p>
+                    <p>Vor dem Auftrag bekommen Sie von uns eine schriftliche Schätzung. Das Erstgespräch von 30 Minuten kostet nichts.</p>
+                </div>
+            </div>
+
+            <table class="preise" id="preise">
+                <caption>Beispielspannen, frei erfunden. Sie ersetzen kein Angebot.</caption>
+                <thead>
+                    <tr><th scope="col">Leistung</th><th scope="col">Rhythmus</th><th scope="col" class="zahl">Beispielspanne</th></tr>
+                </thead>
+                <tbody data-gruppe="angestellt">
+                    <tr class="gruppe"><th scope="rowgroup" colspan="3">Angestellt</th></tr>
+                    <tr><td>Einkommensteuererklärung</td><td>jährlich</td><td class="zahl">180 bis 420 €</td></tr>
+                    <tr><td>Bescheid prüfen, Einspruch bei Fehlern</td><td>je Bescheid</td><td class="zahl">40 bis 120 €</td></tr>
+                </tbody>
+                <tbody data-gruppe="selbst">
+                    <tr class="gruppe"><th scope="rowgroup" colspan="3">Selbstständig</th></tr>
+                    <tr><td>Laufende Buchführung mit Umsatzsteuer-Voranmeldung</td><td>monatlich</td><td class="zahl">90 bis 260 €</td></tr>
+                    <tr><td>Einnahmenüberschussrechnung</td><td>jährlich</td><td class="zahl">450 bis 1.100 €</td></tr>
+                    <tr><td>Einkommen-, Umsatz- und Gewerbesteuererklärung</td><td>jährlich</td><td class="zahl">400 bis 950 €</td></tr>
+                </tbody>
+                <tbody data-gruppe="gmbh">
+                    <tr class="gruppe"><th scope="rowgroup" colspan="3">GmbH</th></tr>
+                    <tr><td>Laufende Buchführung</td><td>monatlich</td><td class="zahl">250 bis 700 €</td></tr>
+                    <tr><td>Lohnabrechnung</td><td>monatlich, je Mitarbeiter</td><td class="zahl">15 bis 25 €</td></tr>
+                    <tr><td>Jahresabschluss mit Offenlegung</td><td>jährlich</td><td class="zahl">1.800 bis 4.500 €</td></tr>
+                    <tr><td>Betriebliche Steuererklärungen</td><td>jährlich</td><td class="zahl">700 bis 1.600 €</td></tr>
+                </tbody>
+                <tbody data-gruppe="vermieter">
+                    <tr class="gruppe"><th scope="rowgroup" colspan="3">Vermieter</th></tr>
+                    <tr><td>Einkommensteuererklärung mit einer vermieteten Wohnung</td><td>jährlich</td><td class="zahl">300 bis 650 €</td></tr>
+                    <tr><td>Jede weitere Wohnung</td><td>jährlich</td><td class="zahl">80 bis 160 €</td></tr>
+                </tbody>
+            </table>
+            <p class="klein">Alle Beträge zuzüglich Umsatzsteuer und Auslagen. Die tatsächliche Gebühr ergibt sich aus der Vergütungsverordnung und Ihrem Fall.</p>
+        </div>
+    </section>
+
+    <section class="belege" id="belege" aria-labelledby="belege-titel">
+        <div class="innen belege-raster">
+            <div>
+                <h2 id="belege-titel">Belege abgeben: Ein Foto mit dem Handy genügt</h2>
+                <p>Sie müssen nichts kopieren und nichts vorbeibringen. Wer lieber Papier abgibt, wirft den Umschlag in unseren Briefkasten oder kommt mit dem Schuhkarton vorbei.</p>
+                <ol class="weg">
+                    <li><b>Fotografieren</b><span>Beleg auf den Tisch legen, Foto machen. Die App schneidet den Rand selbst ab.</span></li>
+                    <li><b>Hochladen</b><span>Das Foto landet verschlüsselt in Ihrem Mandantenfach, nicht in einem E-Mail-Postfach.</span></li>
+                    <li><b>Erledigt</b><span>Wir ordnen den Beleg zu. Fehlt etwas, bekommen Sie eine kurze Nachricht.</span></li>
+                </ol>
+                <p class="knoepfe"><button type="button" class="knopf knopf-linie" id="probe">Beleg-Abgabe ausprobieren</button></p>
+                <p class="meldung" id="probe-ok" role="status" hidden>Das ist eine Musterseite: Es wurde nichts gesendet. Auf einer echten Kanzleiseite öffnet sich hier die Kamera oder der Upload.</p>
+            </div>
+            <figure>
+                <img src="bilder/beleg-a.webp" srcset="bilder/beleg-a-klein.webp 900w, bilder/beleg-a.webp 1800w" sizes="(max-width: 900px) 100vw, 45vw" width="1800" height="1011" loading="lazy" alt="Eine Hand fotografiert mit dem Handy einen Kassenbon auf einem Schreibtisch, daneben steht eine Tasse Kaffee">
+                <figcaption>Das Papier bleibt bei Ihnen. Welche Belege Sie wie lange aufbewahren müssen, sagen wir Ihnen.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="gespraech" id="gespraech" aria-labelledby="gespraech-titel">
+        <div class="innen gespraech-raster">
+            <div>
+                <h2 id="gespraech-titel">Erstgespräch anfragen</h2>
+                <p>30 Minuten, kostenlos, am Telefon oder in der Kanzlei. Danach wissen Sie, was wir übernehmen und was es ungefähr kostet.</p>
+                <table class="zeiten">
+                    <caption>Sprechzeiten</caption>
+                    <tbody>
+                        <tr><th scope="row">Montag bis Donnerstag</th><td>8:30 bis 17:00 Uhr</td></tr>
+                        <tr><th scope="row">Freitag</th><td>8:30 bis 13:00 Uhr</td></tr>
+                        <tr><th scope="row">Abendtermin</th><td>dienstags bis 19:00 Uhr</td></tr>
+                    </tbody>
+                </table>
+                <h3>So finden Sie uns</h3>
+                <p class="anschrift">Kanzlei Lindhof<br>Maximilianstraße 00, 86150 Augsburg<br>Telefon <a href="#gespraech" data-demo>0821 / 000 00 00</a></p>
+                <p class="klein">Zwei Minuten vom Moritzplatz, Straßenbahn 1 und 2. Parken im Parkhaus nebenan, der Eingang ist stufenlos.</p>
+            </div>
+
+            <form class="formular" id="anfrage" novalidate>
+                <label for="f-typ">Ich bin
+                    <select id="f-typ" name="typ">
+                        <option value="angestellt">angestellt</option>
+                        <option value="selbst" selected>selbstständig</option>
+                        <option value="gmbh">Geschäftsführer einer GmbH</option>
+                        <option value="vermieter">Vermieter</option>
+                    </select>
+                </label>
+                <label for="f-name">Name
+                    <input id="f-name" type="text" name="name" autocomplete="name" required>
+                </label>
+                <label for="f-tel">Telefon oder E-Mail
+                    <input id="f-tel" type="text" name="kontakt" autocomplete="tel" required>
+                </label>
+                <fieldset>
+                    <legend>Wann erreichen wir Sie am besten?</legend>
+                    <div class="zeitwahl">
+                        <label><input type="radio" name="wann" value="vormittags" checked><span>Vormittags</span></label>
+                        <label><input type="radio" name="wann" value="nachmittags"><span>Nachmittags</span></label>
+                        <label><input type="radio" name="wann" value="abends"><span>Dienstagabend</span></label>
+                    </div>
+                </fieldset>
+                <label for="f-text"><span>Worum geht es? <span class="frei">(freiwillig)</span></span>
+                    <textarea id="f-text" name="text" rows="3"></textarea>
+                </label>
+                <button class="knopf" type="submit">Rückruf anfragen</button>
+                <p class="meldung" id="anfrage-ok" role="status" hidden>Das ist eine Musterseite: Es wurde nichts gesendet. Auf Ihrer Seite käme diese Anfrage direkt bei Ihnen an.</p>
+            </form>
+        </div>
+    </section>
+
+    <section class="mw" id="mw" aria-labelledby="mw-titel">
+        <div class="innen mw-raster">
+            <h2 id="mw-titel">Die Kanzlei Lindhof gibt es nicht.</h2>
+            <div>
+                <p>Diese Seite ist ein Muster von MW Webdesign, Webdesign aus Langweid bei Augsburg. Kanzlei, Anschrift, Telefonnummer, Termine und Preise sind erfunden. Schreibtisch, Schuhkarton und Regal sind mit KI erzeugte Fotos, eigens für diese Seite.</p>
+                <p class="knoepfe"><a class="knopf" href="/#kontakt">So eine Seite für Ihren Betrieb</a><a class="knopf knopf-linie" href="/#projekte">Weitere Arbeiten ansehen</a></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="fuss">
+    <div class="innen">
+        <p>Musterseite von MW Webdesign. Kanzlei Lindhof und alle Angaben sind erfunden. Keine Steuerberatung. Alle Fotos sind mit KI erzeugt.</p>
+    </div>
+</footer>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="steuerkanzlei"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+
+</body>
+</html>

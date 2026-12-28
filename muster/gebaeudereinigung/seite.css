@@ -1,0 +1,57 @@
+/* Klarstand Gebäudereinigung. Idee: Die Scheibe ist eingeseift, der Besucher zieht sie ab. */
+@font-face{font-family:Hanken;src:url(schrift/hanken-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--schrift:Hanken,"Helvetica Neue",Arial,sans-serif;--tinte:#12333b;--leise:#4c666d;--grund:#fff;--fokus:#e6a700;--knopf:#0d5a68;--knopftext:#fff;--fett:600;--feld:#fff;--feldrand:#12333b80;--rund:4px;--leiste:#12333b;--leistentext:#fff;--linie:#12333b2e;--wand:#dbe2e6}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 var(--schrift);color:var(--tinte);background:var(--grund);padding-bottom:48px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+[hidden]{display:none!important}
+.rahmen{width:min(1320px,100% - 80px);margin-inline:auto}
+.sprung{position:absolute;left:-999px}.sprung:focus{left:16px;top:16px;z-index:30;padding:12px 16px;background:#fff;color:#111}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;background:var(--knopf);color:var(--knopftext);font-weight:var(--fett);text-decoration:none;cursor:pointer;transition:background-color .18s}
+.menue-knopf{display:none}
+.anfrage label{display:grid;gap:4px}
+.anfrage input,.anfrage select,.anfrage textarea{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--feldrand);background:var(--feld);border-radius:var(--rund)}
+.muster-hinweis{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:24px;min-height:48px;padding:8px 24px;background:var(--leiste);color:var(--leistentext);font-size:15px;line-height:1.3}
+@media (max-width:760px){body{font-size:17px}.rahmen{width:calc(100% - 40px)}.menue-knopf{display:block;margin-left:auto;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:var(--rund);background:none}
+.menue{display:none!important}.menue.offen{display:flex!important;position:absolute;z-index:15;left:12px;right:12px;top:68px;flex-direction:column;gap:0;padding:8px 20px;background:var(--leiste);color:var(--leistentext);border-radius:var(--rund)}.menue.offen a{padding:12px 0;font-size:18px}
+.muster-hinweis{justify-content:space-between;gap:12px;padding:8px 20px;font-size:14px}.muster-hinweis span{display:none}.muster-hinweis a{text-align:right}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+h1,h2{font-weight:600;letter-spacing:-.025em;line-height:1.06}h2{font-size:clamp(30px,3.4vw,48px)}h3{font-weight:600;font-size:20px;line-height:1.25}
+.knopf{border-radius:4px}.knopf:hover{background:#0a4753}
+.kopf{position:relative;display:flex;align-items:center;gap:32px;padding:20px 40px;background:var(--wand)}
+.marke{display:flex;align-items:center;gap:12px;font-weight:700;font-size:22px;letter-spacing:-.02em;text-decoration:none}.marke i{display:grid;grid-template-columns:12px 12px;gap:3px}.marke i b{height:12px;background:#2f7fc4}.marke i b:nth-child(2){background:#2b9a5b}.marke i b:nth-child(3){background:#f2bd1d}.marke i b:nth-child(4){background:#cf3a34}
+.menue{display:flex;gap:28px;margin-left:auto}.menue a{text-decoration:none}.menue a:hover{text-decoration:underline}
+.einstieg{background:var(--wand)}
+.einstieg-text{display:grid;grid-template-columns:7fr 5fr;gap:24px 64px;align-items:end;padding:16px 40px 36px}
+.einstieg h1{font-size:clamp(36px,4.4vw,66px)}
+.einstieg-text p{max-width:32em}
+.scheibe{position:relative;aspect-ratio:2.35;overflow:hidden;cursor:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.scheibe img,.scheibe canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+.scheibe canvas{transition:opacity .5s}.scheibe.sauber canvas{opacity:0}
+.abzieher{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .2s}.abzieher.da{opacity:1}
+.abzieher::before{content:"";position:absolute;left:-4px;top:calc(var(--l)/-2);width:8px;height:var(--l);border-radius:2px;background:linear-gradient(90deg,#1b1f22 0 3px,#c9d1d5 3px)}
+.abzieher::after{content:"";position:absolute;left:4px;top:-9px;width:110px;height:18px;border-radius:3px 9px 9px 3px;background:linear-gradient(#e9b92a,#c99612)}
+.scheibe-fuss{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:20px;padding-top:12px;border-top:1px solid var(--linie);font-weight:600}.scheibe-fuss button{min-height:44px;padding:0 18px;border:1px solid var(--tinte);border-radius:4px;background:none;font-weight:600;white-space:nowrap;cursor:pointer}.scheibe-fuss button:hover{background:var(--tinte);color:#fff}
+.verzeichnis{padding-block:112px;display:grid;grid-template-columns:4fr 8fr;gap:32px 72px}
+.verzeichnis>div p{margin-top:16px;color:var(--leise)}
+.objekte{display:flex;flex-direction:column;gap:0;margin-top:32px;border-top:1px solid var(--linie)}
+.objekte button{display:flex;justify-content:space-between;padding:14px 0;border:0;border-bottom:1px solid var(--linie);background:none;text-align:left;font-weight:500;font-size:20px;cursor:pointer;color:var(--leise)}.objekte button[aria-pressed=true]{color:var(--tinte);font-weight:700}.objekte button[aria-pressed=true]::after{content:"";width:14px;height:14px;margin-top:8px;background:#f2bd1d}
+.zettel{padding:36px 40px;background:#fdfcf7;border:1px solid var(--linie)}
+.zettel header{display:flex;justify-content:space-between;gap:16px;font-weight:600;padding-bottom:16px;border-bottom:2px solid var(--tinte)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:500;font-size:15px;color:var(--leise);padding:12px 0}td{padding:14px 16px 14px 0;border-top:1px solid var(--linie);vertical-align:top}td:first-child{width:44px;color:var(--leise);font-variant-numeric:tabular-nums}td:last-child{padding-right:0;white-space:nowrap;text-align:right;font-weight:600}
+.treppe{display:grid;grid-template-columns:1fr 1fr;background:var(--wand)}.treppe img{width:100%;height:100%;min-height:560px;object-fit:cover}.treppe div{padding:80px 72px;align-self:center;max-width:680px}.treppe p{margin-top:16px}.treppe ul{list-style:none;padding:0;margin-top:28px}.treppe li{padding:14px 0;border-top:1px solid var(--linie)}
+.tuecher{padding-block:112px}.tuecher>h2{max-width:16em}.tuch-bild{position:relative;margin-top:32px;height:min(56vw,520px);overflow:hidden}.tuch-bild img{width:100%;height:100%;object-fit:cover}
+.tuch{position:absolute;top:0;height:100%;border:0;border-bottom:10px solid transparent;background:none;cursor:pointer;width:13.500%}.tuch[aria-pressed=true]{border-color:var(--f)}.tuch:hover{background:#ffffff26}
+.tuch-text{display:grid;grid-template-columns:4fr 8fr;gap:16px 72px;padding-top:24px}.tuch-text h3{font-size:26px}
+.weg{padding-bottom:112px;display:grid;grid-template-columns:4fr 8fr;gap:32px 72px}.weg ol{list-style:none;padding:0}.weg li{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--linie)}.weg li span{color:var(--leise)}
+.kontakt{background:#0d5a68;color:#fff}.kontakt>div{display:grid;grid-template-columns:1fr 1fr;gap:48px 72px;padding-block:96px}.kontakt p{margin-top:16px;max-width:30em}.telefon{font-size:30px;font-weight:600;text-decoration:none}
+.anfrage{display:grid;grid-template-columns:1fr 1fr;gap:20px;color:#fff}.anfrage input,.anfrage select,.anfrage textarea{color:var(--tinte);border-color:#fff}.anfrage .breit,.anfrage .ok{grid-column:1/-1;margin:0;max-width:none}.anfrage .knopf{grid-column:1/-1;background:#f2bd1d;color:var(--tinte)}.anfrage .knopf:hover{background:#ffd24a}
+.mw{padding-block:88px}.mw p{margin-top:16px;max-width:42em}.mw-links{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+@media (max-width:760px){.kopf{padding:14px 20px}.einstieg-text{grid-template-columns:1fr;padding:8px 20px 24px}.scheibe{aspect-ratio:1.050;cursor:auto}.scheibe img{object-position:20% 50%}.scheibe-fuss{font-size:16px;margin-top:12px}
+.verzeichnis,.treppe,.tuch-text,.weg,.kontakt>div,.anfrage{grid-template-columns:minmax(0,1fr)}.verzeichnis,.tuecher{padding-block:72px}.zettel{padding:20px;margin-inline:-8px}td{padding:12px 8px 12px 0;font-size:16px}td:first-child{width:28px}td:last-child{white-space:normal;width:32%}.treppe img{min-height:0;aspect-ratio:4/3}.treppe div{padding:48px 20px}.tuch-bild{margin-inline:-20px;height:auto;aspect-ratio:1.500}.tuch-bild img{object-position:0 50%}.weg{padding-bottom:72px}.weg li{grid-template-columns:1fr;gap:4px}.kontakt>div{padding-block:64px}}

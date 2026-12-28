@@ -1,0 +1,243 @@
+/* Wertachgarage, Musterseite von MW Webdesign. Werkstattgrau, Blau, Stempelrot. */
+@font-face{font-family:"Archivo";src:url("archivo-variable-latin.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+
+:root{
+    --grau:#d7dadd;--grau-2:#c5c9cd;--grau-3:#aeb3b8;--papier:#f6f5f1;--tinte:#1a1e22;--tinte-2:#444c54;
+    --blau:#1d4f9c;--blau-2:#2a63c4;--rot:#b31f29;--linie:rgba(26,30,34,.16);
+    --kopf-h:4rem;--rand:clamp(1rem,3.2vw,2.75rem);
+    --schrift:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --weich:cubic-bezier(.2,.7,.2,1)
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;padding-top:var(--kopf-h);background:var(--grau);color:var(--tinte);font-family:var(--schrift);font-size:1.0625rem;line-height:1.55;font-stretch:96%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:760;line-height:1.02;letter-spacing:-.012em}
+h1{font-size:clamp(3.2rem,6.2vw,6.4rem);font-stretch:72%;font-weight:800;line-height:.92}
+h2{font-size:clamp(2.1rem,3.7vw,3.5rem);font-stretch:76%}
+h3{font-size:1.15rem;font-stretch:90%}
+p{margin:0 0 1rem}
+.mono{font-family:var(--mono);font-size:.92em;letter-spacing:0}
+.nur-schmal{display:none}
+:focus-visible{outline:3px solid var(--blau-2);outline-offset:3px}
+button{font:inherit;color:inherit}
+
+/* Knöpfe */
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.6rem 1.25rem;border:2px solid var(--tinte);border-radius:.2rem;background:var(--tinte);color:var(--papier);font-weight:650;font-stretch:92%;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.knopf:hover{background:var(--blau);border-color:var(--blau)}
+.knopf-linie{background:transparent;color:var(--tinte)}
+.knopf-linie:hover{background:var(--tinte);color:var(--papier);border-color:var(--tinte)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.75rem;margin:0}
+
+/* Kopf */
+.kopf{position:fixed;z-index:50;top:0;left:0;right:0;height:var(--kopf-h);display:flex;align-items:center;gap:2rem;padding:0 var(--rand);background:var(--grau);border-bottom:1px solid var(--linie)}
+.marke{display:flex;align-items:center;min-height:2.75rem;gap:.6rem;font-size:1.45rem;font-weight:780;font-stretch:78%;text-decoration:none;letter-spacing:-.01em}
+.marke svg{width:2.1rem;height:1.4rem;color:var(--blau)}
+.menue{display:flex;gap:1.6rem;margin-left:auto}
+.menue a{text-decoration:none;font-weight:560;padding:.5rem 0;border-bottom:2px solid transparent}
+.menue a:hover{border-color:var(--blau)}
+.anruf{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:.2rem;background:var(--blau);color:#fff;font-family:var(--mono);font-size:.95rem;text-decoration:none;white-space:nowrap}
+.anruf:hover{background:var(--tinte)}
+
+/* Halle: steht fest, während der Prüfgang durchscrollt */
+.gang{position:relative;height:820vh}
+.halle{position:sticky;top:var(--kopf-h);height:calc(100vh - var(--kopf-h));overflow:hidden;background:linear-gradient(180deg,#cdd1d4 0%,#c4c8cc 52%,#b9bec2 100%)}
+.halle canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.halle::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(222,224,226,.95) 0,rgba(222,224,226,.86) 34%,rgba(222,224,226,0) 58%)}
+.ersatz{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.auftakt{position:absolute;z-index:3;left:var(--rand);top:clamp(2rem,9vh,6rem);width:min(40rem,44%);pointer-events:none}
+.auftakt a{pointer-events:auto}
+.zeile{font-family:var(--mono);font-size:.9rem;color:var(--tinte-2);margin-bottom:1.4rem;padding-bottom:.6rem;border-bottom:1px solid var(--linie);max-width:30rem}
+.auftakt h1{margin-bottom:1.5rem}
+.vorspann{font-size:1.2rem;max-width:30rem;margin-bottom:1.75rem}
+
+.messwert{position:absolute;z-index:2;left:0;top:0;margin:0;padding:.35rem .7rem .35rem .6rem;background:var(--tinte);color:#fff;border-left:3px solid var(--blau-2);font-family:var(--mono);font-size:.85rem;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0}
+
+
+/* Auftragsblatt */
+.blatt{position:absolute;z-index:4;left:var(--rand);top:1.25rem;bottom:1.25rem;width:min(25rem,32%);display:flex;flex-direction:column;padding:1.1rem 1.25rem 1.25rem;background:var(--papier);border:1px solid rgba(26,30,34,.22);border-radius:.15rem;box-shadow:0 1.2rem 2.4rem -1.2rem rgba(26,30,34,.45);opacity:0;visibility:hidden;overflow-x:hidden;overflow-y:auto}
+.blatt-kopf{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem;color:var(--tinte-2);padding-bottom:.6rem;border-bottom:2px solid var(--tinte)}
+.blatt-kopf p{margin:0}
+.blatt-titel{font-size:1.5rem;font-stretch:80%;margin:.9rem 0 .5rem}
+.positionen{list-style:none;margin:0;padding:0;counter-reset:pos}
+.positionen li{counter-increment:pos;display:grid;grid-template-columns:2rem minmax(0,1fr) 2.25rem;align-items:center;column-gap:.4rem;border-bottom:1px solid var(--linie)}
+.positionen li::before{content:counter(pos,decimal-leading-zero);font-family:var(--mono);font-size:.85rem;color:var(--tinte-2)}
+.positionen h3{font-size:1.06rem;font-stretch:92%;font-weight:640;color:var(--tinte)}
+.positionen h3 button{display:block;width:100%;min-height:2.75rem;padding:.4rem 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.positionen h3 button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.positionen p{grid-column:2/4;display:none;margin:0 0 .8rem;font-size:1rem;line-height:1.45;color:var(--tinte-2)}
+.positionen li.jetzt{background:linear-gradient(90deg,rgba(42,99,196,.1),rgba(42,99,196,0))}
+.positionen li.jetzt h3{color:var(--blau)}
+.positionen li.jetzt::before{color:var(--blau)}
+.positionen li.jetzt p{display:block}
+.haken{position:relative;width:1.5rem;height:1.5rem;justify-self:end;border:1.5px solid var(--tinte-2);border-radius:.1rem}
+.haken::after{content:"";position:absolute;left:.42rem;top:-.25rem;width:.55rem;height:1.2rem;border:solid var(--rot);border-width:0 .22rem .22rem 0;transform:rotate(40deg) scale(.4);opacity:0;transition:transform .35s var(--weich),opacity .2s}
+.erledigt .haken::after{transform:rotate(40deg) scale(1);opacity:1}
+.abschluss{display:none;margin-top:auto;padding-top:1rem}
+.abschluss p{font-size:1rem}
+.fertig .abschluss{display:block}
+.fertig .positionen p:not(.befund){display:none}
+.positionen .befund{display:none;margin:-.45rem 0 .5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);font-size:.85rem;line-height:1.35;color:var(--rot)}
+.positionen .erledigt .befund{display:block}
+.stempel{display:inline-block;margin:0 0 .8rem;padding:.2rem .8rem;border:3px solid var(--rot);border-radius:.3rem;color:var(--rot);font-size:1.9rem;font-weight:800;font-stretch:118%;transform:rotate(-7deg);opacity:.9}
+
+/* Leistungswahl */
+.auftrag{padding:6rem var(--rand) 5rem;background:var(--grau)}
+.auftrag-kopf{max-width:52rem;margin-bottom:2.5rem}
+.auftrag-kopf h2{margin-bottom:1rem}
+.auftrag-kopf p{font-size:1.15rem;max-width:44rem}
+.auftrag-raster{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,3vw,3rem);align-items:start}
+.vorschau{position:sticky;top:calc(var(--kopf-h) + 1.5rem);aspect-ratio:4/3.3;overflow:hidden;border-radius:.2rem;background:linear-gradient(180deg,#cdd1d4 0%,#c3c7cb 55%,#b6bbc0 100%);border:1px solid rgba(26,30,34,.14)}
+.vorschau canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.vorschau-text{position:absolute;left:0;right:0;bottom:0;margin:0;padding:.7rem 1rem;background:rgba(26,30,34,.86);color:#fff;font-size:1rem}
+.zettel{padding:1.5rem 1.6rem 1.75rem;background:var(--papier);border:1px solid rgba(26,30,34,.2);border-top:6px solid var(--blau);border-radius:.15rem}
+.zettel h3{font-size:1.35rem;font-stretch:84%;margin-bottom:1.2rem}
+.zettel fieldset{border:0;margin:0 0 1.25rem;padding:0;min-width:0}
+.zettel legend{padding:0;margin-bottom:.5rem;font-family:var(--mono);font-size:.88rem;color:var(--tinte-2)}
+.klasse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.klasse button{min-height:3rem;padding:.4rem .5rem;border:1.5px solid var(--tinte);border-radius:.2rem;background:transparent;font-size:.95rem;font-weight:600;line-height:1.15;cursor:pointer}
+.klasse button[aria-pressed="true"]{background:var(--tinte);color:var(--papier)}
+.leistungen{list-style:none;margin:0;padding:0;border-top:2px solid var(--tinte)}
+.leistungen li{border-bottom:1px dashed rgba(26,30,34,.3)}
+.leistungen button{display:grid;grid-template-columns:1.9rem minmax(0,1fr) auto;grid-template-areas:"k n p" "k t t";align-items:baseline;column-gap:.5rem;width:100%;padding:.75rem .2rem;border:0;background:none;text-align:left;cursor:pointer}
+.leistungen button:hover .l-name{color:var(--blau)}
+.kasten{grid-area:k;position:relative;align-self:start;margin-top:.15rem;width:1.35rem;height:1.35rem;border:1.5px solid var(--tinte);border-radius:.1rem}
+.kasten::after{content:"";position:absolute;left:.36rem;top:.02rem;width:.42rem;height:.85rem;border:solid #fff;border-width:0 .18rem .18rem 0;transform:rotate(40deg);opacity:0}
+[aria-pressed="true"] .kasten{background:var(--blau);border-color:var(--blau)}
+[aria-pressed="true"] .kasten::after{opacity:1}
+.l-name{grid-area:n;font-weight:680;font-size:1.08rem}
+.l-text{grid-area:t;font-size:1rem;line-height:1.4;color:var(--tinte-2)}
+.l-preis{grid-area:p;font-family:var(--mono);font-size:.95rem;white-space:nowrap}
+.summe{margin:0 0 1.25rem}
+.summe-liste{list-style:none;margin:0 0 .75rem;padding:0;font-size:1rem}
+.summe-liste li{display:flex;justify-content:space-between;gap:1rem;padding:.3rem 0;border-bottom:1px solid var(--linie)}
+.summe-liste li span:last-child{font-family:var(--mono);white-space:nowrap}
+.summe-liste .leer{color:var(--tinte-2)}
+.summe dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:0 0 .9rem;padding:.8rem 0;border-top:2px solid var(--tinte);border-bottom:2px solid var(--tinte)}
+.summe dt{font-family:var(--mono);font-size:.85rem;color:var(--tinte-2)}
+.summe dd{margin:0;font-size:1.45rem;font-weight:760;font-stretch:80%;line-height:1.15}
+.klein{font-size:1rem;color:var(--tinte-2);margin:0}
+
+/* Annahme */
+.annahme{padding:5rem var(--rand);background:var(--papier);border-top:1px solid var(--linie)}
+.annahme h2{margin-bottom:2.5rem;max-width:40rem}
+.annahme-raster{display:grid;grid-template-columns:minmax(0,42rem) minmax(0,26rem);justify-content:space-between;gap:clamp(2rem,4vw,4.5rem);align-items:start}
+.rueckseite h3{margin:2rem 0 .8rem;padding-top:.6rem;border-top:2px solid var(--tinte)}
+.rueckseite h3:first-child{margin-top:0}
+.rueckseite p,.rueckseite .zeiten,.rueckseite .liste{max-width:none}
+.zeiten{width:100%;max-width:40rem;border-collapse:collapse}
+.zeiten th{text-align:left;font-weight:520;padding:.5rem 1rem .5rem 0;border-bottom:1px solid var(--linie)}
+.zeiten td{text-align:right;font-family:var(--mono);font-size:1rem;padding:.5rem 0;border-bottom:1px solid var(--linie);white-space:nowrap}
+.liste{margin:0;padding:0;list-style:none;max-width:40rem}
+.liste li{padding:.45rem 0 .45rem 1.6rem;border-bottom:1px solid var(--linie);position:relative}
+.liste li::before{content:"";position:absolute;left:0;top:.85rem;width:.75rem;height:.75rem;border:1.5px solid var(--tinte)}
+.foto{margin:0}
+.foto img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.15rem}
+.foto figcaption{margin-top:.6rem;font-size:1rem;color:var(--tinte-2)}
+
+/* Termin */
+.termin{padding:5rem var(--rand);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.termin h2{margin-bottom:1rem}
+.termin-text p{max-width:30rem;font-size:1.1rem}
+.kontakt{margin:1.5rem 0 0;max-width:30rem;border-top:2px solid var(--tinte)}
+.kontakt div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--linie)}
+.kontakt dt{font-family:var(--mono);font-size:.88rem;color:var(--tinte-2);padding-top:.15rem}
+.kontakt dd{margin:0}
+.kontakt a{display:inline-flex;align-items:center;min-height:2.75rem;margin:-.6rem 0;font-family:var(--mono);font-weight:600}
+.formular{margin-top:.4rem}
+.felder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem;margin-bottom:1.25rem}
+.felder label{display:flex;flex-direction:column;gap:.35rem;font-family:var(--mono);font-size:.9rem;color:var(--tinte-2)}
+.felder .breit{grid-column:1/-1}
+.felder input,.felder textarea{min-height:3rem;padding:.65rem .8rem;border:1.5px solid var(--tinte-2);border-radius:.15rem;background:var(--papier);color:var(--tinte);font:inherit;font-family:var(--schrift);font-size:1.0625rem}
+.felder textarea{resize:vertical;min-height:6.5rem}
+.felder input:focus,.felder textarea:focus{border-color:var(--blau)}
+.meldung{margin-top:1rem;padding:.8rem 1rem;border-left:4px solid var(--rot);background:var(--papier);font-weight:600}
+
+/* Schluss */
+.muster-ende{padding:4.5rem var(--rand) 5rem;background:var(--tinte);color:var(--papier)}
+.muster-ende h2{margin-bottom:1.2rem}
+.muster-ende p{max-width:44rem;font-size:1.1rem;color:rgba(246,245,241,.86)}
+.muster-ende .knopf{background:var(--papier);color:var(--tinte);border-color:var(--papier)}
+.muster-ende .knopf:hover{background:var(--blau-2);border-color:var(--blau-2);color:#fff}
+.muster-ende .knopf-linie{background:transparent;color:var(--papier)}
+.fuss{padding:1.5rem var(--rand) 6rem;background:var(--tinte);color:rgba(246,245,241,.72);font-size:1rem;border-top:1px solid rgba(246,245,241,.14)}
+.fuss p{margin:0}
+
+/* Muster-Hinweis */
+.muster-hinweis{position:fixed;z-index:60;right:1rem;bottom:1rem;max-width:calc(100% - 2rem);display:flex;align-items:center;gap:.9rem;padding:.45rem .45rem .45rem 1rem;background:var(--tinte);color:rgba(246,245,241,.84);border-radius:.2rem;font-size:.85rem;box-shadow:0 .6rem 1.6rem rgba(26,30,34,.3)}
+.muster-hinweis p{margin:0}
+.muster-hinweis strong{color:#fff;font-weight:650}
+.muster-hinweis a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .9rem;border-radius:.15rem;background:var(--papier);color:var(--tinte);font-weight:650;text-decoration:none;white-space:nowrap}
+.muster-hinweis.blinkt{animation:blinken 1.2s var(--weich)}
+@keyframes blinken{25%{box-shadow:0 0 0 .5rem rgba(179,31,41,.5)}}
+.toast{position:fixed;z-index:61;left:50%;top:calc(var(--kopf-h) + .75rem);transform:translateX(-50%);max-width:calc(100% - 2rem);margin:0;padding:.75rem 1rem;background:var(--papier);border-left:4px solid var(--rot);box-shadow:0 .6rem 1.6rem rgba(26,30,34,.3);font-weight:600}
+
+/* Ohne Skript: ein einzelnes Foto */
+html:not(.js) canvas,.ohne-bild canvas,.ohne-bild .messwert{display:none}
+html:not(.js) .ersatz,.ohne-bild .ersatz{display:block}
+html:not(.js) .gang{height:auto}
+
+@media (max-width:1100px){
+    .menue{display:none}
+    .blatt{width:min(24rem,38%)}
+}
+@media (max-width:900px){
+    .auftrag-raster,.annahme-raster{grid-template-columns:minmax(0,1fr)}
+    .vorschau{top:var(--kopf-h);z-index:5;aspect-ratio:auto;height:38vh;height:38svh;min-height:14rem;margin:0 calc(var(--rand) * -1);border-radius:0;border-width:0 0 1px}
+    .vorschau-text{padding:.5rem var(--rand);font-size:1rem}
+    .termin{grid-template-columns:minmax(0,1fr)}
+    .foto img{aspect-ratio:4/3}
+}
+@media (max-width:759px){
+    :root{--kopf-h:3.5rem}
+    body{font-size:1rem}
+    .nur-breit{display:none}.nur-schmal{display:inline}
+    .marke{font-size:1.25rem}
+    .marke svg{width:1.8rem}
+    .anruf{min-height:2.75rem;padding:0 .7rem;font-size:.85rem}
+    .gang{height:740vh}
+    .halle{height:calc(100vh - var(--kopf-h));height:calc(100svh - var(--kopf-h))}
+    .halle{background:#d9dbdd}
+    .halle::after{display:none}
+    .halle canvas{inset:0 0 auto;height:48%}
+    .ersatz{top:auto;height:48%}
+    .auftakt{left:var(--rand);right:var(--rand);top:1.1rem;width:auto}
+    .zeile{font-size:.85rem;margin-bottom:.9rem}
+    h1{font-size:clamp(2.6rem,12.4vw,3.6rem)}
+    .auftakt h1{margin-bottom:.9rem}
+    .vorspann{font-size:1.02rem;margin-bottom:1rem}
+    .knoepfe .knopf{flex:1 1 auto}
+    .blatt{left:.5rem;right:.5rem;top:auto;bottom:4.1rem;width:auto;height:min(26rem,54%);padding:.6rem .9rem .8rem}
+    .blatt-kopf{display:none}
+    .blatt-titel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .positionen li{grid-template-columns:1.7rem minmax(0,1fr) 2rem}
+    .positionen h3 button{min-height:2.75rem;padding:.25rem 0}
+    .positionen p{margin-bottom:.55rem;font-size:.98rem;line-height:1.4}
+    .positionen .erledigt .befund{display:none}
+    .fertig .positionen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.8rem}
+    .abschluss{padding-top:.6rem}
+    .abschluss p{margin-bottom:.6rem;font-size:.98rem}
+    .stempel{font-size:1.4rem;margin-bottom:.4rem}
+    .messwert{font-size:.8rem}
+    .auftrag{padding:4rem var(--rand) 3.5rem}
+    .klasse button{font-size:.88rem;padding:.35rem .3rem}
+    .summe dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .summe dl div:first-child{grid-column:1/-1}
+    .summe dd{font-size:1.25rem}
+    .zettel{padding:1.2rem 1rem 1.4rem}
+    .annahme,.termin{padding:3.5rem var(--rand)}
+    .felder{grid-template-columns:minmax(0,1fr)}
+    .formular .knopf{width:100%}
+    .muster-hinweis{left:.5rem;right:.5rem;bottom:.5rem;max-width:none;font-size:.8rem;justify-content:space-between;padding:.3rem .3rem .3rem .7rem;gap:.5rem}
+    .muster-hinweis a{font-size:.8rem;padding:0 .6rem;white-space:normal;text-align:center;max-width:9.5rem;line-height:1.2}
+}
+
+@media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+.ruhig{scroll-behavior:auto}
+.ruhig *,.ruhig *::before,.ruhig *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}

@@ -1,0 +1,4 @@
+Onest (Variable Font, Untermengen latin und latin-ext)
+Quelle: Google Fonts, https://fonts.google.com/specimen/Onest
+Lizenz: SIL Open Font License 1.1 (https://openfontlicense.org)
+Lokal abgelegt, damit die Seite keine Schrift von fremden Servern lädt.

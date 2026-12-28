@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Fahrzeugveredelung | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website einer Fahrzeugveredelung aussehen. Besucher führen eine Prüflampe über den Lack und polieren ihn. Betrieb und Zahlen sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#080b0a">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="schrift/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="seite.css?v=20261227">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="seitlich"></script>
+    <script src="seite.js?v=20261227" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<div class="mw-vermerk" data-seite="fahrzeugveredelung"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<header class="kopf" id="anfang">
+    <a class="marke" href="#anfang">Klarschicht</a>
+    <nav class="menue" id="menue" aria-label="Hauptnavigation"><a href="#arbeiten">Arbeiten und Preise</a><a href="#ehrlich">Was es bringt</a><a href="#ablauf">Ablauf</a><a href="#kontakt">Termin</a></nav>
+    <button class="menue-knopf" id="menue-knopf" type="button" aria-controls="menue" aria-expanded="false">Menü</button>
+</header>
+<main id="inhalt">
+    <section class="einstieg">
+        <div class="lack" id="lack">
+            <picture><source media="(max-width: 760px)" srcset="bilder/lack-klein.webp"><img src="bilder/lack.webp" alt="Kotflügel und Tür eines dunkelgrünen Sportwagens in einer dunklen Halle" width="2200" height="1236" fetchpriority="high"></picture>
+            <canvas id="licht" aria-hidden="true"></canvas>
+        </div>
+        <div class="titel">
+            <h1>Unter der Lampe sieht man, was die Waschstraße hinterlassen hat</h1>
+            <div>
+                <p>Klarschicht poliert, versiegelt und foliert Autos in Augsburg. Jeder Wagen kommt zuerst unter die Prüflampe, danach wissen wir, was er braucht.</p>
+                <div class="stand"><output id="stand" aria-live="off">0 %</output><span id="stand-text">poliert. Bewegen Sie das Licht, mit gedrückter Taste polieren Sie.</span><button type="button" id="polieren">Ganz polieren</button></div>
+            </div>
+        </div>
+    </section>
+    <section class="arbeiten rahmen" id="arbeiten">
+        <h2>Drei Arbeiten, die aufeinander aufbauen</h2>
+        <p>Versiegelt oder foliert wird nur ein sauber polierter Lack. Sonst schließt man die Kratzer mit ein.</p>
+        <ol>
+            <li><h3>Politur</h3><p>Wir messen die Lackdicke, waschen von Hand und nehmen die Kratzer in zwei Durchgängen heraus. Sehr tiefe bleiben sichtbar, das sagen wir vorher.</p><b>1 bis 2 Tage</b><b>ab 390 €</b></li>
+            <li><h3>Keramik</h3><p>Eine dünne, harte Schicht über dem Klarlack. Wasser und Schmutz haften schlechter, das Waschen geht schneller.</p><b>2 bis 3 Tage</b><b>ab 890 €</b></li>
+            <li><h3>Schutzfolie</h3><p>Durchsichtige Folie gegen Steinschlag, zugeschnitten auf Ihr Modell. Für die Front oder das ganze Auto.</p><b>3 bis 6 Tage</b><b>ab 1.690 €</b></li>
+        </ol>
+    </section>
+    <section class="folie"><img src="bilder/folie.webp" srcset="bilder/folie-klein.webp 900w, bilder/folie.webp 1800w" sizes="100vw" alt="Ein Mitarbeiter streicht durchsichtige Schutzfolie mit dem Rakel auf eine dunkelgrüne Motorhaube" width="1800" height="1011" loading="lazy"></section>
+    <section class="kann rahmen" id="ehrlich">
+        <h2>Was eine Versiegelung leistet und wo sie aufhört</h2>
+        <div><h3>Das bringt sie</h3><ul><li>Regen perlt ab, Insekten und Vogelkot lassen sich leichter lösen</li><li>Der Glanz hält mehrere Jahre, wenn Sie von Hand waschen</li><li>Folie fängt kleine Steinschläge auf, und feine Kratzer ziehen sich bei Wärme wieder zu</li></ul></div>
+        <div><h3>Das kann sie nicht</h3><ul><li>Keramik schützt kaum vor Steinschlag, dafür braucht es Folie</li><li>Die Waschstraße mit Bürsten macht auch versiegelten Lack stumpf</li><li>Dellen und Rost verschwinden dadurch nicht, dafür nennen wir Ihnen einen Karosseriebauer</li></ul></div>
+    </section>
+    <section class="halle" id="ablauf"><div>
+        <div class="text"><h2>So läuft es, wenn Ihr Auto vier Tage bei uns steht</h2>
+        <dl><div><dt>Montag</dt><dd>Handwäsche, Lackmessung und Prüflampe. Sie bekommen Fotos und den endgültigen Preis.</dd></div><div><dt>Dienstag</dt><dd>Polieren, erst grob, dann fein. Kanten und Griffmulden von Hand.</dd></div><div><dt>Mittwoch</dt><dd>Versiegeln. Danach härtet die Schicht über Nacht in der geschlossenen Halle aus.</dd></div><div><dt>Donnerstag</dt><dd>Wir gehen mit Ihnen und der Lampe einmal ums Auto. Dann bekommen Sie den Schlüssel.</dd></div></dl></div>
+        <img src="bilder/halle.webp" srcset="bilder/halle-klein.webp 900w, bilder/halle.webp 1800w" sizes="60vw" alt="Dunkelgrüner Sportwagen in einer kleinen Werkstatthalle unter langen Lichtröhren" width="1800" height="1011" loading="lazy">
+    </div></section>
+    <section class="kontakt rahmen" id="kontakt">
+        <div><h2>Stellen Sie uns Ihr Auto vor</h2><p>Schreiben Sie Modell und Alter dazu. Fotos im Sonnenlicht helfen, den Rest sehen wir vor Ort.</p><p><a class="telefon" href="tel:+498210000000">0821 000 00 00</a><br>Dienstag bis Samstag, 9 bis 18 Uhr<br>Musterweg 8, 86199 Augsburg</p></div>
+        <form class="anfrage" id="anfrage-form" novalidate><label>Name<input type="text" name="name" autocomplete="name" required></label><label>Telefon<input type="tel" name="telefon" autocomplete="tel" required></label><label>Modell und Baujahr<input type="text" name="modell" required></label><label>Arbeit<select name="arbeit" required><option value="">Bitte wählen</option><option>Politur</option><option>Keramik</option><option>Schutzfolie</option><option>Weiß ich nicht</option></select></label><label class="breit">Was stört Sie am Lack?<textarea name="text" rows="3"></textarea></label><button class="knopf" type="submit">Termin unter der Lampe anfragen</button><p class="ok" id="anfrage-ok" tabindex="-1" hidden>Das ist eine Musterseite. Es wurde nichts gesendet und nichts gespeichert.</p></form>
+    </section>
+
+    <section class="mw rahmen" id="mw">
+        <h2>Die Werkstatt Klarschicht gibt es nicht</h2>
+        <p>Diese Seite ist ein Muster von MW Webdesign aus Langweid am Lech. Betrieb, Telefonnummer und Zahlen sind erfunden, alle Fotos sind mit KI erzeugt. Für Ihren Betrieb kommen Ihre Bilder, Ihre Leute und Ihre Preise hinein.</p>
+        <p class="mw-links"><a class="knopf" href="/kostenloser-entwurf/">Entwurf für Ihren Betrieb anfordern</a> <a href="/#projekte">Weitere Musterseiten</a></p>
+    </section>
+</main>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="fahrzeugveredelung"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span>Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span></p>
+    <a href="#mw">So eine Seite für Ihren Betrieb</a>
+</aside>
+</body>
+</html>

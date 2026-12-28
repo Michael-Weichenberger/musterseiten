@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Kfz-Werkstatt | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website einer Kfz-Werkstatt aussehen, mit einem Auto auf der Hebebühne und einem Auftrag, der beim Scrollen abgehakt wird. Betrieb und Angaben sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <!-- Musterseite von MW Webdesign. Die Wertachgarage und alle Angaben sind erfunden. Alle Fotos sind mit KI erzeugt. -->
+    <meta name="theme-color" content="#d7dadd">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="bilder/kfz-0.webp" fetchpriority="high" media="(min-width:760px)">
+    <link rel="stylesheet" href="wertachgarage.css?v=20261215a">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="seitlich"></script>
+    <script src="../fotoserie.js?v=20261215a" defer></script>
+    <script src="wertachgarage.js?v=20261215a" defer></script>
+</head>
+<body>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span class="nur-breit">Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span><span class="nur-schmal">Erfunden, KI-Bilder.</span></p>
+    <a href="/kostenloser-entwurf/">So eine Seite für Ihren Betrieb</a>
+</aside>
+
+<div class="mw-vermerk" data-seite="kfz-werkstatt"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<div class="kopf-halter"><header class="kopf">
+    <a class="marke" href="#anfang" aria-label="Wertachgarage, zum Seitenanfang">
+        <svg viewBox="0 0 36 24" aria-hidden="true"><path d="M3 23V2M33 23V2M3 15h30M9 15v-4h18v4" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        <span>Wertachgarage</span>
+    </a>
+    <nav class="menue" aria-label="Abschnitte">
+        <a href="#pruefgang">Prüfgang</a>
+        <a href="#auftrag">Auftrag</a>
+        <a href="#annahme">Annahme</a>
+        <a href="#termin">Termin</a>
+    </nav>
+    <a class="anruf" href="#termin" data-demo>0821 / 000 00 00</a>
+</header></div>
+
+<main id="anfang">
+
+    <!-- Die Halle steht fest, Scrollen fährt den Prüfgang ab, der Auftrag wird Position für Position abgehakt -->
+    <section class="gang" id="pruefgang" aria-labelledby="titel">
+        <div class="halle" id="halle">
+            <canvas id="auto" role="img" aria-label="Silberner Kleinwagen zwischen den blauen Säulen einer Hebebühne. Beim Scrollen fährt er hoch und wird geprüft."></canvas>
+            <img class="ersatz" src="bilder/kfz-0.webp" width="2000" height="1131" alt="Silberner Kleinwagen zwischen den Säulen einer Hebebühne">
+            <p class="messwert" data-station="1" aria-hidden="true">Aufnahmepunkte laut Hersteller</p>
+            <p class="messwert" data-station="2" aria-hidden="true">Scheibe 25,1 mm, Grenze 22 mm</p>
+            <p class="messwert" data-station="3" aria-hidden="true">Schweller ohne Durchrostung</p>
+            <p class="messwert" data-station="4" aria-hidden="true">Endtopf: Halter erneuern</p>
+            <p class="messwert" data-station="5" aria-hidden="true">4,3 l 5W-30, Filter neu</p>
+            <p class="messwert" data-station="6" aria-hidden="true">Scheinwerfer eingestellt</p>
+
+            <div class="auftakt" id="auftakt">
+                <p class="zeile">Kfz-Meisterbetrieb in Augsburg-Pfersee, alle Marken</p>
+                <h1 id="titel">Wir prüfen, bevor<br>wir reparieren</h1>
+                <p class="vorspann">Ihr Auto kommt auf die Bühne, wir gehen es Punkt für Punkt durch. Was wir finden, steht mit Preis auf dem Auftrag, bevor wir anfangen.</p>
+                <p class="knoepfe">
+                    <a class="knopf" href="#auftrag">Leistung wählen</a>
+                    <a class="knopf knopf-linie" href="#termin">Termin anfragen</a>
+                </p>
+            </div>
+
+            <div class="blatt" id="blatt">
+                <div class="blatt-kopf">
+                    <p>Auftrag <span class="mono">26-0417</span></p>
+                    <p>Kennzeichen <span class="mono">A-WG 417</span></p>
+                </div>
+                <h2 class="blatt-titel">Prüfgang auf Bühne 2</h2>
+                <ol class="positionen" id="positionen">
+                    <li data-station="1">
+                        <h3><button type="button" data-station="1">Auf die Bühne</button></h3>
+                        <span class="haken" aria-hidden="true"></span>
+                        <p>Wir setzen die Tragarme an die Aufnahmepunkte, die der Hersteller vorgibt, und fahren das Auto auf Arbeitshöhe.</p>
+                        <p class="befund">Aufnahme vorn/hinten sitzt</p>
+                    </li>
+                    <li data-station="2">
+                        <h3><button type="button" data-station="2">Räder und Bremsen</button></h3>
+                        <span class="haken" aria-hidden="true"></span>
+                        <p>Rad ab, Scheibe messen, Beläge ansehen. Die Mindeststärke steht auf jeder Scheibe. Dazu Profil, Alter und Schäden am Reifen.</p>
+                        <p class="befund">Scheiben 25,1 mm, Beläge 7 mm</p>
+                    </li>
+                    <li data-station="3">
+                        <h3><button type="button" data-station="3">Unterboden</button></h3>
+                        <span class="haken" aria-hidden="true"></span>
+                        <p>Achsen, Gelenke, Manschetten, Brems- und Kraftstoffleitungen. Rost an Trägern und Schwellern fotografieren wir für Sie.</p>
+                        <p class="befund">Manschette vorn links rissig</p>
+                    </li>
+                    <li data-station="4">
+                        <h3><button type="button" data-station="4">Auspuff</button></h3>
+                        <span class="haken" aria-hidden="true"></span>
+                        <p>Vom Krümmer bis zum Endrohr: Dichtheit, Halter und Gummis. Ein gerissener Halter kostet wenig, ein abgefallener Topf viel.</p>
+                        <p class="befund">Endtopf-Halter gerissen</p>
+                    </li>
+                    <li data-station="5">
+                        <h3><button type="button" data-station="5">Öl und Filter</button></h3>
+                        <span class="haken" aria-hidden="true"></span>
+                        <p>Altöl ablassen, Filter tauschen, neues Öl nach Freigabe des Herstellers. Die Menge steht auf dem Auftrag.</p>
+                        <p class="befund">4,3 l 5W-30, Filter neu</p>
+                    </li>
+                    <li data-station="6">
+                        <h3><button type="button" data-station="6">Licht</button></h3>
+                        <span class="haken" aria-hidden="true"></span>
+                        <p>Bühne ab, alle Leuchten prüfen, Scheinwerfer am Einstellgerät ausrichten. Defekte Lampen tauschen wir nach Rücksprache.</p>
+                        <p class="befund">Alle Leuchten in Ordnung</p>
+                    </li>
+                </ol>
+                <div class="abschluss" id="abschluss">
+                    <p class="stempel" aria-hidden="true">Geprüft</p>
+                    <p>Prüfbericht mit Fotos per Mail. Repariert wird erst nach Ihrem Ja.</p>
+                    <a class="knopf" href="#auftrag">Auftrag zusammenstellen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="auftrag" id="auftrag" aria-labelledby="auftrag-titel">
+        <div class="auftrag-kopf">
+            <h2 id="auftrag-titel">Was soll gemacht werden?</h2>
+            <p>Wählen Sie eine oder mehrere Leistungen. Das Foto zeigt, wo wir arbeiten, und der Auftrag rechnet Beispielpreis und Dauer zusammen. Den echten Preis nennen wir, wenn wir Ihr Auto gesehen haben.</p>
+        </div>
+        <div class="auftrag-raster">
+            <div class="vorschau" id="vorschau">
+                <canvas id="auto-wahl" role="img" aria-label="Kleinwagen in der Werkstatt bei der gewählten Arbeit"></canvas>
+                <img class="ersatz" src="bilder/kfz-0-1000.webp" width="1000" height="565" loading="lazy" alt="Silberner Kleinwagen in der Werkstatt">
+                <p class="vorschau-text" id="vorschau-text" aria-live="polite">Wählen Sie eine Leistung, dann zeigt das Foto die Arbeit.</p>
+            </div>
+            <form class="zettel" id="zettel" aria-labelledby="zettel-titel">
+                <h3 id="zettel-titel">Werkstattauftrag als Beispielrechnung</h3>
+                <fieldset>
+                    <legend>Fahrzeug</legend>
+                    <div class="klasse" id="klasse">
+                        <button type="button" data-klasse="klein" aria-pressed="true">Kleinwagen</button>
+                        <button type="button" data-klasse="mittel" aria-pressed="false">Kompakt, Mittelklasse</button>
+                        <button type="button" data-klasse="gross" aria-pressed="false">SUV, Transporter</button>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Leistungen</legend>
+                    <ul class="leistungen" id="leistungen">
+                        <li><button type="button" data-leistung="inspektion" aria-pressed="false"><span class="kasten" aria-hidden="true"></span><span class="l-name">Inspektion</span><span class="l-text">Öl, Filter, Bremsen, Licht und Flüssigkeiten nach Herstellerplan</span><span class="l-preis">ab 189 €</span></button></li>
+                        <li><button type="button" data-leistung="bremsen" aria-pressed="false"><span class="kasten" aria-hidden="true"></span><span class="l-name">Bremsen</span><span class="l-text">Scheiben und Beläge an einer Achse, Bremsflüssigkeit prüfen</span><span class="l-preis">ab 289 €</span></button></li>
+                        <li><button type="button" data-leistung="reifen" aria-pressed="false"><span class="kasten" aria-hidden="true"></span><span class="l-name">Reifenwechsel</span><span class="l-text">Vier Räder umstecken, wuchten, Luftdruck einstellen</span><span class="l-preis">ab 49 €</span></button></li>
+                        <li><button type="button" data-leistung="hu" aria-pressed="false"><span class="kasten" aria-hidden="true"></span><span class="l-name">HU-Vorbereitung</span><span class="l-text">Vorabprüfung wie bei der Hauptuntersuchung, Mängel nur nach Rücksprache</span><span class="l-preis">ab 69 €</span></button></li>
+                        <li><button type="button" data-leistung="klima" aria-pressed="false"><span class="kasten" aria-hidden="true"></span><span class="l-name">Klimaservice</span><span class="l-text">Kältemittel absaugen, Dichtheit prüfen, neu befüllen</span><span class="l-preis">ab 119 €</span></button></li>
+                    </ul>
+                </fieldset>
+                <div class="summe" id="summe">
+                    <ul class="summe-liste" id="summe-liste"><li class="leer">Noch keine Leistung gewählt.</li></ul>
+                    <dl aria-live="polite">
+                        <div><dt>Beispielpreis</dt><dd id="summe-preis">0 €</dd></div>
+                        <div><dt>Dauer</dt><dd id="summe-zeit">0 Std.</dd></div>
+                        <div><dt>Abholung</dt><dd id="summe-abholung">nach Absprache</dd></div>
+                    </dl>
+                    <p class="klein">Alle Preise sind erfundene Beispiele mit Mehrwertsteuer, ohne Teile, die erst die Prüfung zeigt. Die Gebühr der Prüfstelle für die Hauptuntersuchung kommt dazu.</p>
+                </div>
+                <button type="button" class="knopf" id="uebernehmen">Diesen Auftrag anfragen</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="annahme" id="annahme" aria-labelledby="annahme-titel">
+        <h2 id="annahme-titel">Annahme, Zeiten und Anfahrt</h2>
+        <div class="annahme-raster">
+            <div class="rueckseite">
+                <h3>Öffnungszeiten</h3>
+                <table class="zeiten">
+                    <tr><th scope="row">Montag bis Freitag</th><td>7:00 bis 18:00 Uhr</td></tr>
+                    <tr><th scope="row">Samstag</th><td>8:00 bis 12:00 Uhr</td></tr>
+                    <tr><th scope="row">Annahme für Abholung am selben Tag</th><td>bis 9:00 Uhr</td></tr>
+                </table>
+                <h3>Was Sie mitbringen</h3>
+                <ul class="liste">
+                    <li>Fahrzeugschein und Serviceheft</li>
+                    <li>Adapter fürs Felgenschloss, falls vorhanden</li>
+                    <li>Beim Reifenwechsel die Räder, gekennzeichnet nach Achse</li>
+                    <li>Eine Nummer, unter der wir Sie tagsüber erreichen</li>
+                </ul>
+                <h3>Anfahrt</h3>
+                <p>Am Prüfstand 4, 86157 Augsburg-Pfersee (erfundene Adresse). Kundenparkplätze im Hof, Bus und Straßenbahn halten fünf Minuten zu Fuß entfernt. Im Stadtgebiet holen wir Ihr Auto für 15 € ab und bringen es zurück (Beispielpreis).</p>
+            </div>
+            <figure class="foto">
+                <img src="bilder/oelstand.webp" srcset="bilder/oelstand-klein.webp 900w, bilder/oelstand.webp 1800w" sizes="(max-width: 900px) 100vw, 45vw" width="1800" height="1011" loading="lazy" alt="Hand im Arbeitshandschuh zieht den Ölmessstab aus einem geöffneten Motorraum">
+                <figcaption>Vor jedem Ölwechsel sehen wir nach, welche Freigabe Ihr Motor braucht.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section class="termin" id="termin" aria-labelledby="termin-titel">
+        <div class="termin-text">
+            <h2 id="termin-titel">Termin anfragen</h2>
+            <p>Wir rufen Sie am selben Werktag zurück und nennen einen Termin. Ein Ersatzwagen steht auf Wunsch bereit (Beispielpreis 25 € am Tag).</p>
+            <dl class="kontakt">
+                <div><dt>Telefon</dt><dd><a href="#termin" data-demo>0821 / 000 00 00</a></dd></div>
+                <div><dt>Rückruf</dt><dd>am selben Werktag</dd></div>
+                <div><dt>Hol und Bring</dt><dd>im Stadtgebiet 15 € (Beispielpreis)</dd></div>
+            </dl>
+        </div>
+        <form class="formular" id="anfrage" action="#" method="post" novalidate>
+            <div class="felder">
+                <label>Kennzeichen<input type="text" name="kennzeichen" autocomplete="off" placeholder="A-XY 123"></label>
+                <label>Fahrzeug<input type="text" name="fahrzeug" autocomplete="off" placeholder="Marke, Modell, Baujahr"></label>
+                <label>Wunschtag<input type="date" name="tag"></label>
+                <label>Telefon<input type="tel" name="telefon" autocomplete="tel"></label>
+                <label class="breit">Name<input type="text" name="name" autocomplete="name"></label>
+                <label class="breit">Was soll gemacht werden?<textarea name="leistung" id="anfrage-leistung" rows="4"></textarea></label>
+            </div>
+            <button type="submit" class="knopf">Anfrage senden</button>
+            <p class="meldung" id="anfrage-ok" role="status" hidden>Das ist eine Musterseite: Es wurde nichts gesendet.</p>
+        </form>
+    </section>
+
+    <section class="muster-ende" aria-labelledby="ende-titel">
+        <h2 id="ende-titel">Diese Werkstatt gibt es nicht.</h2>
+        <p>Die Wertachgarage, ihre Adresse, Telefonnummer, Preise und Messwerte sind erfunden. Die Seite ist ein Muster von MW Webdesign aus Langweid bei Augsburg und zeigt, wie eine Werkstatt ihre Arbeit im Netz erklären kann.</p>
+        <p class="knoepfe">
+            <a class="knopf" href="/#kontakt">So eine Seite anfragen</a>
+            <a class="knopf knopf-linie" href="/#projekte">Weitere Projekte ansehen</a>
+        </p>
+    </section>
+</main>
+
+<footer class="fuss">
+    <p>Wertachgarage ist ein erfundener Betrieb. Musterseite von MW Webdesign. Alle Fotos sind mit KI erzeugt.</p>
+</footer>
+<div class="mw-vermerk mw-vermerk--unten mw-vermerk--luft" data-seite="kfz-werkstatt"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+
+</body>
+</html>

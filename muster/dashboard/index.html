@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musterseite Smart-Home-App | MW Webdesign</title>
+<meta name="description" content="Musterseite von MW Webdesign: So könnte die Website einer Smart-Home-Firma aussehen, mit einer dunklen App, die man gleich auf der Seite bedienen kann. Firma, Kunden und Zahlen sind erfunden.">
+<!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+<meta name="robots" content="noindex, follow">
+<!-- Musterseite von MW Webdesign. Hausklar und alle Angaben sind erfunden. -->
+<meta name="theme-color" content="#08080c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+<link rel="preload" href="/muster/dashboard/schrift/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/muster/dashboard/schrift/familjen-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/muster/dashboard/seite.css?v=20261228j">
+<link rel="stylesheet" href="/muster/vermerk.css?v=20261227f">
+<script src="/muster/dashboard/seite.js?v=20261228j" defer></script>
+</head>
+<body>
+
+<svg class="zeichen" aria-hidden="true" focusable="false">
+  <symbol id="z-heim" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="z-geraete" viewBox="0 0 24 24"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M21 8v11a2 2 0 0 1-2 2H8"/></symbol>
+  <symbol id="z-szenen" viewBox="0 0 24 24"><path d="m12 3 9 9-9 9-9-9z"/><path d="m7.5 7.5 9 9"/></symbol>
+  <symbol id="z-zahnrad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+  <symbol id="z-glocke" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5h4"/></symbol>
+  <symbol id="z-flamme" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 .5-3-1-5 1-9z"/></symbol>
+  <symbol id="z-blatt" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-13 14M5 21c1-5 4-9 9-11"/></symbol>
+  <symbol id="z-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="z-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="z-luefter" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><path d="M12 10.5C11 7 12 4 15 4s3 4-1.5 6.800M13.5 12c3.5-1 6.5 0 6.5 3s-4 3-6.800-1.500M12 13.500c1 3.500 0 6.500-3 6.500s-3-4 1.500-6.800M10.500 12C7 13 4 12 4 9s4-3 6.800 1.500"/></symbol>
+  <symbol id="z-lampe" viewBox="0 0 24 24"><path d="M12 2v5M4 16a8 8 0 0 1 16 0zM10 19.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="z-sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></symbol>
+  <symbol id="z-rollo" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 7.500h16M4 11.500h16M4 15.500h16M12 15.500V19"/></symbol>
+  <symbol id="z-note" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></symbol>
+  <symbol id="z-laut" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/></symbol>
+  <symbol id="z-schild" viewBox="0 0 24 24"><path d="M12 3 5 5.500V11c0 4.500 3 8 7 10 4-2 7-5.500 7-10V5.500z"/></symbol>
+  <symbol id="z-winkel" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="z-unten" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="z-kamera" viewBox="0 0 24 24"><rect x="3" y="6.500" width="13" height="11" rx="2"/><path d="m16 10.500 5-2.500v8l-5-2.500"/></symbol>
+  <symbol id="z-schloss" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="z-lauf" viewBox="0 0 24 24"><circle cx="14.500" cy="4.500" r="1.500"/><path d="m7 21 3-6 3 2v4M10 15l1-6 4 1 2 3h3M11 9 7.500 10.500 6 14"/></symbol>
+</svg>
+
+<a class="sprung" href="#anfang">Zum Inhalt</a>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+  <p><strong>Musterseite von MW Webdesign.</strong> <span class="nur-breit">Firma, Kunden und Zahlen sind erfunden.</span><span class="nur-schmal">Alles erfunden.</span></p>
+  <a href="/kostenloser-entwurf/">So eine Seite für Ihre Firma</a>
+</aside>
+<div class="mw-vermerk" data-seite="dashboard"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<div class="kopf-halter"><header class="kopf" id="kopf">
+  <a class="marke" href="/muster/dashboard/">Hausklar</a>
+  <nav class="nav" id="nav" aria-label="Hauptmenü"><a href="#pult">App</a><a href="#ablauf">Einbau</a><a href="#preise">Preise</a><a href="#anfrage">Termin</a></nav>
+  <a class="knopf kopf-ruf" href="#anfrage">Termin vereinbaren</a>
+  <button class="menue" id="menue" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+</header></div>
+
+<main id="anfang">
+
+<section class="auftakt" id="auftakt">
+  <div class="schein" aria-hidden="true"></div>
+  <div class="rand auftakt-gitter">
+    <div class="auftakt-text">
+      <p class="ober">Smart Home aus Augsburg, eingebaut vom Elektriker</p>
+      <h1>Heizung, Licht und Haustür liegen in einer App</h1>
+      <p class="unter">Hausklar baut die Technik in Ihr Haus ein und richtet die App für Sie ein. Probieren Sie sie gleich hier aus: Temperatur stellen, Licht dimmen, eine Szene wählen.</p>
+      <div class="knoepfe"><a class="knopf" href="#anfrage">Termin vereinbaren</a><button class="knopf leise" id="nochmal" type="button">Vorführung noch einmal</button></div>
+      <p class="live" id="live" aria-live="polite">Gerade im Musterhaus: Wohnzimmer 17 °C, Licht aus</p>
+    </div>
+
+    <div class="pult" id="pult">
+      <div class="pult-kopf ein">
+        <div><p class="gruss">Guten Abend, Anna</p><p class="gruss-unter" id="gruss-unter">Zu Hause ist alles ruhig</p></div>
+        <button class="rund glocke" type="button" id="glocke" aria-label="Mitteilungen, eine neue"><svg aria-hidden="true"><use href="#z-glocke"/></svg><i></i></button>
+      </div>
+
+      <div class="bereiche">
+      <div class="bereich" id="b-zuhause" role="tabpanel" aria-labelledby="r-zuhause">
+        <h2 class="unsichtbar">Zuhause</h2>
+
+        <div class="karte klima ein" id="ka-klima">
+          <div class="klima-links">
+            <span class="rund still"><svg aria-hidden="true"><use href="#z-flamme"/></svg></span>
+            <p class="mini">Jetzt<br><b id="ist">17 °C</b></p>
+            <p class="mini luft"><svg aria-hidden="true"><use href="#z-blatt"/></svg>Luft<br>gut</p>
+          </div>
+          <div class="regler-feld">
+            <svg class="regler" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <circle class="r-rille" cx="100" cy="100" r="88"/>
+              <circle class="r-bogen" id="bogen" cx="100" cy="100" r="88" pathLength="1" transform="rotate(-90 100 100)"/>
+              <g id="striche"></g>
+              <circle class="r-ring" cx="100" cy="100" r="60"/>
+              <circle class="r-griff" id="griff" cx="100" cy="12" r="7"/>
+            </svg>
+            <div class="r-mitte"><p class="grad"><strong id="grad">17</strong><span>°C</span></p><svg aria-hidden="true"><use href="#z-blatt"/></svg></div>
+          </div>
+          <div class="klima-rechts">
+            <button class="rund" type="button" id="waermer" aria-label="Ein Grad wärmer"><svg aria-hidden="true"><use href="#z-plus"/></svg></button>
+            <button class="rund" type="button" id="kuehler" aria-label="Ein Grad kühler"><svg aria-hidden="true"><use href="#z-minus"/></svg></button>
+            <button class="rund" type="button" id="lueften" aria-pressed="false" aria-label="Lüftung"><svg aria-hidden="true"><use href="#z-luefter"/></svg></button>
+          </div>
+          <div class="klima-fuss">
+            <button class="raum" type="button" id="raum" aria-label="Raum wechseln"><span id="raum-name">Wohnzimmer</span><svg aria-hidden="true"><use href="#z-unten"/></svg></button>
+            <p class="stand-zeile" id="klima-stand" aria-live="polite">Heizung ruht</p>
+          </div>
+        </div>
+
+        <div class="karten">
+          <div class="karte ein" id="ka-licht">
+            <div class="karte-kopf"><span class="mulde"><svg aria-hidden="true"><use href="#z-lampe"/></svg></span><button class="schalter" type="button" role="switch" aria-checked="false" data-was="licht" aria-label="Licht"></button></div>
+            <h3>Licht</h3><p class="karte-unter" id="licht-unter">Aus</p>
+            <div class="zug-zeile"><svg aria-hidden="true"><use href="#z-sonne"/></svg><input class="zug" id="licht-zug" type="range" min="0" max="100" value="0" aria-label="Helligkeit"><output id="licht-wert">0 %</output></div>
+          </div>
+
+          <div class="karte ein" id="ka-roll">
+            <div class="karte-kopf"><span class="mulde kalt"><svg aria-hidden="true"><use href="#z-rollo"/></svg></span><button class="schalter" type="button" role="switch" aria-checked="false" data-was="roll" aria-label="Rollläden"></button></div>
+            <h3>Rollläden</h3><p class="karte-unter" id="roll-unter">Offen</p>
+            <div class="stufen" id="stufen" role="group" aria-label="Stellung der Rollläden"><button type="button" data-roll="auf" aria-pressed="true">Auf</button><button type="button" data-roll="halb" aria-pressed="false">Halb</button><button type="button" data-roll="zu" aria-pressed="false">Zu</button></div>
+          </div>
+
+          <div class="karte ein" id="ka-musik">
+            <div class="karte-kopf"><span class="mulde"><svg aria-hidden="true"><use href="#z-note"/></svg></span><button class="schalter" type="button" role="switch" aria-checked="false" data-was="musik" aria-label="Musik"></button></div>
+            <h3>Musik</h3><p class="karte-unter" id="musik-unter">Aus</p>
+            <div class="balken" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="zug-zeile"><svg aria-hidden="true"><use href="#z-laut"/></svg><input class="zug" id="musik-zug" type="range" min="0" max="100" value="0" aria-label="Lautstärke"><output id="musik-wert">0 %</output></div>
+          </div>
+
+          <div class="karte ein" id="ka-sicher">
+            <div class="karte-kopf"><span class="mulde gut"><svg aria-hidden="true"><use href="#z-schild"/></svg></span><button class="rund klein" type="button" id="zu-geraeten" aria-label="Alle Geräte ansehen"><svg aria-hidden="true"><use href="#z-winkel"/></svg></button></div>
+            <h3>Sicherheit</h3><p class="karte-unter stand-zeile" id="sicher-unter">Nicht aktiv</p>
+            <div class="wachen" id="wachen">
+              <button type="button" data-wache="kamera" aria-pressed="false"><span class="rund"><svg aria-hidden="true"><use href="#z-kamera"/></svg></span>Kameras</button>
+              <button type="button" data-wache="schloss" aria-pressed="false"><span class="rund"><svg aria-hidden="true"><use href="#z-schloss"/></svg></span>Haustür</button>
+              <button type="button" data-wache="bewegung" aria-pressed="false"><span class="rund"><svg aria-hidden="true"><use href="#z-lauf"/></svg></span>Melder</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bereich" id="b-geraete" role="tabpanel" aria-labelledby="r-geraete" hidden>
+        <h2>Elf Geräte im Haus</h2>
+        <ul class="geraete" id="geraete"></ul>
+      </div>
+
+      <div class="bereich" id="b-szenen" role="tabpanel" aria-labelledby="r-szenen" hidden>
+        <h2>Ein Tipp stellt das ganze Haus um</h2>
+        <div class="szenen" id="szenen">
+          <button type="button" data-szene="Abend"><b>Abend</b><small>22 °C, Licht 70 %, Rollläden halb, Musik leise</small></button>
+          <button type="button" data-szene="Kino"><b>Kino</b><small>21 °C, Licht 15 %, Rollläden zu</small></button>
+          <button type="button" data-szene="Nacht"><b>Nacht</b><small>18 °C, alles aus, Haustür verriegelt</small></button>
+          <button type="button" data-szene="Außer Haus"><b>Außer Haus</b><small>16 °C, alles aus, Kameras und Melder an</small></button>
+        </div>
+      </div>
+
+      <div class="bereich" id="b-einstellungen" role="tabpanel" aria-labelledby="r-einstellungen" hidden>
+        <h2>Einstellungen</h2>
+        <ul class="regeln">
+          <li><div><b>Nachtabsenkung</b><small>Ab 22 Uhr auf 18 °C</small></div><button class="schalter" type="button" role="switch" aria-checked="true" data-frei aria-label="Nachtabsenkung"></button></li>
+          <li><div><b>Keiner zu Hause</b><small>Heizung und Licht gehen von selbst aus</small></div><button class="schalter" type="button" role="switch" aria-checked="true" data-frei aria-label="Abwesenheit erkennen"></button></li>
+          <li><div><b>Mitteilung bei offener Tür</b><small>Nach zehn Minuten aufs Handy</small></div><button class="schalter" type="button" role="switch" aria-checked="false" data-frei aria-label="Mitteilung bei offener Tür"></button></li>
+        </ul>
+        <p class="zentrale"><i></i>Zentrale im Keller verbunden, App-Stand 3.2</p>
+      </div>
+
+      </div>
+
+      <div class="reiter ein" role="tablist" aria-label="Bereiche der App">
+        <button role="tab" id="r-zuhause" aria-controls="b-zuhause" aria-selected="true" type="button"><span><svg aria-hidden="true"><use href="#z-heim"/></svg></span>Zuhause</button>
+        <button role="tab" id="r-geraete" aria-controls="b-geraete" aria-selected="false" tabindex="-1" type="button"><span><svg aria-hidden="true"><use href="#z-geraete"/></svg></span>Geräte</button>
+        <button role="tab" id="r-szenen" aria-controls="b-szenen" aria-selected="false" tabindex="-1" type="button"><span><svg aria-hidden="true"><use href="#z-szenen"/></svg></span>Szenen</button>
+        <button role="tab" id="r-einstellungen" aria-controls="b-einstellungen" aria-selected="false" tabindex="-1" type="button"><span><svg aria-hidden="true"><use href="#z-zahnrad"/></svg></span>Einstellen</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="nutzen">
+  <div class="rand">
+    <h2>Drei Dinge, die abends nicht mehr passieren</h2>
+    <div class="nutzen-gitter">
+      <article><svg aria-hidden="true"><use href="#z-lampe"/></svg><h3>Sie stehen noch einmal auf, weil im Keller Licht brennt</h3><p>Die Szene „Nacht“ schaltet jedes Licht im Haus aus und fährt die Rollläden herunter. Ein Tipp auf dem Handy, vom Bett aus.</p></article>
+      <article><svg aria-hidden="true"><use href="#z-flamme"/></svg><h3>Die Heizung läuft, obwohl keiner zu Hause ist</h3><p>Verlässt das letzte Handy das Haus, regelt Hausklar auf 16 °C herunter. Eine halbe Stunde vor Ihrer Rückkehr wird es wieder warm.</p></article>
+      <article><svg aria-hidden="true"><use href="#z-schloss"/></svg><h3>Sie fragen sich im Urlaub, ob die Haustür zu ist</h3><p>Die App zeigt den Stand von Schloss, Kameras und Meldern. Steht die Tür länger als zehn Minuten offen, bekommen Sie eine Mitteilung.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="ablauf" id="ablauf">
+  <div class="rand">
+    <h2>So kommt Hausklar in Ihr Haus</h2>
+    <p class="vorspann">Scrollen Sie weiter und begleiten Sie das Reihenhaus von Familie Aksoy in Göggingen vom ersten Besuch bis zur fertigen App.</p>
+    <div class="strecke" id="strecke">
+      <div class="linie" aria-hidden="true"><i id="linie-voll"></i></div>
+      <ol>
+        <li><span class="nr">1</span><h3>Besuch</h3><p>Montag, 17 Uhr. Wir gehen mit Frau Aksoy durchs Haus und zählen: 9 Heizkörper, 14 Lampen, 8 Rollläden.</p></li>
+        <li><span class="nr">2</span><h3>Angebot</h3><p>Mittwoch. Das Angebot über 6.400 € nennt jedes Teil mit Preis, dazu zwei Tage Einbau.</p></li>
+        <li><span class="nr">3</span><h3>Einbau</h3><p>Zwei Wochen später. Meryem und Tobias tauschen Schalter und Thermostate, ohne Stemmen und ohne neue Leitungen.</p></li>
+        <li><span class="nr">4</span><h3>Einrichten</h3><p>Am zweiten Tag. Jeder Raum bekommt seinen Namen, die Szenen Abend, Nacht und Außer Haus werden angelegt.</p></li>
+        <li><span class="nr">5</span><h3>Übergabe</h3><p>Am Abend. Die App läuft auf vier Handys, und Frau Aksoy schaltet das Licht im Flur vom Sofa aus.</p></li>
+      </ol>
+    </div>
+    <p class="stand" id="ablauf-stand" aria-live="polite">Haus Aksoy: Besuch vereinbart</p>
+  </div>
+</section>
+
+<section class="preise" id="preise">
+  <div class="rand">
+    <div class="preise-kopf">
+      <h2>Die App kostet einen festen Betrag im Monat</h2>
+      <div class="wahl" id="zahlweise" role="group" aria-label="Zahlweise"><button type="button" class="chip" data-art="monat" aria-pressed="true">Monatlich</button><button type="button" class="chip" data-art="jahr" aria-pressed="false">Jährlich, zwei Monate frei</button></div>
+    </div>
+    <div class="preis-gitter">
+      <article><h3>Wohnung</h3><p class="fuer">bis 15 Geräte</p><p class="preis"><strong data-monat="9" data-jahr="7">9</strong> € im Monat</p><ul><li>Heizung, Licht und Rollläden</li><li>App für 2 Handys</li><li>Hilfe per E-Mail</li></ul></article>
+      <article class="mitte"><h3>Haus</h3><p class="fuer">bis 40 Geräte</p><p class="preis"><strong data-monat="19" data-jahr="16">19</strong> € im Monat</p><ul><li>Alles aus Wohnung</li><li>Türschloss, Kameras und Melder</li><li>App für 6 Handys</li><li>Hilfe am Telefon</li></ul></article>
+      <article><h3>Haus mit Garten</h3><p class="fuer">bis 80 Geräte</p><p class="preis"><strong data-monat="29" data-jahr="24">29</strong> € im Monat</p><ul><li>Alles aus Haus</li><li>Bewässerung und Gartenlicht</li><li>Wallbox und Solaranlage</li></ul></article>
+    </div>
+    <p class="klein-text" id="preis-zeile">Alle Preise mit Mehrwertsteuer, monatlich kündbar. Geräte und Einbau stehen im Angebot.</p>
+  </div>
+</section>
+
+<section class="anfrage-teil" id="anfrage">
+  <div class="rand anfrage-gitter">
+    <div>
+      <h2>Wir sehen uns Ihr Haus an und nennen einen festen Preis</h2>
+      <p>Der Besuch dauert eine Stunde und kostet nichts. Danach wissen Sie, welche Geräte passen und was der Einbau kostet.</p>
+    </div>
+    <form class="anfrage" id="anfrage-form" novalidate>
+      <label>Name<input name="name" autocomplete="name"></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel" inputmode="tel"></label>
+      <button class="knopf" type="submit">Rückruf anfragen</button>
+      <p class="fehler" id="anfrage-fehler" hidden>Bitte tragen Sie Namen und Telefonnummer ein.</p>
+      <p class="ok" id="anfrage-ok" tabindex="-1" hidden>Das ist eine Musterseite. Es wurde nichts gesendet und nichts gespeichert.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <div class="rand fuss-gitter">
+    <div><p class="fuss-marke">Hausklar</p><p>Beispielweg 12, 86150 Augsburg. Telefon <a href="tel:+498215550177">0821 555 01 77</a>.</p></div>
+    <p>Hausklar gibt es nicht. Diese Seite ist ein Muster von <a href="/">MW Webdesign</a> aus Langweid am Lech. Firma, Kunden, Geräte, Zahlen und Preise sind erfunden. Alles hier ist gezeichnet und programmiert, kein Bild ist mit KI erzeugt. <a href="/#projekte">Weitere Musterseiten</a></p>
+  </div>
+</footer>
+<div class="mw-vermerk mw-vermerk--unten mw-vermerk--luft" data-seite="dashboard"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+</body>
+</html>

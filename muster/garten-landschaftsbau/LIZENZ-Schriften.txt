@@ -1,0 +1,10 @@
+Onest (Variable Font, Untermengen latin und latin-ext)
+Quelle: Google Fonts, https://fonts.google.com/specimen/Onest
+Lizenz: SIL Open Font License 1.1 (https://openfontlicense.org)
+
+Archivo (archivo-variable-latin.woff2, variable Schrift mit Gewicht und Breite)
+Copyright The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+Quelle: Google Fonts, lateinischer Zeichensatz
+Lizenz: SIL Open Font License 1.1 (https://openfontlicense.org)
+
+Beide Schriften liegen lokal, damit die Seite nichts von fremden Servern lädt.

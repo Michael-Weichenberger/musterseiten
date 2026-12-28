@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!--
+  LEITIDEE „Die saubere Kante“
+  Woran man einen guten Maler erkennt: an der Kante zwischen zwei Farben. Gerade, scharf, ohne
+  Unterläufer. Die Seite ist um diese Kante gebaut: Im Einstieg zieht ein Streifen Malerkrepp über das
+  Bild, links davon ist der Raum noch roh und ohne Farbe, rechts schon gestrichen. Beim Scrollen wandert die
+  Kante weiter, bis der ganze Raum Farbe hat, und das Bild fährt langsam näher. Danach folgt ein Rundgang
+  durch einen Auftrag: Ein Bild bleibt stehen und wechselt je Station. Die Leistungen liegen als
+  aufgefächerter Farbtonfächer, die Untergrundprüfung als Prüfprotokoll, der Ablauf als Schichtaufbau
+  im Wandschnitt.
+  Farbwelt: Kalkweiß, Gipsgrau, Salbei und ein kräftiges Tannengrün, dazu das Beige vom Krepp.
+  Schrift: Serifen (Iowan Old Style, Palatino) für ruhige Überschriften, Onest für Text,
+  Archivo schmal (68 %) für Etiketten wie auf einem Farbeimer.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musterseite Malerbetrieb | MW Webdesign</title>
+<meta name="description" content="Musterseite von MW Webdesign: So könnte die Website eines Malerbetriebs aussehen. Betrieb und Angaben sind erfunden.">
+<!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f6f4ef">
+<!-- Musterseite von MW Webdesign. Malerwerkstatt Feinkante und alle Angaben sind erfunden. Alle Bilder sind mit KI erzeugt. -->
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+<link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+<script src="/muster/bewegung.js?v=20261228b" defer data-art="steigen"></script>
+<script src="seite.js" defer></script>
+</head>
+<body>
+
+<aside class="hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+  <p><strong>Musterseite von MW Webdesign.</strong> Betrieb, Telefonnummer und Angaben sind erfunden. Alle Bilder sind mit KI erzeugt.</p>
+  <a href="/">← Zurück zu mw-itservices.de</a>
+  <a class="v-breit" href="/#projekte">Weitere Musterseiten</a>
+</aside>
+
+<header class="kopf" id="kopf">
+  <a class="marke" href="#oben" aria-label="Malerwerkstatt Feinkante, zum Seitenanfang">
+    <span class="marke-zeichen" aria-hidden="true"><i></i><i></i></span>
+    <span class="marke-name">Feinkante<small>Malerwerkstatt</small></span>
+  </a>
+  <nav class="menue" id="menue" aria-label="Abschnitte">
+    <a href="#farbe">Farbtöne</a>
+    <a href="#rundgang">Rundgang</a>
+    <a href="#leistungen">Leistungen</a>
+    <a href="#ablauf">Ablauf</a>
+    <a href="#fragen">Fragen</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a class="kopf-tel" href="tel:+490000123456">0000 123 456</a>
+  <a class="kopf-knopf" href="#kontakt">Besichtigung anfragen</a>
+  <button class="menueknopf" type="button" aria-controls="menue" aria-expanded="false"><span class="menueknopf-linien" aria-hidden="true"></span><span class="menueknopf-text">Menü</span></button>
+</header>
+
+<main id="oben">
+  <section class="einstieg" aria-labelledby="titel">
+    <div class="buehne">
+      <div class="kamera">
+        <img class="kamerafahrt" src="bilder/salbei-zimmer.webp" width="2048" height="1152" fetchpriority="high" alt="Heller Altbauraum mit salbeigrün gestrichenen Wänden, weißer Decke und Holzboden">
+      </div>
+      <div class="roh" aria-hidden="true"></div>
+      <div class="krepp" aria-hidden="true"></div>
+      <div class="schatten" aria-hidden="true"></div>
+      <div class="ebene ebene-titel">
+        <h1 id="titel">Wohnungen, Treppenhäuser und Fassaden streichen im Raum Augsburg</h1>
+      </div>
+      <div class="ebene ebene-text">
+        <p class="einstieg-text">Die Malerwerkstatt Feinkante lackiert außerdem Türen, Fenster und Heizkörper. Bevor wir einen Eimer öffnen, prüfen wir den Untergrund, und danach bekommen Sie einen schriftlichen Festpreis.</p>
+        <div class="einstieg-handeln">
+          <a class="knopf" href="#kontakt">Besichtigung anfragen</a>
+          <a class="knopf knopf-leer" href="#rundgang">Zum Rundgang</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="farbe" id="farbe" aria-labelledby="farbe-titel">
+    <div class="kopfzeile">
+      <h2 id="farbe-titel">Probieren Sie fünf Farbtöne an derselben Wand aus</h2>
+      <p class="lauftext">Tippen Sie auf einen Ton. Bei Ihnen zu Hause halten wir die Töne als gestrichene Musterplatten an die Wand, denn im eigenen Licht sieht jede Farbe anders aus.</p>
+    </div>
+    <div class="farbe-buehne">
+      <div class="farbe-bilder" id="farbe-bilder"><picture><source media="(max-width:760px)" srcset="bilder/wand-salbei-handy.webp"><img class="da" src="bilder/wand-salbei.webp" width="2000" height="1125" loading="lazy" alt="Altbauzimmer mit salbeigrünen Wänden, hellem Sofa und Sonnenlicht vom Fenster"></picture><picture><source media="(max-width:760px)" srcset="bilder/wand-ton-handy.webp"><img src="bilder/wand-ton.webp" width="2000" height="1125" loading="lazy" alt="Dasselbe Zimmer mit terrakottaroten Wänden"></picture><picture><source media="(max-width:760px)" srcset="bilder/wand-blau-handy.webp"><img src="bilder/wand-blau.webp" width="2000" height="1125" loading="lazy" alt="Dasselbe Zimmer mit dunkelblauen Wänden"></picture><picture><source media="(max-width:760px)" srcset="bilder/wand-kreide-handy.webp"><img src="bilder/wand-kreide.webp" width="2000" height="1125" loading="lazy" alt="Dasselbe Zimmer mit kreideweißen Wänden"></picture><picture><source media="(max-width:760px)" srcset="bilder/wand-ocker-handy.webp"><img src="bilder/wand-ocker.webp" width="2000" height="1125" loading="lazy" alt="Dasselbe Zimmer mit ockergelben Wänden"></picture></div>
+      <div class="farbe-wahl">
+        <div class="toene" role="group" aria-label="Farbton wählen"><button class="ton ton-salbei" type="button" data-ton="0" data-text="Salbei wirkt ruhig und passt zu hellem Holz. In Nordzimmern wird der Ton etwas kühler." aria-pressed="true"><i aria-hidden="true"></i>Salbei</button><button class="ton ton-ton" type="button" data-ton="1" data-text="Terrakotta wärmt große Räume. Bei Abendlicht leuchtet die Wand fast orange." aria-pressed="false"><i aria-hidden="true"></i>Terrakotta</button><button class="ton ton-blau" type="button" data-ton="2" data-text="Nachtblau lässt weiße Leisten und Stuck hervortreten. Der Raum braucht dafür viel Tageslicht." aria-pressed="false"><i aria-hidden="true"></i>Nachtblau</button><button class="ton ton-kreide" type="button" data-ton="3" data-text="Kreideweiß ist gebrochen und blendet nicht. Es verzeiht auch unruhige Altbauwände." aria-pressed="false"><i aria-hidden="true"></i>Kreideweiß</button><button class="ton ton-ocker" type="button" data-ton="4" data-text="Ocker bringt Sonne in Flure und Küchen. Neben dunklem Holz wirkt er am besten." aria-pressed="false"><i aria-hidden="true"></i>Ocker</button></div>
+        <p class="farbe-text" id="farbe-text" aria-live="polite">Salbei wirkt ruhig und passt zu hellem Holz. In Nordzimmern wird der Ton etwas kühler.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rundgang" id="rundgang" aria-labelledby="rundgang-titel">
+    <div class="kopfzeile">
+      <h2 id="rundgang-titel">Ein Rundgang durch einen Auftrag, vom Abdecken bis zur Fassade</h2>
+      <p class="lauftext">Scrollen Sie weiter und gehen Sie mit uns durch die Wohnung, das Treppenhaus und einmal ums Haus. An jeder Station steht kurz, was wir dort tun und warum.</p>
+    </div>
+    <div class="stationen" id="stationen">
+      <article class="station">
+        <figure class="station-bild"><img src="bilder/abgedeckt.webp" width="1400" height="788" loading="lazy" alt="Leerer heller Altbauraum, der Boden ist mit Abdeckvlies ausgelegt, an der Wand wird mit der Rolle gestrichen"></figure>
+        <div class="station-text">
+          <p class="station-nr">Station 1 von 5</p>
+          <h3>Abdecken</h3>
+          <p>Bevor ein Eimer aufgeht, liegt Vlies auf dem Boden. Möbel rücken wir in die Raummitte und decken sie mit Folie ab. Leisten, Schalter und Fensterbänke kleben wir ab.</p>
+        </div>
+      </article>
+      <article class="station">
+        <figure class="station-bild"><img src="bilder/kante-pinsel.webp" width="1400" height="788" loading="lazy" alt="Flachpinsel mit grüner Farbe neben einer scharfen Kante zwischen grüner Wand und weißem Streifen"></figure>
+        <div class="station-text">
+          <p class="station-nr">Station 2 von 5</p>
+          <h3>Die Kante ziehen</h3>
+          <p>Zwischen Wand und Decke schneiden wir mit dem Pinsel bei. Erst danach kommt die Rolle. Das Krepp ziehen wir ab, solange die Farbe noch frisch ist, dann reißt die Kante nicht aus.</p>
+        </div>
+      </article>
+      <article class="station">
+        <figure class="station-bild"><img src="bilder/tuer-lack-1000.webp" srcset="bilder/tuer-lack-1000.webp 1000w, bilder/tuer-lack.webp 2000w" sizes="(max-width: 900px) 100vw, 56vw" width="2000" height="1500" loading="lazy" alt="Maler in weißer Arbeitskleidung lackiert eine alte Kassettentür dunkelgrün, die Tür liegt auf Böcken über abgedecktem Parkett"></figure>
+        <div class="station-text">
+          <p class="station-nr">Station 3 von 5</p>
+          <h3>Türen lackieren</h3>
+          <p>Alte Türen hängen wir aus und legen sie auf Böcke. Im Liegen verläuft der Lack gleichmäßig und bildet keine Läufer. Vorher wird gereinigt, angeschliffen und grundiert.</p>
+        </div>
+      </article>
+      <article class="station station-hoch">
+        <figure class="station-bild"><img src="bilder/treppenhaus-1000.webp" srcset="bilder/treppenhaus-1000.webp 800w, bilder/treppenhaus.webp 1400w" sizes="(max-width: 900px) 100vw, 56vw" width="1400" height="1867" loading="lazy" alt="Frisch gestrichenes Altbau-Treppenhaus mit weißer Wand, tiefgrünem Sockel und Handlauf aus Eiche, Licht fällt durch ein hohes Fenster"></figure>
+        <div class="station-text">
+          <p class="station-nr">Station 4 von 5</p>
+          <h3>Treppenhaus</h3>
+          <p>Im Treppenhaus bekommt der Sockel einen dunklen, scheuerbeständigen Anstrich, weil dort Taschen und Schuhe entlangstreifen. Wir streichen abschnittsweise, damit die Treppe für alle im Haus begehbar bleibt.</p>
+        </div>
+      </article>
+      <article class="station">
+        <figure class="station-bild"><img src="bilder/fassade-geruest-1000.webp" srcset="bilder/fassade-geruest-1000.webp 1000w, bilder/fassade-geruest.webp 2000w" sizes="(max-width: 900px) 100vw, 56vw" width="2000" height="1125" loading="lazy" alt="Dreistöckiger Altbau mit Gerüst und grünem Netz, das Erdgeschoss ist schon warmweiß gestrichen, im zweiten Stock rollt ein Maler die Wand"></figure>
+        <div class="station-text">
+          <p class="station-nr">Station 5 von 5</p>
+          <h3>Fassade mit Gerüst</h3>
+          <p>Das Gerüst und das Netz organisieren wir. Die Fassade wird gereinigt, Risse werden geschlossen, dann grundieren wir und streichen zweimal. Gearbeitet wird von oben nach unten.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="leistungen" id="leistungen" aria-labelledby="leistungen-titel">
+    <div class="kopfzeile">
+      <h2 id="leistungen-titel">Was wir streichen, spachteln und tapezieren</h2>
+      <p class="lauftext">Die Leistungen liegen hier wie auf einem Farbtonfächer. Tippen Sie auf ein Blatt, dann steht dort, worauf es bei der jeweiligen Arbeit ankommt.</p>
+    </div>
+
+    <div class="faecher" id="faecher">
+      <article class="blatt ton-kalk offen">
+        <h3 class="blatt-titel" id="blatt-titel-1">Innenanstrich</h3>
+        <button class="blatt-knopf" type="button" aria-expanded="true" aria-controls="blatt-1" aria-labelledby="blatt-titel-1"></button>
+        <div class="blatt-inhalt" id="blatt-1">
+          <p>Wände und Decken in Wohnungen, Büros und Praxen. Wir arbeiten mit Dispersions-, Silikat- oder Kalkfarben, je nachdem, was der Untergrund verlangt und wie der Raum genutzt wird.</p>
+          <p>Den Anstrich wählen wir passend zum Raum: Im Flur braucht die Farbe eine höhere Nassabriebklasse als im Schlafzimmer. Decken streichen wir so, dass auch im Gegenlicht vom Fenster keine Streifen zu sehen sind. Möbel rücken und abdecken gehört dazu, und am Abend ist der Raum besenrein.</p>
+          <p class="blatt-wert">Farbton dieses Blatts: Kalkweiß, Hellbezugswert etwa 88</p>
+        </div>
+      </article>
+      <article class="blatt ton-gips">
+        <h3 class="blatt-titel" id="blatt-titel-2">Spachteln</h3>
+        <button class="blatt-knopf" type="button" aria-expanded="false" aria-controls="blatt-2" aria-labelledby="blatt-titel-2"></button>
+        <div class="blatt-inhalt" id="blatt-2" hidden>
+          <p>Risse, Dübellöcher, alte Ausbesserungen: Eine Wand wird nur so gut wie das, was unter der Farbe liegt. Wir spachteln in der Qualitätsstufe, die zur späteren Oberfläche passt.</p>
+          <p>Für Raufaser und matte, füllende Anstriche reicht meist die Stufe Q2, glatte Wände im Streiflicht brauchen Q3 oder Q4. Risse sehen wir uns vorher genau an, damit sie nicht nach einem Winter wieder aufgehen.</p>
+          <p class="blatt-wert">Farbton dieses Blatts: Gipsgrau, Hellbezugswert etwa 70</p>
+        </div>
+      </article>
+      <article class="blatt ton-salbei">
+        <h3 class="blatt-titel" id="blatt-titel-3">Farbgestaltung</h3>
+        <button class="blatt-knopf" type="button" aria-expanded="false" aria-controls="blatt-3" aria-labelledby="blatt-titel-3"></button>
+        <div class="blatt-inhalt" id="blatt-3" hidden>
+          <p>Farbtöne wirken an der eigenen Wand anders als auf dem Fächer. Deshalb legen wir Musterflächen an, mindestens so groß wie ein Blatt Papier, und Sie sehen sie morgens und abends.</p>
+          <p>Die Musterflächen legen wir an zwei Wänden mit unterschiedlichem Licht an. Deckenweiß und Wandton stimmen wir aufeinander ab, und auf Wunsch setzen wir Sockel, Laibungen oder eine einzelne Wand farbig ab.</p>
+          <p class="blatt-wert">Farbton dieses Blatts: Salbei, Hellbezugswert etwa 46</p>
+        </div>
+      </article>
+      <article class="blatt ton-taube">
+        <h3 class="blatt-titel" id="blatt-titel-4">Lackierarbeiten</h3>
+        <button class="blatt-knopf" type="button" aria-expanded="false" aria-controls="blatt-4" aria-labelledby="blatt-titel-4"></button>
+        <div class="blatt-inhalt" id="blatt-4" hidden>
+          <p>Türen, Zargen, Fensterrahmen, Heizkörper, Treppengeländer. Altlack wird gereinigt, angeschliffen und dort, wo er nicht mehr hält, entfernt. Erst dann kommt neuer Lack drauf.</p>
+          <p>In bewohnten Räumen nehmen wir wasserbasierte Lacke, die kaum riechen. Holzfenster bekommen außen Lasur oder deckenden Lack, Heizkörper einen hitzebeständigen Lack ohne Läufer.</p>
+          <p class="blatt-wert">Farbton dieses Blatts: Taubenblau, Hellbezugswert etwa 28</p>
+        </div>
+      </article>
+      <article class="blatt ton-ocker">
+        <h3 class="blatt-titel" id="blatt-titel-5">Tapezieren</h3>
+        <button class="blatt-knopf" type="button" aria-expanded="false" aria-controls="blatt-5" aria-labelledby="blatt-titel-5"></button>
+        <div class="blatt-inhalt" id="blatt-5" hidden>
+          <p>Raufaser, Vlies, Malervlies für glatte Wände, Mustertapeten mit Rapport. Alte Tapeten lösen wir vollständig, bevor neue an die Wand kommen.</p>
+          <p>Auf unruhigem Putz ist Malervlies oft günstiger als eine aufwendige Q4-Spachtelung. Mustertapeten kleben wir mit sauberem Rapport über die Ecken, und vorher kommt der Altbelag ab und der Untergrund wird grundiert.</p>
+          <p class="blatt-wert">Farbton dieses Blatts: Ocker, Hellbezugswert etwa 42</p>
+        </div>
+      </article>
+      <article class="blatt ton-tanne">
+        <h3 class="blatt-titel" id="blatt-titel-6">Fassade</h3>
+        <button class="blatt-knopf" type="button" aria-expanded="false" aria-controls="blatt-6" aria-labelledby="blatt-titel-6"></button>
+        <div class="blatt-inhalt" id="blatt-6" hidden>
+          <p>Reinigen, Risse schließen, grundieren, zweimal streichen. Wir wählen Silikat-, Silikonharz- oder Dispersionsfarbe nach dem Putz, nicht nach dem Angebot im Baumarkt.</p>
+          <p>Algen und Pilzbefall behandeln wir zuerst, sonst kommen sie durch den neuen Anstrich. Bei gedämmten Fassaden gibt der Hersteller einen Mindest-Hellbezugswert vor, meist um 20, dafür wäre dieses Tannengrün zu dunkel. Gerüst, Abdeckung und die Planung nach dem Wetter übernehmen wir selbst.</p>
+          <p class="blatt-wert">Farbton dieses Blatts: Tannengrün, Hellbezugswert etwa 9</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+
+
+  <section class="ablauf" id="ablauf" aria-labelledby="ablauf-titel">
+    <div class="ablauf-raster">
+      <div class="wandschnitt-halter">
+        <div class="wandschnitt" id="wandschnitt" data-schicht="1" aria-hidden="true">
+          <i class="sch sch-putz"><b>Putz</b></i>
+          <i class="sch sch-spachtel"><b>Spachtel</b></i>
+          <i class="sch sch-grund"><b>Grundierung</b></i>
+          <i class="sch sch-zwischen"><b>Zwischenanstrich</b></i>
+          <i class="sch sch-schluss"><b>Schlussanstrich</b></i>
+          <i class="sch-krepp"></i>
+          <p class="wandschnitt-titel">Wandschnitt</p>
+        </div>
+      </div>
+      <div class="ablauf-text">
+        <h2 id="ablauf-titel">Von der Besichtigung bis zum abgezogenen Krepp</h2>
+        <ol class="schritte">
+          <li class="schritt" data-schicht="1"><h3>Wir sehen uns die Räume an</h3><p>Wir kommen vorbei, messen auf und machen die Proben am Untergrund. Sie zeigen uns, was Ihnen wichtig ist, wir legen Musterflächen an.</p></li>
+          <li class="schritt" data-schicht="1"><h3>Sie bekommen einen festen Preis</h3><p>Das Angebot ist nach Räumen und Arbeitsschritten aufgeteilt. Spachtelstufe, Farbe und Anzahl der Anstriche stehen drin.</p></li>
+          <li class="schritt" data-schicht="2"><h3>Wir decken ab und spachteln</h3><p>Auf den Boden kommt Vlies, über die Möbel Folie und an die Kanten Krepp. Danach schließen wir Risse, spachteln, schleifen und saugen ab.</p></li>
+          <li class="schritt" data-schicht="3"><h3>Die Grundierung kommt drauf</h3><p>Sie sorgt dafür, dass der Untergrund gleichmäßig saugt und die Farbe hält. Ohne Grundierung gibt es Flecken und Ansätze.</p></li>
+          <li class="schritt" data-schicht="5"><h3>Wir streichen zweimal</h3><p>Zwischen- und Schlussanstrich, mit Trockenzeit dazwischen. Beigeschnitten wird mit dem Pinsel, gerollt nass in nass.</p></li>
+          <li class="schritt" data-schicht="6"><h3>Das Krepp kommt ab, und wir gehen mit Ihnen durch</h3><p>Das Band kommt ab, solange die Farbe noch frisch ist. So reißt die Kante nicht aus. Danach räumen wir auf und gehen mit Ihnen durch jeden Raum.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="fragen" id="fragen" aria-labelledby="fragen-titel">
+    <div class="kopfzeile kopfzeile-schmal">
+      <h2 id="fragen-titel">Was Kunden vor dem ersten Termin wissen wollen</h2>
+    </div>
+    <div class="fragen-liste">
+      <details>
+        <summary>Müssen wir für die Malerarbeiten ausziehen?</summary>
+        <p>Nein. Wir arbeiten Raum für Raum, decken ab und räumen jeden Abend so auf, dass Sie die Wohnung nutzen können. Mit wasserbasierten Farben und Lacken bleibt der Geruch gering.</p>
+      </details>
+      <details>
+        <summary>Wie lange muss die Farbe trocknen, bevor die Möbel zurück können?</summary>
+        <p>Wandfarbe ist meist nach wenigen Stunden grifffest. Möbel stellen wir in der Regel am nächsten Tag zurück, bei Lack an Türen und Fenstern planen wir etwas mehr Zeit ein. Die genauen Zeiten stehen auf dem Datenblatt der Farbe, wir sagen sie Ihnen vorher.</p>
+      </details>
+      <details>
+        <summary>Können Sie auf alte Raufaser einfach drüberstreichen?</summary>
+        <p>Oft ja, wenn sie fest sitzt und nicht schon zu viele Schichten trägt. Das prüfen wir bei der Besichtigung. Löst sich die Tapete an den Nähten oder ist sie zugestrichen, ist eine neue Tapete auf Dauer die bessere Lösung.</p>
+      </details>
+      <details>
+        <summary>Was kostet es, ein Zimmer streichen zu lassen?</summary>
+        <p>Das hängt vor allem vom Untergrund ab: Eine gut erhaltene Wand ist schnell gestrichen, Spachtelarbeiten und dunkle Farbtöne brauchen mehr Zeit. Deshalb nennen wir keinen Preis aus der Ferne, sondern einen Festpreis nach der Besichtigung. Die kostet nichts.</p>
+      </details>
+      <details>
+        <summary>Streichen Sie auch Fassaden im Winter?</summary>
+        <p>Nur bei passenden Temperaturen. Die meisten Fassadenfarben brauchen beim Verarbeiten und Trocknen mindestens etwa 5 °C an Luft und Wand. Wir planen Fassaden deshalb zwischen Frühjahr und Herbst und nehmen Anfragen das ganze Jahr an.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="kontakt" id="kontakt" aria-labelledby="kontakt-titel">
+    <div class="kontakt-raster">
+      <div class="kontakt-text">
+        <h2 id="kontakt-titel">Die Besichtigung bei Ihnen zu Hause kostet nichts</h2>
+        <p class="lauftext">Das Angebot danach auch nicht. Schreiben Sie kurz, worum es geht, oder rufen Sie an. Wir melden uns innerhalb von zwei Werktagen.</p>
+        <a class="kontakt-tel" href="tel:+490000123456">0000 123 456</a>
+        <dl class="kontakt-daten">
+          <div><dt>Werkstatt</dt><dd>Farbgasse 3, 00000 Musterstadt</dd></div>
+          <div><dt>Erreichbar</dt><dd>Montag bis Freitag, 7 bis 16 Uhr</dd></div>
+          <div><dt>Einsatzgebiet</dt><dd>Musterstadt und Raum Augsburg</dd></div>
+        </dl>
+      </div>
+      <form class="anfrage" id="anfrage" action="#" method="post" novalidate>
+        <p class="anfrage-titel">Anfrage für eine Besichtigung</p>
+        <fieldset class="anfrage-art">
+          <legend>Worum geht es?</legend>
+          <label><input type="checkbox" name="art" value="innen" checked><span>Innenräume</span></label>
+          <label><input type="checkbox" name="art" value="fassade"><span>Fassade</span></label>
+          <label><input type="checkbox" name="art" value="lack"><span>Türen, Fenster, Heizkörper</span></label>
+          <label><input type="checkbox" name="art" value="tapete"><span>Tapezieren</span></label>
+        </fieldset>
+        <label class="feld"><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
+        <label class="feld"><span>Telefon oder E-Mail</span><input type="text" name="kontakt" autocomplete="email" required></label>
+        <label class="feld feld-breit"><span>Was soll gemacht werden? <small>Räume, ungefähre Größe, Wunschzeitraum</small></span><textarea name="nachricht" rows="4"></textarea></label>
+        <button class="knopf" type="submit">Anfrage senden</button>
+        <p class="anfrage-hinweis" id="anfrage-hinweis" role="status" hidden>Das ist eine Musterseite: Ihre Anfrage wurde nicht gesendet. Auf der echten Seite käme sie direkt beim Betrieb an.</p>
+        <p class="anfrage-klein">Ihre Angaben verwenden wir nur für die Antwort auf Ihre Anfrage. Mehr dazu im <a href="/datenschutz.html">Datenschutz</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="fuss-marke">
+    <span class="marke-zeichen" aria-hidden="true"><i></i><i></i></span>
+    <p>Malerwerkstatt Feinkante ist ein erfundener Betrieb. Diese Seite ist ein Muster von <a href="/">MW Webdesign</a>. Alle Bilder sind mit KI erzeugt. Sie zeigen keine echten Mitarbeiter, Kunden oder Objekte.</p>
+  </div>
+  <p class="fuss-links"><a href="/kostenloser-entwurf/">So eine Seite für Ihren Betrieb</a><a href="/#projekte">Weitere Musterseiten</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></p>
+</footer>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="maler"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+
+<div class="handyleiste">
+  <a class="handyleiste-anruf" href="tel:+490000123456">Anrufen</a>
+  <a class="handyleiste-anfrage" href="#kontakt">Besichtigung anfragen</a>
+</div>
+
+</body>
+</html>

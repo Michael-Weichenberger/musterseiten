@@ -1,0 +1,4 @@
+Archivo (archivo-variable-latin.woff2)
+Copyright The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+Lizenz: SIL Open Font License 1.1, https://openfontlicense.org
+Quelle: Google Fonts, lateinischer Zeichensatz, variable Schrift (Gewicht und Breite)

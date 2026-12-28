@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Dachdecker &amp; Zimmerei | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website einer Dachdeckerei aussehen, mit einem Dach, das beim Scrollen Schicht für Schicht entsteht. Betrieb und Angaben sind erfunden, alle Bilder sind mit KI erzeugt.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <!-- Musterseite von MW Webdesign. Firstwerk und alle Angaben sind erfunden. Alle Bilder sind mit KI erzeugt. -->
+    <meta name="theme-color" content="#f5eee1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="pt-serif.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="pt-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="bilder/first.webp" imagesrcset="bilder/first-klein.webp 900w, bilder/first.webp 1800w" imagesizes="(max-aspect-ratio: 16/9) 178vh, 100vw" fetchpriority="high">
+    <link rel="stylesheet" href="firstwerk.css?v=20261217b">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="steigen"></script>
+    <script src="../fotoserie.js?v=20261217b" defer></script>
+    <script src="firstwerk.js?v=20261217b" defer></script>
+</head>
+<body>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span class="nur-breit">Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span><span class="nur-schmal">Erfunden, KI-Bilder.</span></p>
+    <a href="/kostenloser-entwurf/">So eine Seite für Ihren Betrieb</a>
+</aside>
+
+<div class="mw-vermerk" data-seite="dachdecker"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<div class="kopf-halter"><header class="kopf" id="kopf">
+    <a class="marke" href="#anfang" aria-label="Firstwerk, zum Seitenanfang">
+        <svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 18 17 3l15 15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/></svg>
+        <span>Firstwerk</span>
+    </a>
+    <nav class="menue" aria-label="Abschnitte">
+        <a href="#aufbau">Dachaufbau</a>
+        <a href="#sturm">Sturmschaden</a>
+        <a href="#leistungen">Leistungen</a>
+        <a href="#melden">Schaden melden</a>
+    </nav>
+    <a class="knopf notruf" href="#melden" data-demo><span class="nur-breit">Notdienst</span><span>0821 / 000 00 00</span></a>
+</header></div>
+
+<main id="anfang">
+
+    <section class="einstieg" aria-labelledby="titel">
+        <img class="einstieg-bild" src="bilder/first.webp" srcset="bilder/first-klein.webp 900w, bilder/first.webp 1800w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" width="1800" height="1011" fetchpriority="high" alt="Zwei Dachdecker arbeiten bei blauem Himmel auf einem roten Ziegeldach, dahinter die Dächer der Stadt und ein Kirchturm">
+        <div class="einstieg-text">
+            <svg class="dachlinie" viewBox="0 0 360 44" aria-hidden="true"><path d="M2 41h118l60-38 60 38h118" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"/></svg>
+            <p class="betrieb">Dachdeckerei und Zimmerei · Meisterbetrieb in Augsburg</p>
+            <h1 id="titel">Wir dichten Ihr Dach<br>noch heute ab</h1>
+            <p class="vorspann">Die Reparatur machen wir danach zum Festpreis, mit Fotos vom Schaden für Ihre Versicherung.</p>
+            <div class="knoepfe">
+                <a class="knopf" href="#melden">Schaden melden</a>
+                <a class="knopf knopf-linie" href="#aufbau">So bauen wir ein Dach</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Das Dach steht rechts fest, links läuft der Text. Scrollen baut das Dach Schicht für Schicht auf. -->
+    <div class="bau" id="bau">
+        <div class="buehne" id="buehne">
+            <canvas id="dach" role="img" aria-label="Weißes Haus mit Satteldach. Beim Scrollen zeigt es den Dachstuhl, die Dämmung, die Unterdeckbahn, die Lattung und die Ziegel."></canvas>
+            <img class="ersatz" src="bilder/dach-fertig.webp" srcset="bilder/dach-fertig-900.webp 900w, bilder/dach-fertig.webp 1600w" sizes="(max-width:900px) 100vw, 58vw" width="1600" height="1600" loading="lazy" alt="Weißes Haus mit frisch gedecktem roten Ziegeldach, Dachfenster und Kamin">
+            <p class="mass" id="mass-first" aria-hidden="true">First 9,60 m</p>
+            <p class="mass" id="mass-neigung" aria-hidden="true">Dachneigung 40°</p>
+            <p class="mass" id="mass-traufe" aria-hidden="true">Traufe 2,70 m</p>
+            <ol class="wahl" id="wahl" aria-label="Schichten des Dachs">
+                <li><button type="button" data-ziel="schicht-1"><b>1</b><span>Dachstuhl</span></button></li>
+                <li><button type="button" data-ziel="schicht-2"><b>2</b><span>Dämmung</span></button></li>
+                <li><button type="button" data-ziel="schicht-3"><b>3</b><span>Unterdeckbahn</span></button></li>
+                <li><button type="button" data-ziel="schicht-4"><b>4</b><span>Lattung</span></button></li>
+                <li><button type="button" data-ziel="schicht-5"><b>5</b><span>Eindeckung</span></button></li>
+                <li><button type="button" data-ziel="schicht-6"><b>6</b><span>Anschlüsse</span></button></li>
+            </ol>
+        </div>
+
+        <div class="lauf">
+            <section class="aufbau" id="aufbau" aria-labelledby="aufbau-titel">
+                <p class="ordnung">01 Dachaufbau</p>
+                <h2 id="aufbau-titel">Wir bauen alle sechs Schichten Ihres Dachs selbst</h2>
+                <p>Scrollen Sie weiter und sehen Sie zu, wie das Dach entsteht: vom Dachstuhl bis zum letzten Firstziegel. Zu jeder Schicht steht kurz, wozu sie da ist.</p>
+            </section>
+
+            <article class="schicht" id="schicht-1" data-schicht="0">
+                <p class="nr" aria-hidden="true">1</p>
+                <h3>Der Dachstuhl trägt alles</h3>
+                <p>Sparren, Pfetten und Gauben zimmern wir in der eigenen Werkstatt. Morsche Balken tauschen wir einzeln aus, ohne das ganze Dach zu öffnen.</p>
+                <dl><div><dt>Sparren</dt><dd>8 × 20 cm, alle 79 cm</dd></div><div><dt>Holz</dt><dd>Fichte, technisch getrocknet</dd></div></dl>
+            </article>
+
+            <article class="schicht" id="schicht-2" data-schicht="1">
+                <p class="nr" aria-hidden="true">2</p>
+                <h3>Die Dämmung hält die Wärme im Haus</h3>
+                <p>Zwischen die Sparren kommt Mineralwolle. Bei einer Neueindeckung dämmen wir von außen, Sie können dabei im Haus wohnen bleiben.</p>
+                <dl><div><dt>Stärke</dt><dd>20 cm zwischen den Sparren</dd></div><div><dt>Förderung</dt><dd>Antrag bereiten wir vor</dd></div></dl>
+            </article>
+
+            <article class="schicht" id="schicht-3" data-schicht="2">
+                <p class="nr" aria-hidden="true">3</p>
+                <h3>Die Unterdeckbahn ist die zweite Haut</h3>
+                <p>Sie liegt unter den Ziegeln und hält Regen und Flugschnee ab, wenn ein Ziegel bricht. Nach einem Sturm flicken wir diese Bahn zuerst.</p>
+                <dl><div><dt>Verlegt</dt><dd>von der Traufe zum First</dd></div><div><dt>Nähte</dt><dd>verklebt, winddicht</dd></div></dl>
+            </article>
+
+            <article class="schicht" id="schicht-4" data-schicht="3">
+                <p class="nr" aria-hidden="true">4</p>
+                <h3>Die Lattung lässt Luft unter die Ziegel</h3>
+                <p>Konterlatten laufen mit den Sparren, Dachlatten quer dazu. Dazwischen zieht Luft durch, das Holz bleibt trocken und die Ziegel haben Halt.</p>
+                <dl><div><dt>Abstand</dt><dd>33 cm, passend zum Ziegel</dd></div><div><dt>Befestigt</dt><dd>geschraubt, sturmsicher</dd></div></dl>
+            </article>
+
+            <article class="schicht" id="schicht-5" data-schicht="4">
+                <p class="nr" aria-hidden="true">5</p>
+                <h3>Die Eindeckung sieht man von der Straße</h3>
+                <p>Wir decken Reihe für Reihe von der Traufe nach oben. Wählen Sie eine Farbe und sehen Sie sie gleich auf dem Dach.</p>
+                <div class="farben" role="group" aria-label="Eindeckung wählen">
+                    <button type="button" class="farbe f-rot" data-farbe="rot" aria-pressed="true"><i></i>Tonziegel naturrot</button>
+                    <button type="button" class="farbe f-anthrazit" data-farbe="anthrazit" aria-pressed="false"><i></i>Tonziegel anthrazit</button>
+                    <button type="button" class="farbe f-braun" data-farbe="braun" aria-pressed="false"><i></i>Betonstein braun</button>
+                    <button type="button" class="farbe f-grau" data-farbe="grau" aria-pressed="false"><i></i>Tonziegel schiefergrau</button>
+                </div>
+                <dl aria-live="polite"><div><dt>Hält</dt><dd id="f-haelt">rund 80 Jahre</dd></div><div><dt>Gewicht</dt><dd id="f-gewicht">45 kg je m²</dd></div><div><dt>Musterpreis</dt><dd id="f-preis">ab 95 € je m², verlegt</dd></div></dl>
+            </article>
+
+            <article class="schicht" id="schicht-6" data-schicht="5">
+                <p class="nr" aria-hidden="true">6</p>
+                <h3>An den Anschlüssen wird ein Dach undicht</h3>
+                <p>First, Dachfenster und Rinne sind die Stellen, an denen Wasser zuerst einen Weg findet. Deshalb machen wir die Blecharbeiten selbst und prüfen sie beim Jahres-Check.</p>
+                <dl><div><dt>Rinne und Fallrohr</dt><dd>Titanzink, gelötet</dd></div><div><dt>Dachfenster</dt><dd>Einbau an einem Tag</dd></div></dl>
+            </article>
+        </div>
+    </div>
+
+    <section class="sturm" id="sturm" aria-labelledby="sturm-titel">
+        <div class="innen sturm-raster">
+            <div class="sturm-text">
+                <p class="ordnung">02 Sturmschaden</p>
+                <h2 id="sturm-titel">Nach dem Sturm zählt der erste Tag</h2>
+                <p>Solange es ins Haus regnet, wird der Schaden mit jeder Stunde teurer. So läuft ein Einsatz bei uns ab, hier an einem erfundenen Beispiel.</p>
+                <p class="gross-nummer"><a href="#melden" data-demo>0821 / 000 00 00</a></p>
+                <p class="klein">Notdienst an sieben Tagen, von 6 bis 22 Uhr.</p>
+            </div>
+            <div>
+            <figure class="sturm-bild">
+                <img src="bilder/sturm.webp" srcset="bilder/sturm-1000.webp 1000w, bilder/sturm.webp 2000w" sizes="(max-width:900px) 100vw, 56vw" width="2000" height="1500" loading="lazy" alt="Dachdecker im Sicherungsgurt befestigt nach einem Sturm eine blaue Notplane am First, darüber dunkle Wolken">
+                <figcaption>Notabdichtung am First: Die Plane hält, bis die neuen Ziegel da sind.</figcaption>
+            </figure>
+            <ol class="protokoll" id="protokoll">
+                <li><time>06:40</time><div><b>Ihr Anruf</b><p>Ziegel liegen im Garten, an der Decke im Kinderzimmer ist ein Wasserfleck.</p></div></li>
+                <li><time>07:15</time><div><b>Rückruf mit Uhrzeit</b><p>Sie wissen, wann wir da sind: um neun.</p></div></li>
+                <li><time>09:00</time><div><b>Auf dem Dach</b><p>Wir sichern lose Ziegel und fotografieren den Schaden.</p></div></li>
+                <li><time>10:30</time><div><b>Notabdichtung</b><p>Die Unterdeckbahn ist geflickt, die Lücke geschlossen. Es regnet nicht mehr ins Haus.</p></div></li>
+                <li><time>15:00</time><div><b>Festpreis mit Fotos</b><p>Das Angebot kommt per E-Mail, die Fotos können Sie an die Versicherung weitergeben.</p></div></li>
+                <li><time>Tag 4</time><div><b>Reparatur</b><p>First neu gesetzt, Ziegel ersetzt, Dach gemeinsam mit Ihnen abgenommen.</p></div></li>
+            </ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="leistungen" id="leistungen" aria-labelledby="leistungen-titel">
+        <div class="innen">
+            <p class="ordnung">03 Leistungen</p>
+            <div class="leistungen-kopf">
+                <h2 id="leistungen-titel">Mehr als Ziegel legen</h2>
+                <p>Zwei Arbeiten als Beispiel. Orte, Zeiten und Preise sind erfunden.</p>
+            </div>
+            <ul class="karten">
+                <li class="karte">
+                    <img src="bilder/gaube.webp" srcset="bilder/gaube-1000.webp 1000w, bilder/gaube.webp 2000w" sizes="(max-width:900px) 100vw, 46vw" width="2000" height="1500" loading="lazy" alt="Neue Gaube mit Verkleidung aus Titanzink auf einem roten Ziegeldach">
+                    <h3>Gauben und Blecharbeiten</h3>
+                    <p>Eine Gaube bringt Licht und Stehhöhe unters Dach. Wir zimmern sie in der Werkstatt vor, setzen sie an einem Tag auf und verkleiden sie mit Titanzink. Rinnen, Kehlen und Kaminanschlüsse löten wir selbst.</p>
+                    <dl><div><dt>Beispiel</dt><dd>Gaube in Friedberg</dd></div><div><dt>Dauer</dt><dd>5 Arbeitstage</dd></div></dl>
+                </li>
+                <li class="karte">
+                    <img src="bilder/dachfenster.webp" srcset="bilder/dachfenster-1000.webp 1000w, bilder/dachfenster.webp 2000w" sizes="(max-width:900px) 100vw, 46vw" width="2000" height="1500" loading="lazy" alt="Dachdecker setzt von innen ein Dachfenster ein, durch die Öffnung sieht man in den Garten">
+                    <h3>Dachfenster einbauen und tauschen</h3>
+                    <p>Ein neues Dachfenster sitzt bei uns an einem Tag, samt Dämmrahmen und Anschluss an die Unterdeckbahn. Alte Fenster tauschen wir gegen dichte mit besserem Glas, meist ohne die Verkleidung innen zu öffnen.</p>
+                    <dl><div><dt>Beispiel</dt><dd>Zwei Fenster in Göggingen</dd></div><div><dt>Dauer</dt><dd>1 Arbeitstag je Fenster</dd></div></dl>
+                </li>
+            </ul>
+            <ul class="weitere">
+                <li><h3>Neueindeckung</h3><p>Altes Dach ab, von außen dämmen, neu decken. Sie bleiben dabei im Haus wohnen.</p></li>
+                <li><h3>Dachstuhl und Zimmerei</h3><p>Sparren ausbessern, Dachstuhl aufrichten, Carport oder Vordach bauen.</p></li>
+                <li><h3>Jahres-Check</h3><p>Einmal im Jahr aufs Dach: Rinne reinigen, First und Anschlüsse prüfen, Fotos für Ihre Unterlagen.</p></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="melden" id="melden" aria-labelledby="melden-titel">
+        <div class="innen melden-raster">
+            <div>
+                <p class="ordnung">04 Kontakt</p>
+                <h2 id="melden-titel">Schaden melden</h2>
+                <p>Drei Angaben reichen. Wir rufen zurück und nennen Ihnen eine Uhrzeit.</p>
+                <ul class="zusagen">
+                    <li>Rückruf innerhalb einer Stunde</li>
+                    <li>Festpreis, bevor wir anfangen</li>
+                    <li>Fotos und Bericht für die Versicherung</li>
+                </ul>
+            </div>
+            <form class="formular" id="anfrage" novalidate>
+                <fieldset>
+                    <legend>Was ist passiert?</legend>
+                    <div class="auswahl">
+                        <label><input type="radio" name="was" value="Ziegel lose oder weg" checked><span>Ziegel lose oder weg</span></label>
+                        <label><input type="radio" name="was" value="Wasser im Haus"><span>Wasser im Haus</span></label>
+                        <label><input type="radio" name="was" value="Rinne oder Blech"><span>Rinne oder Blech</span></label>
+                        <label><input type="radio" name="was" value="Dachfenster"><span>Dachfenster</span></label>
+                        <label><input type="radio" name="was" value="Etwas anderes"><span>Etwas anderes</span></label>
+                    </div>
+                </fieldset>
+                <div class="felder">
+                    <label>Name<input type="text" name="name" autocomplete="name" required></label>
+                    <label>Telefon<input type="tel" name="telefon" autocomplete="tel" inputmode="tel" required></label>
+                    <label>Postleitzahl<input type="text" name="plz" autocomplete="postal-code" inputmode="numeric" maxlength="5"></label>
+                </div>
+                <button class="knopf knopf-hell" type="submit">Rückruf anfordern</button>
+                <p class="form-ok" id="anfrage-ok" role="status" hidden>Das ist eine Musterseite: Es wurde nichts gesendet. Auf Ihrer Seite käme diese Meldung direkt bei Ihnen an.</p>
+            </form>
+        </div>
+    </section>
+
+    <section class="mw" id="mw" aria-labelledby="mw-titel">
+        <div class="innen mw-raster">
+            <div><p class="ordnung">05 Zu dieser Seite</p>
+            <h2 id="mw-titel">Firstwerk gibt es nicht.</h2></div>
+            <div>
+                <p>Diese Seite ist ein Muster von MW Webdesign, Webdesign aus Langweid bei Augsburg. Betrieb, Telefonnummer, Preise und Baustellen sind erfunden. Alle Bilder sind mit KI erzeugt.</p>
+                <p class="knoepfe"><a class="knopf" href="/kostenloser-entwurf/">So eine Seite für Ihren Betrieb</a><a class="knopf knopf-linie" href="/#projekte">Weitere Musterseiten</a></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="fuss">
+    <div class="innen">
+        <p>Musterseite von MW Webdesign. Firstwerk und alle Angaben sind erfunden. Alle Bilder sind mit KI erzeugt.</p>
+    </div>
+</footer>
+<div class="mw-vermerk mw-vermerk--unten mw-vermerk--luft" data-seite="dachdecker"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+
+</body>
+</html>

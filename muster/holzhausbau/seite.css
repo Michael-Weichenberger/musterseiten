@@ -1,0 +1,158 @@
+/* Musterseite Holzhausbau (Waldkant): Rundgang durch das Musterhaus aus sechs Fotos, Preisrechner, Ablauf */
+@font-face{font-family:Bricolage;src:url(schrift/bricolage-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--papier:#f4efe6;--hell:#fbf8f2;--tinte:#1d1a16;--leise:#6b6459;--wald:#1f2a22;--laerche:#b9692f;--linie:rgba(29,26,22,.14);--rand:clamp(1rem,4vw,3.5rem);--hinweis:3.25rem;--kopf-h:4.25rem;--weich:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--tinte);font:400 1.0625rem/1.6 Bricolage,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,dl,dd,ol,ul,figure,fieldset{margin:0;padding:0}
+ol,ul{list-style:none}
+fieldset{border:0}
+a{color:inherit}
+h1,h2{font-weight:500;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.2vw,5.25rem);max-width:13ch}
+h2{font-size:clamp(2rem,4vw,3.25rem);max-width:16ch}
+h3{font-size:1.35rem;font-weight:500;line-height:1.2}
+.rand{width:min(78rem,100%);margin-inline:auto;padding-inline:var(--rand)}
+.sprung{position:absolute;left:-999px}
+.sprung:focus{left:1rem;top:1rem;z-index:99;background:#fff;color:#000;padding:.5rem 1rem}
+:focus-visible{outline:2px solid var(--laerche);outline-offset:3px}
+.nur-schmal{display:none}
+.muster-hinweis{position:fixed;z-index:60;inset:auto 0 0;height:var(--hinweis);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 .4rem 0 var(--rand);background:var(--wald);color:#fff;font-size:.9rem}
+.muster-hinweis p{line-height:1.25}
+.muster-hinweis a{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 1rem;border-radius:6px;background:var(--papier);color:var(--tinte);font-weight:500;text-decoration:none;white-space:nowrap}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:0 1.4rem;border:0;border-radius:6px;background:var(--wald);color:#fff;font:inherit;font-weight:500;text-decoration:none;cursor:pointer;transition:background .25s}
+.knopf:hover{background:#2f4034}
+.knopf.hell{background:var(--papier);color:var(--tinte)}
+.knopf.hell:hover{background:#fff}
+
+/* Kopf: über dem Rundgang hell auf dem Foto, danach mit Fläche */
+.kopf{left:0;right:0;top:0;height:var(--kopf-h);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--rand);color:#fff;transition:background .3s,color .3s}
+.kopf.flaeche{background:rgba(244,239,230,.94);color:var(--tinte);box-shadow:0 1px 0 var(--linie)}
+.marke{font-size:1.45rem;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.nav{display:flex;gap:1.6rem}
+.nav a{text-decoration:none;font-size:.98rem;padding:.4rem 0}
+.nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.kopf-ruf{min-height:2.6rem;background:var(--papier);color:var(--tinte)}
+.kopf.flaeche .kopf-ruf{background:var(--wald);color:#fff}
+.menue{display:none;min-height:2.6rem;padding:0 1rem;border:1px solid currentColor;border-radius:6px;background:none;color:inherit;font:inherit;cursor:pointer}
+
+/* Rundgang ohne Bewegung: sechs Fotos untereinander. Mit Bewegung (.lebt) steht die Bühne fest. */
+.rundgang{background:var(--wald);color:#fff}
+.buehne{position:relative;display:grid}
+.raum{position:relative}
+.raum img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.schild{padding:1.4rem var(--rand) 2.4rem;background:var(--hell);color:var(--tinte)}
+.schild p{max-width:44ch}
+.raum-nr{font-size:.85rem;color:var(--laerche);font-weight:500}
+.schild-titel,.schild h3{font-size:1.5rem;font-weight:500;line-height:1.15;margin:.15rem 0 .6rem}
+.schild dl{display:flex;gap:1.6rem;margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--linie)}
+.schild dt{font-size:.82rem;color:var(--leise)}
+.schild dd{font-weight:500;font-variant-numeric:tabular-nums}
+.auftakt{grid-row:1;padding:calc(var(--kopf-h) + 2rem) var(--rand) 2.5rem}
+.ort{font-size:.95rem;opacity:.85;margin-bottom:1rem}
+.vorspann{max-width:46ch;margin-top:1.4rem;font-size:1.15rem;line-height:1.5}
+.wege{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;margin-top:2rem}
+.leise{text-underline-offset:.3em}
+.stationen,.weiter{display:none}
+
+.lebt .rundgang{height:660vh}
+.lebt .buehne{position:sticky;top:0;height:100svh;overflow:hidden;display:block}
+.lebt .raum{position:absolute;inset:0;opacity:0;will-change:transform,opacity;transform-origin:50% 56%}
+.lebt .raum[data-raum="0"]{opacity:1}
+.lebt .raum img{height:100%;aspect-ratio:auto}
+.lebt .raum::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,16,.5),transparent 28%,transparent 60%,rgba(15,20,16,.55));pointer-events:none}
+.lebt .schild{position:absolute;z-index:2;left:var(--rand);bottom:calc(var(--hinweis) + 4.2rem);width:min(25rem,calc(100% - 2 * var(--rand)));padding:1.3rem 1.5rem 1.4rem;border-radius:8px;opacity:0;transform:translateY(1rem);transition:opacity .45s var(--weich),transform .45s var(--weich);box-shadow:0 24px 50px -24px rgba(0,0,0,.6)}
+.lebt .raum.da .schild{opacity:1;transform:none}
+.lebt .raum[data-raum="0"] .schild{display:none}
+.lebt .auftakt{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;justify-content:center;padding-top:var(--kopf-h);will-change:opacity,transform;background:linear-gradient(90deg,rgba(15,20,16,.82),rgba(15,20,16,.6) 38%,rgba(15,20,16,0) 72%)}
+.lebt .stationen{position:absolute;z-index:4;left:var(--rand);right:var(--rand);bottom:calc(var(--hinweis) + 1.1rem);display:flex;gap:.35rem}
+.stationen li{flex:1}
+.stationen button{width:100%;padding:.55rem 0 0;border:0;border-top:2px solid rgba(255,255,255,.35);background:none;color:rgba(255,255,255,.75);font:inherit;font-size:.86rem;text-align:left;cursor:pointer;transition:border-color .3s,color .3s}
+.stationen button[aria-current="true"]{border-top-color:#fff;color:#fff}
+.lebt .weiter{display:block;position:absolute;z-index:3;right:var(--rand);bottom:calc(var(--hinweis) + 4.2rem);font-size:.9rem;opacity:.85;transition:opacity .3s}
+.lebt .buehne:not([data-raum="0"]) .weiter{opacity:0}
+
+/* Rechner */
+.rechner{padding:clamp(4rem,9vw,8rem) 0}
+.rechner-gitter{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.rechner p{max-width:46ch;margin-top:1.2rem;color:var(--leise)}
+.regler{display:grid;gap:1rem;margin-top:2.4rem}
+.regler>label:first-child{display:flex;justify-content:space-between;font-weight:500}
+.regler output{font-variant-numeric:tabular-nums}
+.regler input[type=range]{width:100%;accent-color:var(--wald);height:2rem}
+.regler legend{font-weight:500;margin-bottom:.5rem}
+.regler fieldset label,.haken{display:flex;align-items:center;gap:.7rem;min-height:2.75rem;cursor:pointer}
+.regler input[type=radio],.regler input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--wald)}
+.zettel{padding:clamp(1.5rem,3vw,2.5rem);border-radius:8px;background:var(--wald);color:#fff}
+.zettel p{color:inherit;margin:0}
+.zettel-kopf{font-size:.9rem;opacity:.75}
+.preis{font-size:clamp(2.6rem,5vw,4rem);font-weight:500;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:.4rem}
+.rechner .preis-unter{margin-top:.5rem;opacity:.8}
+.zettel dl{margin-top:1.8rem;border-top:1px solid rgba(255,255,255,.2)}
+.zettel dl div{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.zettel dt{opacity:.75}
+.zettel dd{font-weight:500;font-variant-numeric:tabular-nums}
+.rechner .klein{margin-top:1.2rem;font-size:.88rem;opacity:.7}
+
+/* Ablauf */
+.ablauf{padding:clamp(4rem,9vw,8rem) 0;background:var(--hell)}
+.ablauf-gitter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center;margin-top:clamp(2rem,4vw,3.5rem)}
+.ablauf-gitter img{border-radius:8px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.schritte li{display:grid;grid-template-columns:7rem 1fr;gap:.2rem 1.5rem;padding:1.3rem 0;border-top:1px solid var(--linie)}
+.schritte li:last-child{border-bottom:1px solid var(--linie)}
+.dauer{grid-row:span 2;color:var(--laerche);font-weight:500;font-variant-numeric:tabular-nums}
+.schritte li p:last-child{color:var(--leise)}
+
+/* Wand */
+.wand{position:relative;color:#fff;background:var(--wald)}
+.wand>img{width:100%;height:min(88svh,46rem);object-fit:cover}
+.wand-text{position:absolute;left:var(--rand);bottom:clamp(1.5rem,5vw,4rem);width:min(30rem,calc(100% - 2 * var(--rand)));padding:clamp(1.4rem,3vw,2.2rem);border-radius:8px;background:rgba(31,42,34,.9)}
+.wand-text h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.wand-text p{margin-top:1rem;opacity:.9}
+.werte{margin-top:1.4rem;border-top:1px solid rgba(255,255,255,.2)}
+.werte div{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.werte dt{opacity:.75}
+.werte dd{font-weight:500}
+
+/* Besuch */
+.besuch{padding:clamp(4rem,9vw,8rem) 0}
+.besuch-gitter{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.besuch p{max-width:48ch;margin-top:1.2rem;color:var(--leise)}
+.besuch .adresse{color:var(--tinte)}
+.anfrage{display:grid;gap:1rem;padding:clamp(1.4rem,3vw,2.2rem);border-radius:8px;background:var(--hell);border:1px solid var(--linie)}
+.anfrage label{display:grid;gap:.35rem;font-size:.92rem;font-weight:500}
+.anfrage input,.anfrage select{min-height:3rem;padding:0 .9rem;border:1px solid var(--linie);border-radius:6px;background:#fff;color:var(--tinte);font:inherit}
+.anfrage .fehler,.anfrage .ok{margin:0;font-size:.95rem}
+.anfrage .fehler{color:#9a2a16}
+.anfrage .ok{color:var(--wald);font-weight:500}
+
+.fuss{padding:3rem 0;background:var(--wald);color:rgba(255,255,255,.85);font-size:.95rem}
+.fuss-gitter{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem 4rem}
+.fuss-marke{font-size:1.3rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+
+@media (max-width:900px){
+  .nav{display:none;position:absolute;left:0;right:0;top:var(--kopf-h);flex-direction:column;gap:0;padding:.5rem var(--rand) 1rem;background:var(--papier);color:var(--tinte);box-shadow:0 20px 30px -20px rgba(0,0,0,.4)}
+  .nav.offen{display:flex}
+  .nav a{padding:.8rem 0;border-bottom:1px solid var(--linie)}
+  .menue{display:inline-flex;align-items:center}
+  .kopf-ruf{display:none}
+  .rechner-gitter,.ablauf-gitter,.besuch-gitter,.fuss-gitter{grid-template-columns:1fr}
+  .lebt .schild{left:1rem;right:1rem;width:auto;bottom:calc(var(--hinweis) + 3.6rem);padding:1rem 1.1rem}
+  .lebt .schild p:not(.raum-nr){font-size:.95rem;line-height:1.45}
+  .schild-titel,.schild h3{font-size:1.25rem;margin-bottom:.35rem}
+  .schild dl{margin-top:.7rem;padding-top:.6rem}
+  .stationen button{font-size:0;padding-top:.9rem}
+  .lebt .weiter{right:auto;left:var(--rand);bottom:calc(var(--hinweis) + 3rem)}
+  .lebt .auftakt{background:rgba(15,20,16,.62)}
+  .wand>img{height:auto;aspect-ratio:4/3}
+  .wand-text{position:static;width:auto;border-radius:0;background:none;padding:1.6rem var(--rand) 2.4rem}
+}
+@media (max-width:640px){
+  .nur-breit{display:none}.nur-schmal{display:inline}
+  .muster-hinweis{font-size:.82rem;padding-left:1rem}
+  .muster-hinweis a{white-space:normal;line-height:1.15;text-align:center;font-size:.82rem;padding:.3rem .7rem}
+  .vorspann{font-size:1.05rem}
+  .schritte li{grid-template-columns:5.5rem 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

@@ -1,0 +1,46 @@
+/* Vermerk oben und unten auf jeder Musterseite: führt zurück zu mw-itservices.de */
+.mw-vermerk{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.15rem 1.25rem;margin:0;padding:.55rem clamp(1rem,4vw,2.5rem);background:var(--vb,#16181b);color:var(--vf,#f4f1ea);font-size:.84rem;line-height:1.35;letter-spacing:0;text-transform:none;text-align:left}
+.mw-vermerk p{margin:0;max-width:none;font:inherit;color:inherit;opacity:.82}
+.mw-vermerk a{display:inline-flex;align-items:center;min-height:1.75rem;color:inherit;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.mw-vermerk a:hover{text-decoration-thickness:2px}
+.mw-vermerk a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.mw-vermerk--unten{padding-block:1rem}
+.mw-vermerk--luft{padding-bottom:6.75rem}
+/* Seiten mit festem Kopf: der Kopf klebt erst unter dem Vermerk */
+.kopf-halter{position:sticky;top:0;height:0;z-index:50}
+.kopf-halter>.kopf{position:absolute}
+.mw-vermerk[data-seite=restaurant]+.kopf,.mw-vermerk[data-seite=fahrzeugveredelung]+.kopf,.mw-vermerk[data-seite=tattoo-studio]+.kopf{top:auto}
+.mw-vermerk[data-seite=kfz-werkstatt]{margin-top:calc(-1 * var(--kopf-h))}
+.mw-vermerk[data-seite=kfz-werkstatt]+.kopf-halter{margin-bottom:var(--kopf-h)}
+@media (max-width:560px){.mw-vermerk{font-size:.8rem}.mw-vermerk:not(.mw-vermerk--unten){padding-block:.35rem}.mw-vermerk .v-breit,#muster-hinweis a.v-breit{display:none}}
+@media print{.mw-vermerk{display:none}}
+[data-seite=friseur]{--vb:#16271d;--vf:#f2ecdd}
+[data-seite=all-ulivo]{--vb:#3a421f;--vf:#fbf8ef}
+[data-seite=restaurant]{--vb:#0d0805;--vf:#efe4cf}
+[data-seite=immobilien]{--vb:#121514;--vf:#f3f3f1}
+[data-seite=dachdecker]{--vb:#231d18;--vf:#f5eee1}
+[data-seite=maler]{--vb:#173a29;--vf:#e6ece7}
+[data-seite=zimmerei]{--vb:#171513;--vf:#fff}
+[data-seite=garten-landschaftsbau]{--vb:#2b241d;--vf:#f6f3ec}
+[data-seite=reisebuero]{--vb:#0f3437;--vf:#f5efe4}
+[data-seite=fitnessstudio]{--vb:#111210;--vf:#e8e7e2}
+[data-seite=kfz-werkstatt]{--vb:#1a1e22;--vf:#f6f5f1}
+[data-seite=sanitaer-heizung]{--vb:#07261f;--vf:#fff}
+[data-seite=elektro]{--vb:#eceae4;--vf:#23282d}
+[data-seite=steuerkanzlei]{--vb:#16233f;--vf:#f6f5f0}
+[data-seite=solartechnik]{--vb:#11233b;--vf:#fff}
+[data-seite=gebaeudereinigung]{--vb:#12333b;--vf:#fff}
+[data-seite=fahrzeugveredelung]{--vb:#ecefec;--vf:#0b120f}
+[data-seite=tattoo-studio]{--vb:#1b1a1f;--vf:#fff}
+[data-seite=physiotherapie]{--vb:#17263f;--vf:#fff}
+[data-seite=boxstudio]{--vb:#000;--vf:#e9e3d7}
+[data-seite=cocktailbar]{--vb:#f4e8d0;--vf:#1f1711}
+[data-seite=architektur]{--vb:#1f3229;--vf:#e6ece8}
+[data-seite=kachelofenbau]{--vb:#14110d;--vf:#f4ecdf}
+[data-seite=schreinerei]{--vb:#2c2118;--vf:#f6efe3}
+[data-seite=kaffeeroesterei]{--vb:#17110c;--vf:#f3eadb}
+[data-seite=altbausanierung]{--vb:#22262a;--vf:#efece6}
+[data-seite=holzhausbau]{--vb:#1f2a22;--vf:#f4efe6}
+[data-seite=kunstatelier]{--vb:#1b1b1a;--vf:#ecebe6}
+[data-seite=beautysalon]{--vb:#33241f;--vf:#f6f1ec}
+[data-seite=keramik-shop]{--vb:#20201e;--vf:#f3f1ec}

@@ -1,0 +1,351 @@
+/* Dreiphas, Musterseite von MW Webdesign. Anthrazit, wenig Signalgelb, breit laufende Archivo und Mono-Beschriftung wie auf einem Stromlaufplan. */
+@font-face{font-family:"Archivo";src:url(archivo-variable-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+    --grund:#15181b;--tief:#0e1113;--flaeche:#1d2125;--hell:#eceae4;--text:#ecebe6;--text2:#a6acb3;--draht:#4a5058;--gelb:#f8b400;
+    --linie:rgba(236,235,230,.14);
+    --kopf-h:3.5rem;--rand:clamp(1rem,4vw,3.5rem);--lx:calc(var(--rand) + .4rem);--ein:calc(var(--rand) + 4.2rem);--bh:58vh;
+    --breit:118%;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--weich:cubic-bezier(.2,.7,.2,1);
+}
+@supports (height:1svh){:root{--bh:58svh}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--kopf-h) + 1rem);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grund) linear-gradient(rgba(236,235,230,.03) 1px,transparent 1px) 0 0/3rem 3rem;color:var(--text);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.55;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0 0 1rem}
+h1,h2,h3{margin:0;font-stretch:var(--breit);font-weight:540;line-height:1.06;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(2rem,3.9vw,3.8rem);line-height:1.02;max-width:15em}
+h2{font-size:clamp(1.65rem,2.7vw,2.6rem)}
+h3{font-size:1.2rem;line-height:1.18;font-stretch:112%;font-weight:580;letter-spacing:-.012em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}
+.nur-schmal{display:none}
+.klein{font-size:.9rem;color:var(--text2)}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:40;height:var(--kopf-h);display:flex;align-items:center;gap:2rem;padding:0 var(--rand);background:var(--grund);border-bottom:1px solid var(--linie)}
+.marke{display:flex;align-items:center;gap:.6rem;margin-right:auto;min-height:2.75rem;text-decoration:none;font-stretch:var(--breit);font-weight:600;font-size:1.2rem;letter-spacing:-.02em}
+.marke svg{width:1.5rem;height:1.2rem;color:var(--gelb)}
+.menue{display:flex;gap:1.75rem;font-size:.95rem}
+.menue a{text-decoration:none;padding:.6rem 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.menue a:hover{border-color:var(--gelb)}
+.notruf{display:inline-flex;align-items:center;gap:.5em;min-height:2.75rem;padding:0 1rem;background:var(--gelb);color:var(--grund);text-decoration:none;font-weight:700;font-variant-numeric:tabular-nums;border-radius:.15rem;white-space:nowrap}
+
+/* Knöpfe */
+.knoepfe{display:flex;flex-wrap:wrap;gap:.75rem;margin:0}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.4rem;background:var(--gelb);color:var(--grund);border:0;border-radius:.15rem;font-weight:650;text-decoration:none}
+/* Hauptknopf: feine Innenkante, Kontrollleuchte, beim Überfahren läuft einmal Strom durch */
+.knopf,.notruf{position:relative;isolation:isolate;overflow:hidden;gap:.7rem;box-shadow:inset 0 0 0 3px var(--gelb),inset 0 0 0 4px rgba(21,24,27,.45);transition:transform .08s,box-shadow .08s}
+.knopf::before,.notruf::before{content:"";flex:none;width:.6rem;height:.6rem;border-radius:50%;background:#5c4500;box-shadow:inset 0 0 0 1.5px rgba(21,24,27,.6);transition:background .15s}
+.knopf:hover::before,.knopf:focus-visible::before,.notruf:hover::before,.notruf:focus-visible::before{background:#fffdf0}
+.knopf::after,.notruf::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.8) 50%,rgba(255,255,255,0));transform:translateX(-115%) skewX(-18deg);pointer-events:none}
+.knopf:hover::after,.notruf:hover::after{animation:strom .65s var(--weich)}
+@keyframes strom{to{transform:translateX(340%) skewX(-18deg)}}
+.knopf:active,.notruf:active{transform:translateY(2px);box-shadow:inset 0 0 0 3px var(--gelb),inset 0 0 0 4px rgba(21,24,27,.45),inset 0 .25rem 0 rgba(21,24,27,.3)}
+/* Nebenknopf: feiner Umriss, der beim Überfahren einmal gelb nachgezeichnet wird */
+.knopf-linie{overflow:visible;background:transparent;color:var(--text);border:1px solid var(--draht);box-shadow:none;font-weight:550}
+.knopf-linie::before,.knopf-linie::after{width:0;height:0;border:0 solid var(--gelb);border-radius:0;background:none;box-shadow:none;transform:none;opacity:0;position:absolute;z-index:auto;top:auto;bottom:auto;left:auto;transition:none}
+.knopf-linie::before{left:-1px;top:-1px;border-top-width:2px;border-right-width:2px}
+.knopf-linie::after{right:-1px;bottom:-1px;border-bottom-width:2px;border-left-width:2px}
+.knopf-linie:hover::before,.knopf-linie:focus-visible::before{background:none;animation:rahmen .3s linear forwards}
+.knopf-linie:hover::after,.knopf-linie:focus-visible::after{animation:rahmen .3s linear .3s forwards}
+@keyframes rahmen{0%{opacity:1;width:0;height:0}50%{opacity:1;width:calc(100% + 2px);height:0}100%{opacity:1;width:calc(100% + 2px);height:calc(100% + 2px)}}
+.knopf-linie:active{box-shadow:inset 0 .25rem 0 rgba(0,0,0,.4)}
+
+/* Die Leitung und ihre Abzweige */
+main,.plan{position:relative}
+.leitung{position:absolute;z-index:2;left:var(--lx);top:0;bottom:0;width:3px;background:var(--draht);pointer-events:none}
+.leitung i{display:block;width:100%;height:0;background:var(--gelb)}
+.abzweig{position:relative;padding:var(--pt,4.5rem) var(--rand) var(--pb,4.5rem) var(--ein)}
+.abzweig::before{content:"";position:absolute;z-index:3;left:var(--lx);top:calc(var(--pt,4.5rem) + .5rem);width:calc(var(--ein) - var(--lx) - .7rem);height:3px;background:var(--draht)}
+.abzweig::after{content:"";position:absolute;z-index:3;left:calc(var(--lx) - .3rem);top:calc(var(--pt,4.5rem) + .5rem - .3rem + 1.5px);width:calc(.6rem + 3px);height:calc(.6rem + 3px);border-radius:50%;background:var(--gelb)}
+.bez{margin:0 0 1.5rem;font-family:var(--mono);font-weight:600;font-size:1rem;line-height:1;letter-spacing:.02em;color:var(--gelb);white-space:nowrap}
+.bez span{display:inline-block;margin-left:.6rem;font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text2);white-space:normal;vertical-align:.1em}
+
+/* Einstieg: das Haus füllt den Bildschirm, die Schrift liegt unten auf dem Verlauf */
+.einstieg{position:relative;z-index:0;display:flex;flex-direction:column;justify-content:space-between;min-height:max(34rem,calc(100vh - var(--kopf-h)));overflow:hidden;background:#0a1226}
+@supports (height:1svh){.einstieg{min-height:max(34rem,calc(100svh - var(--kopf-h)))}}
+.einstieg-bild{position:absolute;inset:0;z-index:-1}
+.einstieg-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.einstieg-bild::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 34% 40% at 82% 74%,rgba(10,12,14,.82) 0,rgba(10,12,14,.6) 55%,rgba(10,12,14,0) 100%),linear-gradient(to bottom,rgba(8,11,20,.82) 0,rgba(8,11,20,.4) 26%,rgba(8,11,20,0) 44%),linear-gradient(to top,rgba(10,12,14,.94) 0,rgba(10,12,14,.6) 24%,rgba(10,12,14,0) 50%)}
+.js .licht{animation:aufleuchten .7s var(--weich) both}
+.js .licht:nth-child(2),.js .leiste a:nth-of-type(1) .anz::after{animation-delay:.25s}
+.js .licht:nth-child(3),.js .leiste a:nth-of-type(6) .anz::after{animation-delay:.5s}
+.js .licht:nth-child(4),.js .leiste a:nth-of-type(2) .anz::after{animation-delay:.75s}
+.js .licht:nth-child(5),.js .leiste a:nth-of-type(3) .anz::after{animation-delay:1s}
+.js .licht:nth-child(6),.js .leiste a:nth-of-type(4) .anz::after{animation-delay:1.25s}
+.js .leiste a:nth-of-type(5) .anz::after{animation-delay:1.5s}
+@keyframes aufleuchten{from{opacity:0}}
+.einstieg-kopf{padding:clamp(1.5rem,4.5vh,3rem) var(--rand) 0 var(--ein)}
+.einstieg .bez{margin-bottom:1rem}
+.einstieg .bez span{color:var(--text)}
+.einstieg h1{font-size:clamp(2rem,min(3.9vw,6.8vh),3.8rem)}
+.betrieb{margin:1rem 0 0;font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--text)}
+.einstieg-fuss{padding:2rem var(--rand) 5rem var(--ein)}
+.einstieg-text{max-width:27rem;margin:0 0 1.5rem auto}
+.vorspann{font-size:1.0625rem;margin-bottom:1.25rem}
+/* Sicherungsleiste: jeder Stromkreis des Hauses als kleine Schalter-Anzeige, die zu seinem Abschnitt springt */
+.leiste{display:flex;align-items:stretch;background:rgba(14,17,19,.78);border-top:1px solid rgba(236,235,230,.3);border-bottom:1px solid rgba(236,235,230,.3)}
+.leiste-titel{display:flex;align-items:center;margin:0;padding:0 1.1rem 0 .9rem;font-family:var(--mono);font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text2)}
+.leiste a{flex:1 1 0;display:flex;align-items:center;gap:.6rem;min-width:0;min-height:3.25rem;padding:.4rem .9rem;border-left:1px solid var(--linie);text-decoration:none;font-size:.9rem;transition:background .2s}
+.leiste a:hover{background:rgba(236,235,230,.08)}
+.anz{position:relative;flex:none;width:.7rem;height:1.5rem;background:var(--tief);border:1px solid var(--draht);border-radius:.1rem}
+.anz::after{content:"";position:absolute;left:1px;right:1px;top:1px;height:48%;background:var(--gelb)}
+.js .anz::after{animation:kippen .25s var(--weich) both}
+@keyframes kippen{from{top:calc(52% - 1px);background:#868c93}}
+.lk{font-family:var(--mono);font-weight:600;font-size:.8rem;color:var(--gelb)}
+.ln{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Bühne: Haus oben, Verteiler darunter */
+.verteilung{position:relative;scroll-margin-top:var(--kopf-h)}
+.buehne{position:sticky;top:var(--kopf-h);z-index:5;height:var(--bh);min-height:21rem;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--tief);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.buehne::before{content:"";position:absolute;z-index:3;left:var(--lx);top:0;bottom:0;width:3px;background:var(--gelb);pointer-events:none}
+.sicht{position:relative;overflow:hidden;background:#0e1a33}
+.sicht canvas{position:absolute;inset:0;width:100%;height:100%}
+.ersatz{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.schilder span{position:absolute;left:0;top:0;display:flex;gap:.35rem;padding:.12rem .4rem;font-family:var(--mono);font-size:.72rem;font-weight:600;line-height:1.3;white-space:nowrap;background:rgba(14,17,19,.86);border:1px solid var(--draht);border-radius:.1rem;color:var(--text2);pointer-events:none;opacity:0;font-variant-numeric:tabular-nums;will-change:transform}
+.schilder i{display:none;font-style:normal;font-weight:600}
+.schilder .an{border-color:var(--gelb);color:var(--gelb)}
+.schilder .aktiv{background:var(--gelb);border-color:var(--gelb);color:var(--grund)}
+.schilder .aktiv i{display:inline}
+.zaehler{position:absolute;right:var(--rand);top:1rem;padding:.6rem .8rem .65rem;text-align:right;background:rgba(14,17,19,.84);border:1px solid var(--linie);border-radius:.15rem;pointer-events:none}
+.zaehler p{margin:0}
+.zaehler-kopf{font-family:var(--mono);font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text2)}
+.zaehler-wert{font-family:var(--mono);font-weight:500;font-size:clamp(2rem,3.1vw,2.9rem);line-height:1.1;letter-spacing:-.04em}
+.zaehler-fuss{font-size:.82rem;color:var(--text2)}
+
+/* Hutschiene mit den Automaten */
+.schiene{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:.45rem;padding:.5rem var(--rand) .5rem calc(var(--ein) + 7.5rem);background:var(--grund);border-top:1px solid var(--linie)}
+.schiene::before{content:"";position:absolute;left:var(--lx);right:0;top:50%;height:.9rem;margin-top:-.45rem;background:#2a2f34;border-top:2px solid #3a4046;border-bottom:2px solid #3a4046}
+.schiene-titel{position:absolute;z-index:1;left:var(--ein);top:50%;transform:translateY(-50%);margin:0;padding:.1rem .5rem;background:var(--grund);font-family:var(--mono);font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text2)}
+.automat{position:relative;z-index:1;flex:none;display:grid;justify-items:center;align-content:space-between;width:4.1rem;height:6.6rem;padding:.4rem 0 .35rem;background:var(--hell);color:var(--grund);border:0;border-radius:.2rem;box-shadow:inset 0 -.3rem 0 rgba(0,0,0,.14);font-family:var(--mono);font-weight:600;line-height:1}
+.automat.haupt{width:5.4rem}
+.automat .typ{font-size:.8rem}
+.automat .stand{font-size:.72rem}
+.automat .kz{font-size:.72rem}
+.bahn{position:relative;display:block;width:1.7rem;height:3.1rem;background:var(--grund);border-radius:.15rem}
+.haupt .bahn{width:2.9rem}
+.hebel{position:absolute;left:.18rem;right:.18rem;top:calc(54% - .18rem);height:46%;background:#868c93;border-radius:.1rem;transition:top .16s var(--weich),background .16s}
+.automat[aria-pressed="true"] .hebel{top:.18rem;background:var(--gelb)}
+.automat.tot[aria-pressed="true"] .hebel{background:#8a7a45}
+.automat:hover{background:#fff}
+.automat.klein{width:2.75rem;height:3.5rem;padding:.3rem 0 .25rem}
+.automat.klein.haupt{width:3.6rem}
+.klein .bahn{width:1.15rem;height:1.75rem}
+.klein.haupt .bahn{width:2rem}
+
+/* Stromkreise */
+.kreis{--pt:2.75rem;--pb:2.75rem;display:grid;grid-template-columns:8rem 5.4rem minmax(0,1fr) minmax(0,21rem);gap:1rem clamp(1.5rem,3vw,3.5rem);align-items:start;min-height:calc(100vh - var(--kopf-h) - var(--bh) - 3rem);border-bottom:1px solid var(--linie);scroll-margin-top:calc(var(--kopf-h) + var(--bh))}
+.kreis .bez{margin:0;font-size:1.5rem;color:var(--text)}
+.kreis .bez span{display:block;margin:.5rem 0 0;vertical-align:baseline;line-height:1.3}
+.kreis::before{top:calc(var(--pt) + .75rem - 1.5px)}
+.kreis::after{top:calc(var(--pt) + .75rem - .3rem - 1.5px);background:var(--draht)}
+.kreis.an::before,.kreis.an::after{background:var(--gelb)}
+.kreis.aktiv .bez{color:var(--gelb)}
+.kreis.aktiv .bez span{color:var(--text2)}
+.kreis-text{max-width:38rem}
+.kreis-text h2{margin-bottom:.9rem}
+.kreis-text p:last-child{margin-bottom:0}
+.probe{color:var(--text2)}
+.werte{margin:0;display:grid}
+.werte div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-top:1px solid var(--linie)}
+.werte div:last-child{border-bottom:1px solid var(--linie)}
+dt{flex:none;font-family:var(--mono);font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text2);padding-top:.25em}
+dd{margin:0;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Streiflicht: ein Lichtkegel wandert über den Zählerschrank */
+.streif{--pt:clamp(3.5rem,7vw,6rem);--pb:clamp(3.5rem,7vw,6rem);background:var(--tief);scroll-margin-top:var(--kopf-h)}
+.streif-raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr;gap:0 clamp(2rem,5vw,5rem)}
+.streif-halter{grid-column:1;grid-row:1 / span 2}
+.streif-kopf{grid-column:2;align-self:end}
+.streif-text{grid-column:2}
+.streif-bild{--sx:42%;--sy:30%;--sr:15rem;position:relative;margin:0;max-width:31rem;overflow:hidden;border-radius:.15rem;background:#0a0c0e;touch-action:pan-y}
+.streif-bild img{width:100%}
+.streif-dunkel{display:none;position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle var(--sr) at var(--sx) var(--sy),rgba(8,10,12,0) 0,rgba(8,10,12,0) 28%,rgba(8,10,12,.6) 64%,rgba(8,10,12,.9) 100%)}
+.js .streif-dunkel{display:block}
+.punkt{position:absolute;display:flex;align-items:center;gap:.4rem;padding:.15rem .5rem .15rem .15rem;transform:translate(-.95rem,-50%);font-family:var(--mono);font-size:.74rem;font-weight:600;line-height:1.2;white-space:nowrap;color:var(--grund);background:var(--gelb);border-radius:1rem;pointer-events:none;transition:opacity .25s,background .25s,color .25s}
+.punkt b{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--grund);color:var(--gelb);font-variant-numeric:lining-nums}
+.punkt i{font-style:normal}
+.punkt[data-punkt="0"]{left:38.5%;top:44%}
+.punkt[data-punkt="1"]{left:40%;top:57%}
+.punkt[data-punkt="2"]{left:42%;top:70%}
+.js .punkt:not(.an){padding-right:.15rem;background:rgba(14,17,19,.7);opacity:.75}
+.js .punkt:not(.an) i{display:none}
+.streif-kopf h2{margin-bottom:1.25rem}
+.streif-kopf p{max-width:34rem;margin:0}
+.punkte{list-style:none;margin:1.75rem 0 0;padding:0;max-width:36rem}
+.punkt-wahl{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:.2rem .9rem;width:100%;min-height:4rem;padding:1.1rem 0;text-align:left;background:none;border:0;border-top:1px solid var(--linie);color:var(--text2);transition:color .25s}
+.punkte li:last-child .punkt-wahl{border-bottom:1px solid var(--linie)}
+.punkt-wahl .nr{grid-row:1 / span 2;font-family:var(--mono);font-weight:500;font-size:1.5rem;line-height:1.1}
+.punkt-name{font-stretch:112%;font-weight:580;font-size:1.2rem;line-height:1.18;letter-spacing:-.012em;color:var(--text)}
+.punkt-satz{grid-column:2}
+.punkt-wahl:hover,.punkt-wahl.an{color:var(--text)}
+.punkt-wahl.an .nr,.punkt-wahl.an .punkt-name{color:var(--gelb)}
+
+/* Ausführung: zwei Fotos aus der Arbeit */
+.arbeit{--pt:clamp(3.5rem,7vw,6rem);--pb:clamp(3.5rem,7vw,6rem);scroll-margin-top:var(--kopf-h)}
+.arbeit h2{margin-bottom:2.25rem}
+.arbeit-raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem clamp(1.25rem,2.5vw,2.5rem);align-items:start}
+.arbeit figure{margin:0}
+.arbeit img{width:100%;height:clamp(18rem,32vw,31rem);object-fit:cover;border-radius:.15rem}
+.arbeit figcaption{padding-top:1.25rem;max-width:34rem}
+.arbeit h3{margin-bottom:.6rem}
+.arbeit figcaption p{margin:0;color:var(--text2)}
+
+/* Stromausfall: dunkle Fläche, Gelb nur als Signal */
+.ausfall{background:var(--flaeche);--pt:clamp(3.5rem,7vw,6rem);--pb:clamp(3.5rem,7vw,6rem);border-top:2px solid var(--gelb);scroll-margin-top:var(--kopf-h)}
+.ausfall-kopf{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem clamp(2rem,5vw,5rem);align-items:end;margin-bottom:2.5rem}
+.ausfall-kopf p{margin:0;max-width:28rem;color:var(--text2)}
+.schritte{list-style:none;margin:0;padding:0;counter-reset:schritt}
+.schritte li{counter-increment:schritt;display:grid;grid-template-columns:5rem minmax(0,22rem) minmax(0,1fr);gap:.5rem clamp(1.5rem,3vw,3.5rem);align-items:start;padding:1.4rem 0;border-top:1px solid var(--linie)}
+.schritte li::before{content:"0" counter(schritt);grid-row:1 / span 3;font-family:var(--mono);font-weight:500;font-size:1.5rem;line-height:1.1;color:var(--gelb)}
+.schritte p{margin:0;max-width:38rem;grid-column:3}
+.schritte h3{grid-column:2}
+.schritte .anruf{border-bottom:1px solid var(--linie)}
+.gross-nummer{font-family:var(--mono);font-weight:500;font-size:clamp(1.6rem,3.6vw,3.2rem);line-height:1.1;letter-spacing:-.04em;white-space:nowrap}
+.schritte .gross-nummer{margin:.4rem 0 .7rem}
+.gross-nummer a{display:inline-block;text-decoration:none;border-bottom:2px solid var(--gelb)}
+.warnung{margin:2rem 0 0;padding:1.1rem 1.25rem;max-width:52rem;background:var(--tief);border-left:3px solid var(--gelb);border-radius:.15rem}
+
+/* E-Check */
+.echeck{--pt:clamp(3.5rem,7vw,6rem);--pb:clamp(3.5rem,7vw,6rem);scroll-margin-top:var(--kopf-h)}
+.echeck-raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem clamp(2rem,5vw,5rem);align-items:start}
+.echeck-text h2{margin-bottom:1.25rem}
+.echeck-text .werte{margin:1.75rem 0 1rem}
+.protokoll{margin:0;background:var(--hell);color:var(--grund);border-radius:.15rem;overflow:hidden}
+.protokoll img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 62%}
+table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+caption{caption-side:bottom;padding:.8rem 1.1rem 1rem;text-align:left;font-size:.85rem;color:#4d5359}
+th,td{padding:.7rem 1.1rem;text-align:left;vertical-align:top;border-bottom:1px solid rgba(21,24,27,.2)}
+thead th{font-family:var(--mono);font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:#4d5359;border-bottom:2px solid var(--grund)}
+tbody th,tbody td:nth-child(2),tbody td:nth-child(3){white-space:nowrap}
+tbody th{font-family:var(--mono);font-size:.85rem;font-weight:600}
+.mangel td:last-child{font-weight:700}
+.mangel{background:rgba(248,180,0,.38)}
+
+/* Anfrage */
+.anfrage{--pt:clamp(3.5rem,7vw,6rem);--pb:clamp(3.5rem,7vw,6rem);background:var(--flaeche);scroll-margin-top:var(--kopf-h)}
+.anfrage-raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem clamp(2rem,5vw,5rem);align-items:start}
+.anfrage h2{margin-bottom:1.25rem}
+.anfrage .werte{margin-top:1.75rem}
+.formular fieldset{border:0;margin:0 0 1.5rem;padding:0;min-width:0}
+.formular legend{padding:0;margin-bottom:.75rem;font-stretch:112%;font-weight:580;font-size:1.2rem;letter-spacing:-.012em}
+.auswahl{display:flex;flex-wrap:wrap;gap:.5rem}
+.auswahl label{position:relative;cursor:pointer}
+.auswahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.auswahl span{display:inline-flex;align-items:center;min-height:2.75rem;padding:.3rem 1rem;border:1px solid var(--draht);border-radius:.15rem;font-weight:500;transition:background .2s,color .2s,border-color .2s}
+.auswahl input:checked+span{background:var(--gelb);border-color:var(--gelb);color:var(--grund)}
+.auswahl input:focus-visible+span{outline:3px solid var(--gelb);outline-offset:3px}
+.felder{display:grid;grid-template-columns:1fr 1fr 8rem;gap:1.1rem 1.25rem;margin-bottom:1.75rem}
+.felder label{display:grid;gap:.3rem;font-family:var(--mono);font-weight:500;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text2)}
+.felder .breit{grid-column:1 / -1}
+.felder input,.felder textarea{font:inherit;font-family:"Archivo",system-ui,sans-serif;font-size:1.0625rem;font-stretch:100%;font-weight:400;letter-spacing:0;text-transform:none;color:var(--text);background:var(--tief);border:1px solid var(--draht);border-bottom:2px solid var(--text2);border-radius:.15rem;padding:.7rem .75rem;min-width:0;width:100%;resize:vertical}
+.felder input:focus-visible,.felder textarea:focus-visible{outline:3px solid var(--gelb);outline-offset:2px}
+.form-ok{margin:1.25rem 0 0;padding:1rem 1.25rem;background:var(--hell);color:var(--grund);border-radius:.15rem;font-weight:600}
+
+/* Erdung: hier endet die Leitung */
+.mw{--pt:clamp(3.5rem,7vw,6rem);--pb:clamp(3.5rem,7vw,6rem)}
+.mw-raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem clamp(2rem,5vw,5rem);align-items:start}
+.mw p{max-width:34rem}
+.mw .knoepfe{margin-top:1.75rem;max-width:none}
+.erde::before{display:none}
+.erde::after{left:calc(var(--lx) - .75rem + 1.5px);top:calc(var(--pt) + .5rem);width:1.5rem;height:1rem;border-radius:0;background:linear-gradient(var(--gelb),var(--gelb)) 0 0/100% 3px no-repeat,linear-gradient(var(--gelb),var(--gelb)) 50% 50%/62% 3px no-repeat,linear-gradient(var(--gelb),var(--gelb)) 50% 100%/26% 3px no-repeat}
+.erde .bez::before{content:"";position:absolute;z-index:3;left:calc(var(--lx) - 1px);top:calc(var(--pt) + .5rem + 3px);bottom:0;width:5px;background:var(--grund)}
+.fuss{padding:1.75rem var(--rand) 6rem var(--ein);font-size:.9rem;color:var(--text2);border-top:1px solid var(--linie)}
+.fuss p{margin:0}
+
+/* Muster-Hinweis */
+.muster-hinweis{position:fixed;z-index:60;right:1rem;bottom:1rem;max-width:calc(100% - 2rem);display:flex;align-items:center;gap:.9rem;padding:.45rem .45rem .45rem 1rem;background:var(--hell);color:#3a4046;border-radius:.2rem;font-size:.85rem;box-shadow:0 .5rem 1.5rem rgba(0,0,0,.45)}
+.muster-hinweis p{margin:0}
+.muster-hinweis strong{color:var(--grund);font-weight:700}
+.muster-hinweis a{padding:.5rem .9rem;border-radius:.15rem;background:var(--grund);color:var(--hell);font-weight:650;text-decoration:none;white-space:nowrap}
+.muster-hinweis.blinkt{animation:blinken 1.2s var(--weich)}
+@keyframes blinken{25%{box-shadow:0 0 0 .45rem rgba(248,180,0,.7)}}
+
+/* Ohne WebGL: Foto statt Modell */
+html:not(.js) .sicht canvas,.ohne-bild .sicht canvas,html:not(.js) .schilder,.ohne-bild .schilder{display:none}
+html:not(.js) .ersatz,.ohne-bild .ersatz{display:block}
+
+@media (max-width:1100px){
+    .menue{display:none}
+    .kreis{grid-template-columns:6.5rem 5.4rem minmax(0,1fr)}
+    .kreis .werte{grid-column:3}
+    .schritte li{grid-template-columns:4rem minmax(0,1fr)}
+    .schritte p,.schritte h3{grid-column:2}
+}
+@media (max-width:760px){
+    :root{--lx:.8rem;--ein:2.3rem;--bh:45vh}
+    @supports (height:1svh){:root{--bh:45svh}}
+    .nur-breit{display:none}.nur-schmal{display:inline}
+    .nur-breit-zelle{display:none}
+    h1,.einstieg h1{font-size:clamp(1.8rem,8.2vw,2.4rem)}
+    h2{font-size:clamp(1.5rem,6.6vw,1.9rem)}
+    .marke{font-size:1.1rem}
+    .notruf{padding:0 .75rem;font-size:.95rem}
+    .abzweig::before{width:calc(var(--ein) - var(--lx) - .4rem)}
+    .einstieg-bild{bottom:22%}
+    .einstieg-bild img{object-position:57% 50%}
+    .einstieg-bild::after{background:linear-gradient(to bottom,rgba(8,11,20,.86) 0,rgba(8,11,20,.5) 26%,rgba(8,11,20,0) 42%),linear-gradient(to top,#0a0c0e 0,rgba(10,12,14,.8) 26%,rgba(10,12,14,0) 52%)}
+    .einstieg{background:#0a0c0e}
+    .einstieg-kopf{padding:1.5rem 1rem 0}
+    .einstieg-fuss{padding:2rem 1rem 5.25rem}
+    .einstieg-text{max-width:none;margin:0 0 1.1rem}
+    .vorspann{margin-bottom:1rem}
+    .leiste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .leiste-titel{display:none}
+    .leiste a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 .5rem;align-content:center;min-height:3rem;padding:.3rem .5rem;font-size:.74rem;line-height:1.25}
+    .leiste a:nth-of-type(3n+1){border-left:0}
+    .leiste a:nth-of-type(n+4){border-top:1px solid var(--linie)}
+    .anz{grid-row:1 / span 2;align-self:center}
+    .lk{font-size:.72rem}
+    .ausfall-kopf,.echeck-raster,.anfrage-raster,.mw-raster,.streif-raster,.arbeit-raster{grid-template-columns:minmax(0,1fr)}
+    .streif-raster{display:block}
+    .streif-halter{position:sticky;top:var(--kopf-h);z-index:4;margin-top:1.5rem;padding:.6rem 0;background:var(--tief)}
+    .streif-bild{--sr:9.5rem;width:min(100%,30vh);margin:0 auto}
+    .punkte{margin-top:.5rem}
+    .punkt{font-size:.7rem}
+    .punkt-wahl{grid-template-columns:2.1rem minmax(0,1fr);gap:.2rem .6rem}
+    .arbeit img{height:auto}
+    .knoepfe .knopf{flex:1 1 100%}
+    .buehne{min-height:19.5rem}
+    .zaehler{left:0;right:0;top:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 .75rem;padding:.35rem .75rem .35rem var(--ein);text-align:left;border:0;border-bottom:1px solid var(--linie);border-radius:0}
+    .zaehler-kopf{font-size:.66rem}
+    .zaehler-wert{grid-column:2;grid-row:1 / span 2;font-size:1.6rem}
+    .zaehler-fuss{font-size:.72rem;line-height:1.3}
+    .schilder span{font-size:.64rem;padding:.05rem .3rem}
+    .schiene{justify-content:center;gap:.35rem;padding:.4rem .5rem .4rem 1.6rem}
+    .schiene-titel{display:none}
+    .kreis{--pt:2rem;--pb:2.25rem;grid-template-columns:minmax(0,1fr) auto;gap:1.25rem 1rem;min-height:calc(100vh - var(--kopf-h) - var(--bh) - 5rem)}
+    .kreis .bez{align-self:start}
+    .kreis-schalter{grid-column:2;grid-row:1}
+    .kreis-text,.kreis .werte{grid-column:1 / -1}
+    .automat{width:3.6rem;height:5.4rem}
+    .automat.haupt{width:4.8rem}
+    .bahn{height:2.4rem}
+    .werte div{flex-wrap:wrap;gap:.1rem 1rem}
+    .schritte li{grid-template-columns:2.6rem minmax(0,1fr);gap:.4rem .75rem}
+    .schritte li::before{font-size:1.2rem;line-height:1.3}
+    th,td{padding:.6rem .6rem}
+    table{font-size:.9rem}
+    tbody th,tbody td:nth-child(2){white-space:normal}
+    .felder{grid-template-columns:minmax(0,1fr)}
+    .formular .knopf{width:100%}
+    .fuss{padding-bottom:7rem}
+    .muster-hinweis{left:.5rem;right:.5rem;bottom:.5rem;max-width:none;font-size:.75rem;justify-content:space-between;padding:.35rem .35rem .35rem .7rem}
+    .muster-hinweis a{font-size:.75rem;padding:.5rem .7rem;white-space:normal;text-align:center;max-width:8.5rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .js .licht,.js .anz::after{animation:none}
+    .js .streif-dunkel{display:none}
+    .js .punkt:not(.an){padding-right:.5rem;background:var(--gelb);opacity:1}
+    .js .punkt:not(.an) i{display:inline}
+}
+.ruhig .licht,.ruhig .anz::after{animation:none}
+.ruhig .streif-dunkel{display:none}
+.ruhig .punkt:not(.an){padding-right:.5rem;background:var(--gelb);opacity:1}
+.ruhig .punkt:not(.an) i{display:inline}
+.ruhig{scroll-behavior:auto}
+.ruhig *,.ruhig *::before,.ruhig *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}

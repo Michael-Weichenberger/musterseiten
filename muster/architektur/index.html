@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Architekturbüro | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website eines Architekturbüros aussehen. Ein Baum führt vom Modell bis auf den fertigen Platz. Büro und Angaben sind erfunden.">
+    <!-- Musterseite mit erfundenem Büro: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <!-- Musterseite von MW Webdesign. Das Büro Ortmaß und alle Angaben sind erfunden. Bilder: mit KI erzeugt. -->
+    <meta name="theme-color" content="#eceeea">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="ortmass.css?v=20261215a">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="wischen"></script>
+    <script src="ortmass.js?v=20261215a" defer></script>
+</head>
+<body>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span>Büro und Projekte sind erfunden.</span></p>
+    <a href="/kostenloser-entwurf/">So eine Seite für Ihr Büro</a>
+</aside>
+
+<div class="mw-vermerk" data-seite="architektur"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<header class="kopf">
+    <a class="marke" href="#anfang" aria-label="Ortmaß, zum Seitenanfang">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.6" fill="currentColor"/></svg>
+        <span>Ortmaß</span>
+    </a>
+    <nav class="menue" aria-label="Abschnitte">
+        <a href="#wachsen">Zeit</a>
+        <a href="#projekte">Projekte</a>
+        <a href="#material">Material</a>
+        <a href="#phasen">Leistungen</a>
+    </nav>
+    <a class="ruf" href="#kontakt">Vorhaben besprechen</a>
+</header>
+
+<main>
+    <!-- Fahrt durch die Maßstäbe: derselbe Baum im Modell, auf der Baustelle, auf dem Platz -->
+    <section class="fahrt" id="anfang" aria-labelledby="titel">
+        <div class="buehne" id="buehne">
+            <div class="bild" id="bild">
+                <div class="lage" data-x=".621" data-y=".56"><img src="bilder/modell.webp" srcset="bilder/modell-klein.webp 1200w, bilder/modell.webp 2400w" sizes="(max-width:900px) 180vw, 110vw" width="2400" height="1357" alt="Weißes Architekturmodell einer Parkanlage, darin ein einzelner kupferfarbener Baum" fetchpriority="high"></div>
+                <div class="lage" data-x=".576" data-y=".4"><img src="bilder/pflanzung.webp" srcset="bilder/pflanzung-klein.webp 1200w, bilder/pflanzung.webp 2400w" sizes="(max-width:900px) 180vw, 110vw" width="2400" height="1357" alt="Frisch gepflanzter Baum mit drei Stützpfählen, daneben die Bauleiterin mit Helm"></div>
+                <div class="lage" data-x=".5" data-y=".42"><img src="bilder/platz.webp" srcset="bilder/platz-klein.webp 1200w, bilder/platz.webp 2400w" sizes="(max-width:900px) 180vw, 110vw" width="2400" height="1357" alt="Fertiger Platz mit hellem Pflaster, Bäumen, Gräsern und Sitzstufen aus Holz"></div>
+                <i class="ring" aria-hidden="true"></i>
+            </div>
+            <div class="feld" id="feld">
+                <div class="texte">
+                    <div class="text">
+                        <h1 id="titel">Wir planen Plätze bis zum Schatten der Bäume.</h1>
+                        <p>Architektur und Freiraum für Gemeinden, Schulen und Wohnhöfe. Der Baum aus dem Modell steht am Ende wirklich da.</p>
+                    </div>
+                    <div class="text">
+                        <h2>Auf der Baustelle sind wir jede Woche.</h2>
+                        <p>Pflanzgrube, Gefälle, Pflasterbild: Was im Plan steht, prüfen wir vor Ort mit den Händen.</p>
+                    </div>
+                    <div class="text">
+                        <h2>Am Ende sitzt jemand im Schatten.</h2>
+                        <p>Daran messen wir einen Entwurf: ob Menschen bleiben, wenn es warm wird, und ob der Regen versickert.</p>
+                    </div>
+                </div>
+                <dl class="zeile">
+                    <div><dt>Blatt</dt><dd id="blatt">Modell</dd></div>
+                    <div class="m"><dt>Maßstab</dt><dd id="zahl">1:500</dd></div>
+                    <div class="leiste" aria-hidden="true"><i></i><i></i><i></i><i></i><span id="laenge">20 m</span></div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schnitt: der Baum wächst mit dem Regler -->
+    <section class="wachsen" id="wachsen" aria-labelledby="wachsen-titel">
+        <div class="innen zwei">
+            <h2 id="wachsen-titel">Ein Platz ist nach 30 Jahren fertig</h2>
+            <p>Gebaut wird in Monaten, der Schatten braucht länger. Schieben Sie den Regler: So sehen Sie schon beim Entwurf, wie viel Platz der Baum später nimmt und wie viel Schatten er gibt.</p>
+        </div>
+        <div class="schnitt"><svg id="schnitt" viewBox="0 30 1200 450" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Schnittzeichnung: ein Haus mit drei Geschossen, eine Bank, eine Person und eine Linde, die mit den Jahren wächst"></svg></div>
+        <div class="innen regler">
+            <label for="jahre">Jahre nach der Pflanzung</label>
+            <output id="jahr-zahl" for="jahre">12</output>
+            <input type="range" id="jahre" min="0" max="50" value="12" step="1">
+            <dl>
+                <div><dt>Höhe der Linde</dt><dd id="hoehe"></dd></div>
+                <div><dt>Breite der Krone</dt><dd id="krone"></dd></div>
+                <div><dt>Schatten am Mittag</dt><dd id="schatten"></dd></div>
+            </dl>
+            <p class="klein">Vereinfachte Beispielrechnung, Standort und Pflege ändern das Ergebnis.</p>
+        </div>
+    </section>
+
+    <section class="projekte" id="projekte" aria-labelledby="projekte-titel">
+        <div class="innen">
+            <h2 id="projekte-titel">Zuletzt gezeichnet und gebaut</h2>
+            <article class="gross">
+                <img src="bilder/wohnhof.webp" srcset="bilder/wohnhof-klein.webp 900w, bilder/wohnhof.webp 1800w" sizes="(max-width:900px) 100vw, 88vw" width="1800" height="1018" loading="lazy" alt="Wohnhof nach dem Regen, Wasser läuft über eine Steinrinne in ein bepflanztes Beet">
+                <div><h3>Hof, der den Regen behält</h3><p>Das Dachwasser läuft sichtbar über eine Rinne ins Beet und versickert dort. Im Sommer kühlt der Hof die Wohnungen.</p><p class="daten">Wohnhof, 62 Wohnungen, 2.100 m²</p></div>
+            </article>
+            <div class="paar">
+                <article>
+                    <img src="bilder/lageplan.webp" srcset="bilder/lageplan-klein.webp 700w, bilder/lageplan.webp 1400w" sizes="(max-width:900px) 100vw, 40vw" width="1400" height="1056" loading="lazy" alt="Farbiger Lageplan eines Sportparks mit Stadion, Nebenplätzen und vielen Bäumen">
+                    <h3>Sportpark ohne Zaun</h3><p>Laufwege und Spielfelder liegen im Park. Wer nicht trainiert, geht trotzdem hindurch.</p><p class="daten">Wettbewerb, 14 Hektar</p>
+                </article>
+                <article>
+                    <img src="bilder/parkweg.webp" srcset="bilder/parkweg-klein.webp 800w, bilder/parkweg.webp 1600w" sizes="(max-width:900px) 100vw, 50vw" width="1600" height="905" loading="lazy" alt="Pflasterarbeiten an einem geschwungenen Parkweg, eine Bauleiterin prüft die Arbeit">
+                    <h3>Parkweg für Rollstuhl und Kinderwagen</h3><p>Glatte Laufspur in der Mitte, Kleinpflaster am Rand. Sechs neue Bäume, alle mit großer Pflanzgrube.</p><p class="daten">Stadtpark, 480 Meter Weg</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="material" id="material" aria-labelledby="material-titel">
+        <div class="innen zwei">
+            <h2 id="material-titel">Fünf Materialien reichen meistens</h2>
+            <p>Wir legen sie Ihnen auf den Tisch, bevor etwas bestellt wird. Anfassen hilft mehr als ein Bild im Prospekt.</p>
+        </div>
+        <figure>
+            <img src="bilder/material.webp" srcset="bilder/material-klein.webp 950w, bilder/material.webp 1900w" sizes="100vw" width="1900" height="563" loading="lazy" alt="Drei Granitsteine, ein Winkel aus rostigem Stahl und ein Beutel Splitt auf einem Schreibtisch">
+            <ol><li><b>Granit, hell</b>Laufwege</li><li><b>Granit, grau</b>Ränder und Rinnen</li><li><b>Granit, rötlich</b>Eingänge</li><li><b>Cortenstahl</b>Beetkanten</li><li><b>Splitt</b>Fugen, in denen Wasser versickert</li></ol>
+        </figure>
+    </section>
+
+    <section class="phasen" id="phasen" aria-labelledby="phasen-titel">
+        <div class="innen">
+            <div class="links">
+                <h2 id="phasen-titel">Alle neun Leistungsphasen, oder nur die, die Sie brauchen</h2>
+                <img src="bilder/planschrank.webp" srcset="bilder/planschrank-klein.webp 700w, bilder/planschrank.webp 1400w" sizes="(max-width:900px) 100vw, 40vw" width="1400" height="792" loading="lazy" alt="Planschrank mit offener Schublade, darin gezeichnete Lagepläne">
+            </div>
+            <ol class="liste">
+                <li><b>Grundlagen</b><span>Wir klären Aufgabe, Grundstück und Budget.</span></li>
+                <li><b>Vorplanung</b><span>Sie sehen zwei bis drei Wege und die grobe Kostenschätzung.</span></li>
+                <li><b>Entwurf</b><span>Ein Weg wird ausgearbeitet, mit Modell und Kostenberechnung.</span></li>
+                <li><b>Genehmigung</b><span>Wir stellen die Unterlagen zusammen und reichen sie ein.</span></li>
+                <li><b>Ausführungsplanung</b><span>Jede Fuge, jedes Gefälle, jede Pflanzgrube wird gezeichnet.</span></li>
+                <li><b>Vorbereitung der Vergabe</b><span>Firmen bekommen Mengen und Texte, die sich vergleichen lassen.</span></li>
+                <li><b>Mitwirkung bei der Vergabe</b><span>Wir prüfen die Angebote und sagen, welches passt.</span></li>
+                <li><b>Objektüberwachung</b><span>Wir sind auf der Baustelle und halten fest, was auffällt.</span></li>
+                <li><b>Objektbetreuung</b><span>Wir gehen vor Ablauf der Gewährleistung noch einmal über den Platz.</span></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="kontakt" id="kontakt" aria-labelledby="kontakt-titel">
+        <div class="innen">
+            <div>
+                <h2 id="kontakt-titel">Welcher Ort soll besser werden?</h2>
+                <p>Zwei Sätze genügen. Wir melden uns mit einem Termin, am liebsten gleich dort.</p>
+                <p class="adresse"><a href="#kontakt" data-demo>0821 / 000 00 00</a><br>Beispielgasse 12, 86150 Augsburg</p>
+            </div>
+            <form id="anfrage" novalidate>
+                <label>Um welchen Ort geht es?<textarea name="ort" rows="3"></textarea></label>
+                <div class="nebeneinander">
+                    <label>Name<input type="text" name="name" autocomplete="name"></label>
+                    <label>Telefon oder E-Mail<input type="text" name="kontakt"></label>
+                </div>
+                <button class="knopf" type="submit">Anfrage senden</button>
+                <p id="anfrage-ok" role="status" hidden>Das ist eine Musterseite: Es wurde nichts gesendet. Auf Ihrer Seite käme diese Anfrage direkt bei Ihnen an.</p>
+            </form>
+        </div>
+    </section>
+
+    <section class="mw" aria-labelledby="mw-titel">
+        <div class="innen zwei">
+            <h2 id="mw-titel">Das Büro Ortmaß gibt es nicht.</h2>
+            <div>
+                <p>Diese Seite ist ein Muster von MW Webdesign, Webdesign aus Langweid bei Augsburg. Büro, Telefonnummer und Projekte sind erfunden, die Bilder sind mit KI erzeugt. Auf Ihrer Seite stehen Ihre eigenen Arbeiten.</p>
+                <p class="knoepfe"><a class="knopf" href="/kostenloser-entwurf/">So eine Seite für Ihr Büro</a><a class="knopf linie" href="/#projekte">Weitere Musterseiten</a></p>
+            </div>
+        </div>
+    </section>
+</main>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="architektur"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+</body>
+</html>

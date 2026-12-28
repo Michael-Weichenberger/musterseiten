@@ -1,0 +1,53 @@
+/* Kerzenwirt, Wirtshaus am Abend. Idee: Beim Lesen der Karte vergeht der Abend am Tisch, die Kerze brennt herunter. */
+@font-face{font-family:Vollkorn;src:url(schrift/vollkorn-latin.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--schrift:Vollkorn,Georgia,serif;--tinte:#efe4cf;--leise:#c2b295;--grund:#150e09;--fokus:#f0b354;--knopf:#e3a548;--knopftext:#1a110a;--fett:700;--feld:#22170f;--feldrand:#efe4cf80;--rund:2px;--leiste:#0d0805;--leistentext:#efe4cf;--linie:#efe4cf2e;--kerze:#e3a548}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 var(--schrift);color:var(--tinte);background:var(--grund);padding-bottom:48px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+[hidden]{display:none!important}
+.rahmen{width:min(1320px,100% - 80px);margin-inline:auto}
+.sprung{position:absolute;left:-999px}.sprung:focus{left:16px;top:16px;z-index:30;padding:12px 16px;background:#fff;color:#111}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;text-align:center;line-height:1.25;border:0;background:var(--knopf);color:var(--knopftext);font-weight:var(--fett);text-decoration:none;cursor:pointer;transition:background-color .18s}
+.menue-knopf{display:none}
+.anfrage label{display:grid;gap:4px}
+.anfrage input,.anfrage select,.anfrage textarea{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--feldrand);background:var(--feld);border-radius:var(--rund)}
+.muster-hinweis{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:24px;min-height:48px;padding:8px 24px;background:var(--leiste);color:var(--leistentext);font-size:15px;line-height:1.3}
+@media (max-width:760px){body{font-size:17px}.rahmen{width:calc(100% - 40px)}.menue-knopf{display:block;margin-left:auto;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:var(--rund);background:none}
+.menue{display:none!important}.menue.offen{display:flex!important;position:absolute;z-index:15;left:12px;right:12px;top:68px;flex-direction:column;gap:0;padding:8px 20px;background:var(--leiste);color:var(--leistentext);border-radius:var(--rund)}.menue.offen a{padding:12px 0;font-size:18px}
+.muster-hinweis{justify-content:space-between;gap:12px;padding:8px 20px;font-size:14px}.muster-hinweis span{display:none}.muster-hinweis a{text-align:right}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+body{font-size:19px}
+h1,h2{font-weight:500;letter-spacing:-.015em;line-height:1.08}h1{font-size:clamp(38px,4.6vw,68px)}h2{font-size:clamp(32px,3.4vw,50px)}h3{font-weight:600;font-size:21px;line-height:1.25}
+.knopf:hover{background:#f0b860}
+.kopf{position:absolute;z-index:10;left:0;right:0;top:0;display:flex;align-items:center;gap:32px;padding:22px 40px}
+.marke{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:600;text-decoration:none}.marke i{width:8px;height:22px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:var(--kerze)}
+.menue{display:flex;gap:28px;margin-left:auto}.menue a{text-decoration:none}.menue a:hover{text-decoration:underline}
+.platz{padding:120px 0 56px}.platz h1{font-size:clamp(34px,3.3vw,50px)}.platz p{margin-top:16px;color:var(--leise)}
+.abend{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,8fr)}
+.tisch{position:sticky;top:0;height:calc(100vh - 48px);height:calc(100svh - 48px);box-sizing:border-box;padding-top:84px;display:flex;flex-direction:column;justify-content:flex-end;margin:0;overflow:hidden}
+.uhr{padding:0 40px 28px}.uhr strong{display:block;font-size:clamp(64px,8vw,128px);font-weight:400;line-height:1;letter-spacing:-.03em;color:var(--kerze);font-variant-numeric:tabular-nums}.uhr span{display:block;margin-top:4px;font-size:22px;color:var(--leise)}
+.fotos{position:relative;flex:1 1 0;min-height:0;-webkit-mask-image:linear-gradient(#0000,#000 34%);mask-image:linear-gradient(#0000,#000 34%)}
+.fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}.fotos img.da{opacity:1}
+.zeiten{display:flex;gap:4px;margin-top:20px}.zeiten button{min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--linie);border-radius:2px;background:none;color:var(--leise);font-variant-numeric:tabular-nums;cursor:pointer}.zeiten button[aria-pressed=true]{background:var(--kerze);border-color:var(--kerze);color:#1a110a;font-weight:700}
+.gaenge{padding:0 40px 0 56px}
+.gang{min-height:72vh;padding-block:56px;border-top:1px solid var(--linie)}
+.gang>p{color:var(--kerze);font-variant-numeric:tabular-nums}.gang h2{margin-top:4px}
+.gang dl{margin-top:28px}.gang dl div{padding:16px 0;border-top:1px solid var(--linie)}.gang dt{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:21px}.gang dt span{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--kerze)}.gang dd{margin:2px 0 0;color:var(--leise)}
+.gang .zusatz{margin-top:20px;padding-top:16px;border-top:2px solid var(--kerze);color:var(--tinte)}
+.kueche{padding-top:120px;display:grid;grid-template-columns:7fr 5fr;gap:40px 72px;align-items:center}.kueche img{width:100%;aspect-ratio:1.5;object-fit:cover}.kueche p{margin-top:16px;color:var(--leise)}
+.weg{padding-top:120px;display:grid;grid-template-columns:5fr 7fr;gap:40px 72px;align-items:center}.weg img{width:100%;aspect-ratio:1.5;object-fit:cover;order:2}
+.weg dl{margin-top:24px}.weg dl div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--linie)}.weg dt{color:var(--leise)}.weg dd{margin:0}
+.reservieren{padding-top:120px;display:grid;grid-template-columns:5fr 7fr;gap:40px 72px}.reservieren h2+p{margin-top:16px;color:var(--leise)}
+.anfrage{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 20px}.anfrage .breit{grid-column:1/-1}.anfrage .zwei{grid-column:span 2}.anfrage .knopf{justify-self:start;grid-column:1/-1}.anfrage select option{color:#111}.anfrage input[type=date]{color-scheme:dark}.ok{grid-column:1/-1;padding:16px 20px;border-left:4px solid var(--kerze);background:#22170f}
+.mw{margin-top:120px;padding-block:56px 72px;border-top:1px solid var(--linie)}.mw h2{font-size:clamp(28px,2.8vw,40px)}.mw p{margin-top:16px;max-width:44em;color:var(--leise)}.mw-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;color:var(--tinte)!important}
+.sprung:focus{color:#111}
+@media (max-width:1000px){.kopf{position:relative}.platz{padding:32px 0 8px}.kueche,.weg,.reservieren{grid-template-columns:1fr}.weg img{order:0}
+.abend{grid-template-columns:1fr}.tisch{z-index:5;height:auto;padding-top:0;background:var(--grund);flex-direction:column-reverse;box-shadow:0 12px 24px #000a}.fotos{flex:none;aspect-ratio:1.9;-webkit-mask-image:none;mask-image:none}.fotos img{object-position:50% 85%}
+.uhr{display:flex;align-items:baseline;gap:14px;padding:10px 40px 12px}.uhr strong{font-size:34px}.uhr span{margin:0;font-size:18px}.zeiten{display:none}.gaenge{padding:0 40px}.gang{min-height:0;padding-block:40px}}
+@media (max-width:760px){.kopf{padding:14px 20px}.marke{font-size:24px}.uhr{padding-inline:20px}.gaenge{padding:0 20px}.fotos{aspect-ratio:16/9}.kueche,.weg,.reservieren{padding-top:72px}.anfrage{grid-template-columns:1fr}.anfrage .zwei{grid-column:auto}.weg dl div{grid-template-columns:1fr;gap:2px}.mw{margin-top:72px}}

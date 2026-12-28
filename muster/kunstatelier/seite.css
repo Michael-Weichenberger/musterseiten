@@ -1,0 +1,175 @@
+/* Musterseite Künstler-Portfolio (Marga Lindt): Bilderwand, an der man beim Scrollen entlanggeht, große Ansicht, Anfrage */
+@font-face{font-family:Spectral;src:url(schrift/spectral-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Spectral;src:url(schrift/spectral-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Spectral;src:url(schrift/spectral-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Hanken;src:url(schrift/hanken-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--wand:#e9e7e1;--hell:#f4f3ef;--tinte:#1b1b1a;--leise:#63615b;--linie:rgba(27,27,26,.16);--rot:#a8321f;--rand:clamp(1rem,4vw,3.5rem);--hinweis:3.25rem;--kopf-h:4.25rem}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wand);color:var(--tinte);font:400 1rem/1.6 Hanken,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,dl,dd,ol,ul,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:300;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5vw,4.4rem);max-width:12ch}
+h2{font-size:clamp(1.9rem,3.4vw,3rem);max-width:18ch}
+.rand{width:min(76rem,100%);margin-inline:auto;padding-inline:var(--rand)}
+.sprung{position:absolute;left:-999px}
+.sprung:focus{left:1rem;top:1rem;z-index:99;background:#fff;color:#000;padding:.5rem 1rem}
+:focus-visible{outline:2px solid var(--rot);outline-offset:3px}
+.nur-schmal{display:none}
+.muster-hinweis{position:fixed;z-index:60;inset:auto 0 0;height:var(--hinweis);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 .4rem 0 var(--rand);background:var(--tinte);color:#fff;font-size:.9rem}
+.muster-hinweis p{line-height:1.25}
+.muster-hinweis a{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 1rem;border-radius:2px;background:var(--hell);color:var(--tinte);font-weight:500;text-decoration:none;white-space:nowrap}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:0 1.5rem;border:0;border-radius:2px;background:var(--tinte);color:#fff;font:inherit;font-weight:500;text-decoration:none;cursor:pointer;transition:background .25s}
+.knopf:hover{background:#3a3936}
+.leise{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:.3em;cursor:pointer}
+.preis{font-variant-numeric:tabular-nums;font-weight:500}
+
+.kopf{left:0;right:0;top:0;height:var(--kopf-h);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--rand);background:rgba(233,231,225,.92)}
+.marke{font-family:Spectral,Georgia,serif;font-size:1.4rem;text-decoration:none}
+.nav{display:flex;gap:1.8rem}
+.nav a{text-decoration:none;font-size:.96rem;padding:.4rem 0}
+.nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.menue{display:none;min-height:2.6rem;padding:0 1rem;border:1px solid currentColor;border-radius:2px;background:none;color:inherit;font:inherit;cursor:pointer}
+
+
+.ort{font-size:.95rem;color:var(--leise);margin-bottom:1.2rem}
+.vorspann{max-width:40ch;margin-top:1.5rem;font-size:1.1rem;color:var(--leise)}
+.wege{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;margin-top:2.2rem}
+.haengt img,.gross img{box-shadow:0 1px 1px rgba(0,0,0,.25),0 18px 30px -14px rgba(0,0,0,.45)}
+
+
+/* Bilderwand ohne Bewegung: Raster. Mit Bewegung (.lebt) bleibt die Wand stehen und die Leiste zieht quer vorbei. */
+.wand{background:var(--wand);border-top:1px solid var(--linie)}
+.wand-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 2rem;padding:clamp(3rem,7vw,6rem) var(--rand) 2.5rem}
+.zaehler{font-size:.95rem;color:var(--leise);font-variant-numeric:tabular-nums}
+.leiste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem clamp(2rem,5vw,5rem);padding:0 var(--rand) clamp(3rem,7vw,6rem);align-items:end}
+.haengt{display:block;padding:0;border:0;background:none;cursor:zoom-in}
+.haengt img{width:100%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.haengt:hover img{transform:translateY(-4px)}
+.schild{margin-top:1.1rem;font-size:.92rem;color:var(--leise)}
+.schild h3{font:400 1.25rem/1.2 Spectral,Georgia,serif;color:var(--tinte);margin-bottom:.2rem}
+.schild .preis{color:var(--tinte);margin-top:.25rem}
+.verkauft .preis{display:inline-flex;align-items:center;gap:.5rem;color:var(--rot)}
+.verkauft .preis::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--rot)}
+.boden{display:none}
+
+.lebt .wand-fest{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column}
+.lebt .wand-kopf{padding:calc(var(--kopf-h) + 1.5rem) var(--rand) 0;flex:none}
+.lebt .wand-kopf h2{font-size:clamp(1.5rem,2.4vw,2.1rem);max-width:none}
+.lebt .leiste{display:flex;flex:1;align-items:center;gap:clamp(3rem,9vw,9rem);padding:0 30vw 0 max(var(--rand),12vw);width:max-content;will-change:transform}
+.lebt .werk{flex:none;display:grid;grid-template-rows:47svh auto;align-items:center}
+.lebt .haengt img{width:auto;height:var(--h)}
+.b70{--h:min(35svh,44vw)}.b80{--h:min(40svh,46vw)}.b75{--h:min(38svh,60vw)}.b90{--h:min(45svh,64vw)}
+.werk[data-nr="5"] .b90{--h:min(45svh,46vw)}
+.lebt .schild{align-self:start;margin-top:1.4rem}
+.lebt .boden{display:block;flex:none;height:calc(var(--hinweis) + 7svh);background:linear-gradient(#b9b6ae,#a9a69d);border-top:1px solid rgba(0,0,0,.25)}
+
+.atelier{padding:clamp(4rem,9vw,8rem) 0;background:var(--hell)}
+.atelier-gitter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.atelier-gitter img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.atelier p{max-width:46ch;margin-top:1.2rem;color:var(--leise)}
+.fakten{margin-top:2rem;border-top:1px solid var(--linie)}
+.fakten div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.75rem 0;border-bottom:1px solid var(--linie)}
+.fakten dt{color:var(--leise);font-size:.92rem}
+
+.schau{padding:clamp(4rem,9vw,8rem) 0}
+.schau-gitter{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,5rem);align-items:start;margin-top:clamp(2rem,4vw,3.5rem)}
+.termine li{padding:1.3rem 0;border-top:1px solid var(--linie)}
+.termine li:last-child{border-bottom:1px solid var(--linie)}
+.wann{font-size:.9rem;color:var(--leise);font-variant-numeric:tabular-nums}
+.was{font:400 1.4rem/1.2 Spectral,Georgia,serif;margin:.2rem 0}
+.wo{color:var(--leise)}
+
+.anfrage-teil{padding:clamp(4rem,9vw,8rem) 0;background:var(--hell)}
+.anfrage-gitter{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.anfrage-teil p{max-width:46ch;margin-top:1.2rem;color:var(--leise)}
+.anfrage-teil .adresse{color:var(--tinte)}
+.anfrage{display:grid;gap:1rem}
+.anfrage label{display:grid;gap:.35rem;font-size:.92rem;font-weight:500}
+.anfrage input,.anfrage select{min-height:3rem;padding:0 .9rem;border:1px solid var(--linie);border-radius:2px;background:#fff;color:var(--tinte);font:inherit}
+.anfrage .fehler,.anfrage .ok{margin:0;font-size:.95rem}
+.anfrage .fehler{color:var(--rot)}
+.anfrage .ok{color:var(--tinte);font-weight:500}
+
+.gross{width:min(72rem,calc(100vw - 2rem));max-height:calc(100svh - 2rem);padding:clamp(1rem,3vw,2.5rem);border:0;background:var(--wand);color:var(--tinte)}
+.gross::backdrop{background:rgba(20,20,19,.78)}
+.gross[open]{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,3rem);align-items:end}
+.gross img{width:100%;max-height:calc(100svh - 7rem);object-fit:contain;box-shadow:none}
+.gross-titel{font:300 clamp(1.6rem,2.6vw,2.4rem)/1.1 Spectral,Georgia,serif;margin-bottom:.6rem}
+.gross-text p{color:var(--leise)}
+.gross-text .gross-titel,.gross-text .preis{color:var(--tinte)}
+.gross-text .preis{margin-top:.6rem;font-size:1.2rem}
+.gross-text .preis.weg{color:var(--rot)}
+.gross-wege{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-top:1.6rem}
+
+.fuss{padding:3rem 0;background:var(--tinte);color:rgba(255,255,255,.82);font-size:.95rem}
+.fuss-gitter{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem 4rem}
+.fuss-marke{font:400 1.3rem Spectral,Georgia,serif;color:#fff;margin-bottom:.4rem}
+
+@media (max-width:900px){
+  .nav{display:none;position:absolute;left:0;right:0;top:var(--kopf-h);flex-direction:column;gap:0;padding:.5rem var(--rand) 1rem;background:var(--wand);box-shadow:0 20px 30px -20px rgba(0,0,0,.4)}
+  .nav.offen{display:flex}
+  .nav a{padding:.8rem 0;border-bottom:1px solid var(--linie)}
+  .menue{display:inline-flex;align-items:center}
+  .atelier-gitter,.schau-gitter,.anfrage-gitter,.fuss-gitter{grid-template-columns:1fr}
+  
+  .leiste{grid-template-columns:1fr}
+  .gross[open]{grid-template-columns:1fr}
+  .gross img{max-height:52svh}
+  .lebt .leiste{padding:0 9vw;gap:14vw}
+}
+@media (max-width:640px){
+  .nur-breit{display:none}.nur-schmal{display:inline}
+  .muster-hinweis{font-size:.82rem;padding-left:1rem}
+  .muster-hinweis a{white-space:normal;line-height:1.15;text-align:center;font-size:.82rem;padding:.3rem .7rem}
+  .fakten div{grid-template-columns:7rem 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---- Bilderfächer im Auftakt ---- */
+.auftakt{background:#191918;color:#f1efe9;--leise:#a9a69d;--linie:rgba(255,255,255,.2)}
+.fa-fest{display:flex;flex-direction:column;gap:1.5rem;padding:calc(var(--kopf-h) + 1.75rem) var(--rand) 0;max-width:96rem;margin-inline:auto}
+.fa-kopf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.5rem clamp(2rem,6vw,6rem);align-items:end}
+.auftakt h1{font-size:clamp(2rem,3.5vw,3.25rem);max-width:15ch}
+.auftakt .ort{margin-bottom:.75rem}
+.auftakt .vorspann{margin-top:0;font-size:1rem;max-width:44ch}
+.auftakt .wege{margin-top:1.25rem}
+.auftakt .knopf{background:#f1efe9;color:#191918}
+.auftakt .knopf:hover{background:#fff}
+.fa-buehne{position:relative;flex:1;min-height:0;height:min(46vw,34rem);overflow:hidden}
+.fa-keile{position:absolute;inset:0}
+.keil{position:absolute;inset:0;pointer-events:none}
+.keil button{position:absolute;inset:0;padding:0;border:0;background:#2a2927;cursor:pointer;pointer-events:auto}
+.keil img{position:absolute;max-width:none;object-fit:cover;filter:saturate(.55) brightness(.6);transition:filter .5s}
+.keil.vorn img{filter:none}
+.keil button:focus-visible{outline:0}
+.keil button:focus-visible img{filter:brightness(1.15)}
+.keil-nr{position:absolute;left:0;top:0;font:500 .95rem/1 Hanken,system-ui,sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.fa-striche i{position:absolute;left:0;top:0;width:1px;height:9px;background:rgba(255,255,255,.4);transform-origin:0 0}
+.fa-striche i.lang{height:16px;background:rgba(255,255,255,.75)}
+.fa-zeiger{position:absolute;left:0;top:0;height:2px;margin-top:-1px;background:var(--rot);filter:brightness(1.5);transform-origin:0 50%}
+.fa-nabe{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.35rem;padding-bottom:1rem;text-align:center;background:#191918;border-radius:999rem 999rem 0 0;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.fa-zahl{font-size:.85rem;color:var(--leise)}
+.fa-zahl b{display:block;font:300 clamp(2.2rem,4vw,3.4rem)/1 Spectral,Georgia,serif;color:#f1efe9;font-variant-numeric:tabular-nums}
+.fa-titel{font:400 1.2rem/1.2 Spectral,Georgia,serif}
+.fa-daten{font-size:.85rem;color:var(--leise)}
+.fa-zeile{display:flex;gap:1rem;justify-content:center;align-items:baseline;font-size:.9rem}
+.fa-zeile .leise{min-height:1.75rem}
+html.lebt .auftakt{height:calc(100svh + 330vh)}
+html.lebt .fa-fest{position:sticky;top:0;height:calc(100svh - var(--hinweis));padding-bottom:0}
+html.lebt .fa-buehne{height:auto}
+@media (max-width:760px){
+.fa-fest{gap:1rem;padding-top:calc(var(--kopf-h) + 1rem)}
+.fa-kopf{grid-template-columns:1fr;gap:.75rem}
+.auftakt h1{font-size:1.9rem}
+.auftakt .vorspann{font-size:.95rem}
+.auftakt .wege{display:none}
+.fa-buehne{height:17rem;margin-inline:calc(var(--rand) * -1)}
+.fa-nabe{padding-bottom:.5rem}
+.fa-nabe .fa-daten{display:none}
+.fa-titel{font-size:1rem}
+.fa-zahl b{font-size:1.9rem}
+}

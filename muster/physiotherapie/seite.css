@@ -1,0 +1,49 @@
+/* Physiotherapie am Wertachbogen. Idee: Eine Patientin im Übungsraum. Wer auf die schmerzende Stelle tippt, sieht sie dafür üben. */
+@font-face{font-family:Atkinson;src:url(schrift/atkinson-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--schrift:Atkinson,"Helvetica Neue",Arial,sans-serif;--tinte:#17263f;--leise:#4d5a6e;--grund:#fffefb;--fokus:#17263f;--knopf:#17263f;--knopftext:#fff;--fett:650;--feld:#fff;--feldrand:#17263f80;--rund:10px;--leiste:#17263f;--leistentext:#fff;--linie:#17263f26;--salbei:#dfe8da;--matte:#6f8d70;--birke:#f3e6cf}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 var(--schrift);color:var(--tinte);background:var(--grund);padding-bottom:48px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+[hidden]{display:none!important}
+.rahmen{width:min(1320px,100% - 80px);margin-inline:auto}
+.sprung{position:absolute;left:-999px}.sprung:focus{left:16px;top:16px;z-index:30;padding:12px 16px;background:#fff;color:#111}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;background:var(--knopf);color:var(--knopftext);font-weight:var(--fett);text-decoration:none;cursor:pointer;transition:background-color .18s}
+.menue-knopf{display:none}
+.anfrage label{display:grid;gap:4px}
+.anfrage input,.anfrage select,.anfrage textarea{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--feldrand);background:var(--feld);border-radius:var(--rund)}
+.muster-hinweis{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:24px;min-height:48px;padding:8px 24px;background:var(--leiste);color:var(--leistentext);font-size:15px;line-height:1.3}
+@media (max-width:760px){body{font-size:17px}.rahmen{width:calc(100% - 40px)}.menue-knopf{display:block;margin-left:auto;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:var(--rund);background:none}
+.menue{display:none!important}.menue.offen{display:flex!important;position:absolute;z-index:15;left:12px;right:12px;top:68px;flex-direction:column;gap:0;padding:8px 20px;background:var(--leiste);color:var(--leistentext);border-radius:var(--rund)}.menue.offen a{padding:12px 0;font-size:18px}
+.muster-hinweis{justify-content:space-between;gap:12px;padding:8px 20px;font-size:14px}.muster-hinweis span{display:none}.muster-hinweis a{text-align:right}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+h1,h2{font-weight:650;letter-spacing:-.02em;line-height:1.1}h2{font-size:clamp(30px,3.200vw,46px)}h3{font-weight:650;font-size:22px;line-height:1.25}
+.knopf{border-radius:10px}.knopf:hover{background:#2a4168}
+.kopf{position:relative;z-index:6;display:flex;align-items:center;gap:32px;padding:16px 40px;background:var(--grund)}
+.marke{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;text-decoration:none}.marke svg{width:38px}
+.menue{display:flex;gap:28px;margin-left:auto;align-items:center}.menue a{text-decoration:none}.menue a:hover{text-decoration:underline}.menue a:last-child{font-weight:650}
+.uebung{position:relative;height:clamp(600px,100svh - 116px,880px);overflow:hidden;background:#f4f1ec}
+.uebung picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity .45s}.uebung picture.an img{opacity:1}
+.uebung::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fffefbe6 0,#fffefb00 34%);pointer-events:none}
+.uebung-text{position:absolute;z-index:3;left:40px;top:36px;width:min(34vw,500px)}.uebung-text h1{font-size:clamp(38px,4.300vw,64px)}.uebung-text p{margin-top:14px;max-width:24em}
+.stellen{position:absolute;z-index:3;left:40px;bottom:36px;display:grid;gap:4px}.stellen button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#fffefbd9;text-align:left;cursor:pointer;font-weight:550}.stellen button:hover{background:#fff}.stellen button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.punkt{position:absolute;z-index:4;width:44px;height:44px;margin:-22px;border:0;border-radius:50%;background:none;cursor:pointer;transition:opacity .2s}.punkt::before{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff;border:6px solid #c4472f}.punkt:hover::before{inset:8px}.uebung[data-stelle] .punkt{opacity:0;pointer-events:none}
+.karte{position:absolute;z-index:5;right:40px;bottom:36px;width:min(380px,30vw);padding:24px 26px;border-radius:14px;background:var(--grund);box-shadow:0 10px 30px #17263f2b}.karte p{margin-top:10px}.karte .achtung{padding-top:10px;border-top:1px solid var(--linie);font-size:16px;color:var(--leise)}.karte .klein{color:var(--leise);font-size:16px;margin:0}.karte button{margin-top:14px;min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (min-width:761px){.uebung[data-stelle=kreuz] .karte{bottom:auto;top:32px}}
+.haende{display:grid;grid-template-columns:7fr 5fr;gap:72px;align-items:center;padding-block:112px}.haende img{border-radius:14px;width:100%;aspect-ratio:4/3;object-fit:cover}.haende p{margin-top:16px}
+.rezept{background:var(--salbei)}.rezept>div{padding-block:96px}.rezept .kopfzeile{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}.art{display:flex;padding:4px;border-radius:12px;background:#fff}.art button{min-height:44px;padding:0 20px;border:0;border-radius:9px;background:none;cursor:pointer;font-weight:550}.art button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.rezept ol{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}.rezept li{padding-top:16px;border-top:4px solid var(--matte)}.rezept li p{margin-top:6px}.rezept .hinweis{margin-top:32px;font-size:16px;color:var(--leise)}
+.praxis{display:grid;grid-template-columns:5fr 7fr;gap:48px 72px;padding-block:112px}.praxis img{grid-column:1/-1;width:100%;border-radius:14px;height:min(52vw,560px);object-fit:cover;object-position:50% 70%}.praxis p{margin-top:16px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:650;font-size:22px;padding-bottom:12px}td{padding:12px 0;border-top:1px solid var(--linie)}td+td{text-align:right}.praxis small{display:block;margin-top:12px;font-size:16px;color:var(--leise)}
+.kontakt{background:var(--birke)}.kontakt>div{display:grid;grid-template-columns:1fr 1fr;gap:48px 72px;padding-block:96px}.kontakt p{margin-top:16px;max-width:30em}.telefon{font-size:32px;font-weight:650;text-decoration:none}
+.anfrage{display:grid;grid-template-columns:1fr 1fr;gap:20px}.anfrage label{font-weight:550}.anfrage .ok{grid-column:1/-1;margin:0}.anfrage .knopf{grid-column:1/-1}
+.mw{padding-block:88px}.mw p{margin-top:16px;max-width:42em}.mw-links{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+@media (max-width:1080px) and (min-width:761px){.uebung-text p{display:none}.karte{width:300px;padding:18px}}
+@media (max-width:760px){.kopf{padding:12px 20px}.uebung{height:auto;display:flex;flex-direction:column;background:var(--grund);overflow:visible}.uebung::after{display:none}.uebung-text{position:static;width:auto;padding:12px 20px 16px}.uebung-text h1{font-size:40px}.uebung-text p{margin-top:6px}
+.bilder{position:relative;aspect-ratio:1}.stellen{position:static;display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px 0}.stellen button{border:1px solid var(--linie);padding:0 14px}.karte{position:static;width:auto;margin:16px 20px 0;box-shadow:none;border:1px solid var(--linie);padding:20px}
+.haende,.praxis,.kontakt>div,.anfrage,.rezept ol{grid-template-columns:minmax(0,1fr)}.haende{gap:28px;padding-block:72px}.rezept>div,.praxis,.kontakt>div{padding-block:64px}.rezept ol{gap:20px}.praxis img{margin-inline:-20px;width:calc(100% + 40px);max-width:none;border-radius:0;height:auto;aspect-ratio:4/3}}
+@media (min-width:761px){.bilder{position:absolute;inset:0}}

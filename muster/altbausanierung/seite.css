@@ -1,0 +1,221 @@
+@font-face{font-family:Familjen;src:url(schrift/familjen-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Familjen;src:url(schrift/familjen-latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2113}
+@font-face{font-family:Hanken;src:url(schrift/hanken-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--putz:#efece6;--putz-2:#e4e0d8;--tinte:#22262a;--leise:#5a6066;--linie:rgba(34,38,42,.16);--ziegel:#b5472b;--ziegel-tief:#983a22;--rand:clamp(1.25rem,5vw,4.5rem);--hinweis:3.25rem;--kopf-h:4rem;--weich:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--kopf-h) + 1rem)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;padding-bottom:var(--hinweis);background:var(--putz);color:var(--tinte);font:400 1.0625rem/1.6 Hanken,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:Familjen,system-ui,sans-serif;font-weight:400;line-height:1.02;letter-spacing:0;margin:0 0 1.25rem;text-wrap:balance}
+h1{font-size:clamp(2.6rem,5.1vw,5rem);max-width:13ch}
+h2{font-size:clamp(2.1rem,3.9vw,3.75rem);max-width:17ch}
+p{margin:0 0 1rem;max-width:54ch}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ziegel);outline-offset:3px}
+[hidden]{display:none!important}
+.rand{padding-inline:var(--rand);max-width:92rem;margin-inline:auto}
+.unsichtbar{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sprung{position:absolute;left:-999px}
+.sprung:focus{left:1rem;top:1rem;z-index:99;background:#fff;color:#000;padding:.5rem 1rem}
+.ort{font-size:.9rem;color:var(--leise);margin:0 0 1rem;display:flex;align-items:center;gap:.6rem}
+.ort::before{content:"";width:1.5rem;height:1px;background:var(--ziegel)}
+.vorspann{font-size:1.15rem;line-height:1.5;color:var(--leise);max-width:40ch}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:0 1.4rem;border:0;border-radius:4px;background:var(--ziegel);color:#fff;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer;transition:background-color .2s var(--weich)}
+.knopf:hover{background:var(--ziegel-tief)}
+.textlink{text-underline-offset:.3em;text-decoration-thickness:1px}
+.textlink:hover{text-decoration-thickness:2px}
+.knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:1.75rem;max-width:none}
+
+.muster-hinweis{position:fixed;z-index:60;inset:auto 0 0;height:var(--hinweis);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 .4rem 0 var(--rand);background:var(--tinte);color:var(--putz);font-size:.9rem}
+.muster-hinweis p{margin:0;line-height:1.25;max-width:none}
+.muster-hinweis a{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 1rem;border-radius:4px;background:var(--putz);color:var(--tinte);font-weight:600;text-decoration:none;white-space:nowrap}
+.nur-schmal{display:none}
+
+.kopf{left:0;right:0;top:0;height:var(--kopf-h);display:flex;align-items:center;gap:1.5rem;padding:0 var(--rand);background:rgba(239,236,230,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+.marke{font:500 1.35rem/1 Familjen,sans-serif;text-decoration:none;margin-right:auto}
+.menue{display:flex;gap:1.75rem}
+.menue a{font-size:.95rem;text-decoration:none;padding:.4rem 0;border-bottom:1px solid transparent}
+.menue a:hover,.menue a[aria-current]{border-bottom-color:var(--ziegel)}
+.klein-knopf{min-height:2.5rem;padding:0 1rem;font-size:.92rem}
+.menue-knopf{display:none;min-height:2.5rem;padding:0 .9rem;border:1px solid var(--linie);border-radius:4px;background:none;cursor:pointer}
+
+/* Auftakt: Name baut sich aus Buchstaben auf, eine Richtschnur fällt, dann hebt sich die Wand */
+.auftakt{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:var(--tinte);color:var(--putz);transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.auftakt-laeuft .auftakt{display:grid}
+.auftakt.hoch{transform:translateY(-101%)}
+.auftakt-name{margin:0;max-width:none;font:400 clamp(3.5rem,13vw,12rem)/1 Familjen,sans-serif;display:flex;overflow:hidden;padding-bottom:.12em}
+.auftakt-name span{display:block;transform:translateY(110%);transition:transform .7s var(--weich)}
+.auftakt-name.da span{transform:none}
+.schnur{position:absolute;left:50%;top:0;width:1px;height:100%;background:var(--ziegel);transform:scaleY(0);transform-origin:top;transition:transform 1s var(--weich)}
+.schnur.faellt{transform:scaleY(1)}
+
+/* Umbau: ohne Skript und bei reduzierter Bewegung steht alles ruhig untereinander */
+.umbau{padding-top:var(--kopf-h)}
+.stand{display:grid;gap:2rem;padding:2.5rem var(--rand) 3rem;max-width:92rem;margin-inline:auto}
+.haus{display:none}
+.haus-ruhig{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.haus-ruhig img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.worte{display:grid;gap:2.5rem}
+.regler{display:none}
+
+.lebt .umbau{height:460vh;padding-top:0}
+.lebt .stand{position:sticky;top:0;height:calc(100vh - var(--hinweis));height:calc(100svh - var(--hinweis));max-width:none;padding:calc(var(--kopf-h) + 1.25rem) var(--rand) 1.25rem;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:minmax(0,1fr) auto;gap:1.25rem 3rem;align-items:center;overflow:clip}
+.lebt .haus-rahmen{grid-column:2;grid-row:1;align-self:stretch;position:relative;min-height:0}
+.lebt .haus{display:block;position:absolute;inset:0}
+.lebt .worte{grid-column:1;grid-row:1;display:grid;gap:0;align-items:center}
+.lebt .wort{grid-area:1/1;opacity:0;transform:translateY(1.25rem);visibility:hidden;transition:opacity .45s var(--weich),transform .45s var(--weich),visibility 0s .45s}
+.lebt .wort.an{opacity:1;transform:none;visibility:visible;transition-delay:.12s,.12s,0s}
+.lebt .worte{position:relative;z-index:2}
+.lebt .wort h2{font-size:clamp(2rem,3.2vw,3.1rem);max-width:15ch}
+.lebt .regler{position:relative;z-index:2;background:var(--putz)}
+.platz{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.platz .teil,.platz .klein{position:absolute;height:auto;max-width:none;will-change:transform,opacity;filter:drop-shadow(0 1.1rem 1.3rem rgba(34,38,42,.2))}
+.platz .klein{filter:drop-shadow(0 .5rem .7rem rgba(34,38,42,.22));z-index:2}
+.platz .boden{position:absolute;left:8%;right:8%;top:77%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(34,38,42,.2),rgba(34,38,42,0))}
+.t-alt-haus{left:10%;top:30.6%;width:80%}
+.t-neu-haus{left:9%;top:20.2%;width:82%}
+.t-alt-dach{left:9.8%;top:30.6%;width:75%}
+.t-alt-wand{left:10%;top:55.6%;width:54%}
+.t-alt-garage{left:64%;top:47.3%;width:26.2%}
+.t-neu-dach{left:8%;top:17%;width:56%}
+.t-neu-wand{left:9%;top:46%;width:54.1%}
+.t-neu-garage{left:63.5%;top:49%;width:27%}
+.lebt .regler{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(9rem,auto);align-items:center;gap:1rem;font-size:.9rem;color:var(--leise);border-top:1px solid var(--linie);padding-top:.9rem}
+.regler output{font:500 1rem Familjen,sans-serif;color:var(--tinte);text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2.5rem;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--tinte)}
+input[type=range]::-moz-range-track{height:2px;background:var(--tinte)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.5rem;height:1.5rem;margin-top:calc(-.75rem + 1px);border-radius:50%;background:var(--ziegel);border:3px solid var(--putz)}
+input[type=range]::-moz-range-thumb{width:1.1rem;height:1.1rem;border-radius:50%;background:var(--ziegel);border:3px solid var(--putz)}
+
+section{scroll-margin-top:var(--kopf-h)}
+.rechner,.teaser,.beispiel,.gewerke,.projekte,.kontakt,.ablauf{padding-block:clamp(4rem,9vw,8rem)}
+.rechner{background:var(--putz-2)}
+.rechner-gitter{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3rem clamp(2rem,6vw,6rem);align-items:start}
+.auswahl{margin-top:2.5rem;display:grid;gap:.5rem}
+.flaeche{display:flex;justify-content:space-between;align-items:baseline}
+.flaeche output{font:400 2rem/1 Familjen,sans-serif;font-variant-numeric:tabular-nums}
+fieldset{border:0;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+legend{padding:0;margin-bottom:.75rem;color:var(--leise);font-size:.95rem}
+fieldset label{position:relative;display:block;cursor:pointer}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:flex;align-items:center;gap:.7rem;min-height:3.25rem;padding:.5rem 1rem;border:1px solid var(--linie);border-radius:4px;background:var(--putz);transition:background-color .2s,color .2s,border-color .2s}
+fieldset span::before{content:"";flex:none;width:.9rem;height:.9rem;border:1px solid currentColor;border-radius:2px}
+fieldset input:checked+span{background:var(--tinte);color:var(--putz);border-color:var(--tinte)}
+fieldset input:checked+span::before{background:var(--ziegel);border-color:var(--ziegel)}
+fieldset input:focus-visible+span{outline:2px solid var(--ziegel);outline-offset:3px}
+.zettel{position:sticky;top:calc(var(--kopf-h) + 1.5rem);background:var(--tinte);color:var(--putz);padding:2rem;border-radius:4px}
+.zettel-kopf{font-size:.9rem;opacity:.7;margin-bottom:1.5rem}
+.zettel dl{margin:0;display:grid;gap:1rem}
+.zettel dl div{display:grid;gap:.1rem;padding-bottom:1rem;border-bottom:1px solid rgba(239,236,230,.18)}
+.zettel dt{font-size:.9rem;opacity:.7}
+.zettel dd{margin:0;font:400 clamp(1.5rem,2.4vw,2.1rem)/1.1 Familjen,sans-serif;font-variant-numeric:tabular-nums}
+.posten{list-style:none;margin:1.25rem 0 1.5rem;padding:0;font-size:.92rem;display:grid;gap:.3rem}
+.posten li{display:flex;justify-content:space-between;gap:1rem;opacity:.8;font-variant-numeric:tabular-nums}
+.zettel .knopf{width:100%}
+
+.karten{list-style:none;margin:2.5rem 0 2rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.karten a{display:grid;gap:.4rem;text-decoration:none}
+.karten img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-bottom:.6rem;transition:transform .5s var(--weich)}
+.karten a:hover img{transform:scale(1.02)}
+.karten b{font:500 1.35rem/1.2 Familjen,sans-serif}
+.karten span{color:var(--leise)}
+
+.beispiel{background:var(--tinte);color:var(--putz)}
+.beispiel p{color:rgba(239,236,230,.75)}
+.beispiel-gitter{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:3rem;align-items:center}
+.vergleich{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#444;--x:50%}
+.vergleich img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vergleich .nach{clip-path:inset(0 0 0 var(--x))}
+.vergleich .griff{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.vergleich .griff::after{content:"";position:absolute;top:50%;left:50%;width:2.75rem;height:2.75rem;margin:-1.375rem;border-radius:50%;background:var(--ziegel);border:2px solid #fff}
+.vergleich input{position:absolute;inset:0;height:100%;opacity:0;cursor:ew-resize}
+.vergleich:focus-within .griff::after{outline:2px solid #fff;outline-offset:3px}
+.marke-vor,.marke-nach{position:absolute;bottom:.75rem;padding:.2rem .6rem;border-radius:3px;background:rgba(34,38,42,.78);color:#fff;font-size:.85rem;pointer-events:none}
+.marke-vor{left:.75rem}.marke-nach{right:.75rem}
+
+.ruf{padding-block:clamp(4rem,9vw,7rem);border-top:1px solid var(--linie)}
+.ruf h2{max-width:20ch}
+.ruf p{margin-bottom:1.75rem}
+
+.seitenkopf{padding:calc(var(--kopf-h) + clamp(3rem,7vw,6rem)) 0 clamp(2.5rem,5vw,4rem);border-bottom:1px solid var(--linie)}
+.seitenkopf h1{max-width:16ch}
+.gewerke-gitter{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.leiste{position:sticky;top:calc(var(--kopf-h) + 2rem);display:grid;gap:.15rem}
+.leiste a{padding:.5rem 0 .5rem 1rem;border-left:2px solid var(--linie);text-decoration:none;color:var(--leise);font-size:.98rem}
+.leiste a:hover,.leiste a.an{border-left-color:var(--ziegel);color:var(--tinte)}
+.gewerke-liste{display:grid;gap:clamp(4rem,8vw,7rem)}
+.gewerk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:start;scroll-margin-top:calc(var(--kopf-h) + 2rem)}
+.gewerk img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.gewerk h2{font-size:clamp(1.8rem,2.9vw,2.75rem)}
+.haken{list-style:none;margin:1.5rem 0;padding:0;border-top:1px solid var(--linie)}
+.haken li{padding:.65rem 0;border-bottom:1px solid var(--linie)}
+.eck{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0}
+.eck.vier{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--linie)}
+.eck dt{font-size:.88rem;color:var(--leise)}
+.eck dd{margin:0;font:500 1.25rem/1.25 Familjen,sans-serif;font-variant-numeric:tabular-nums}
+
+.projekt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.projekt+.projekt{margin-top:clamp(4rem,9vw,8rem)}
+.projekt:nth-child(even) .vergleich{order:2}
+.projekt h2{font-size:clamp(1.8rem,2.9vw,2.75rem)}
+
+.kontakt-gitter{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.anfrage{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.anfrage label{display:grid;gap:.4rem;font-size:.95rem}
+.anfrage .breit{grid-column:1/-1}
+.anfrage input,.anfrage select,.anfrage textarea{width:100%;min-height:3rem;padding:.6rem .8rem;border:1px solid rgba(34,38,42,.4);border-radius:4px;background:#fff}
+.fehler{color:var(--ziegel-tief);margin:0}
+.danke{margin:0;padding:1rem;border-left:3px solid var(--ziegel);background:var(--putz-2);max-width:none}
+.kontakt-seite img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-bottom:1.25rem}
+address{font-style:normal;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--linie)}
+.ablauf{background:var(--putz-2)}
+.schritte{list-style:none;counter-reset:s;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
+.schritte li{counter-increment:s;padding-top:1rem;border-top:1px solid var(--tinte)}
+.schritte li::before{content:counter(s);display:block;font:400 2.5rem/1 Familjen,sans-serif;color:var(--ziegel-tief);margin-bottom:.75rem}
+
+.fuss{background:var(--tinte);color:var(--putz);padding-block:3.5rem}
+.fuss-gitter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem 4rem}
+.fuss-marke{font:400 2.5rem/1 Familjen,sans-serif;margin-bottom:1rem}
+.fuss-nav{display:grid;gap:.5rem;align-content:start}
+.fuss-nav a{text-decoration:none}
+.fuss-nav a:hover{text-decoration:underline}
+.fuss-muster{grid-column:1/-1;max-width:none;margin:0;padding-top:1.5rem;border-top:1px solid rgba(239,236,230,.18);font-size:.9rem;opacity:.8}
+
+@media (max-width:900px){
+  .menue-knopf{display:inline-flex;align-items:center}
+  .menue{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;gap:0;padding:.5rem var(--rand) 1rem;background:var(--putz);border-bottom:1px solid var(--linie)}
+  .menue.offen{display:flex}
+  .menue a{padding:.85rem 0;border-bottom:1px solid var(--linie);font-size:1.05rem}
+  .klein-knopf{display:none}
+  .lebt .stand{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,42fr) minmax(0,58fr) auto;gap:1rem;padding-top:calc(var(--kopf-h) + .75rem);align-items:start}
+  .lebt .haus-rahmen{grid-column:1;grid-row:1}
+  .lebt .worte{grid-column:1;grid-row:2;align-items:start}
+  .lebt .regler{grid-row:3;grid-template-columns:auto minmax(0,1fr) auto;padding-top:.4rem}
+  .lebt .regler output{display:none}
+  .lebt .wort h1,.lebt .wort h2{font-size:clamp(1.9rem,8.4vw,2.6rem);margin-bottom:.75rem}
+  .lebt .wort .vorspann{font-size:1rem}
+  .lebt .wort .ort{margin-bottom:.6rem}
+  .lebt .knoepfe{margin-top:1rem}
+  .rechner-gitter,.beispiel-gitter,.gewerke-gitter,.gewerk,.projekt,.kontakt-gitter{grid-template-columns:minmax(0,1fr)}
+  .zettel{position:static}
+  .karten,.schritte{grid-template-columns:minmax(0,1fr)}
+  .leiste{position:static;display:flex;flex-wrap:wrap;gap:.5rem}
+  .leiste a{border:1px solid var(--linie);border-radius:4px;padding:.45rem .8rem}
+  .gewerk img{aspect-ratio:4/3}
+  .projekt:nth-child(even) .vergleich{order:0}
+  .eck.vier{grid-template-columns:1fr 1fr}
+  .fuss-gitter{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  :root{--hinweis:3.5rem}
+  .nur-breit{display:none}.nur-schmal{display:inline}
+  .muster-hinweis{font-size:.82rem;padding-left:1rem}
+  .muster-hinweis a{white-space:normal;line-height:1.15;text-align:center;font-size:.82rem;padding:.3rem .7rem}
+  fieldset,.anfrage{grid-template-columns:minmax(0,1fr)}
+  .haus-ruhig{grid-template-columns:minmax(0,1fr)}
+  .vergleich{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

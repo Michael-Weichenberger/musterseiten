@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Cocktailbar | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website einer Cocktailbar aussehen. Die Seite läuft durch einen ganzen Abend, von halb sieben bis halb eins. Bar und Angaben sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#120c08">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="schriften/bodonimoda.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="bilder/tuer.webp?v=2" imagesrcset="bilder/tuer-1000.webp?v=2 1000w, bilder/tuer.webp?v=2 2000w" imagesizes="100vw" fetchpriority="high">
+    <link rel="stylesheet" href="halbzehn.css?v=20261216a">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="vorhang"></script>
+    <script src="halbzehn.js?v=20261216a" defer></script>
+</head>
+<body>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span class="nur-breit">Bar, Preise und Telefonnummer sind erfunden.</span></p>
+    <a href="/kostenloser-entwurf/">So eine Seite für Ihren Betrieb</a>
+</aside>
+
+<div class="mw-vermerk" data-seite="cocktailbar"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<div class="kopf-halter"><header class="kopf" id="kopf">
+    <a class="marke" href="#anfang">Halbzehn</a>
+    <nav aria-label="Abschnitte">
+        <a href="#abend">Der Abend</a>
+        <a href="#wahl">Was passt zu dir</a>
+        <a href="#karte">Karte</a>
+        <a href="#bar">Die Bar</a>
+    </nav>
+    <a class="tisch-knopf" href="#tisch">Tisch reservieren</a>
+</header></div>
+
+<main id="anfang">
+
+    <!-- Von der Gasse durch das Fenster an die Theke: Scrollen geht hinein -->
+    <section class="eingang" id="eingang" aria-labelledby="titel">
+        <div class="eingang-feld">
+            <div class="gasse" id="gasse"><img src="bilder/tuer.webp?v=2" srcset="bilder/tuer-1000.webp?v=2 1000w, bilder/tuer.webp?v=2 2000w" sizes="100vw" width="2000" height="1131" fetchpriority="high" decoding="async" alt="Dunkle Holzfassade der Bar Halbzehn in einer nassen Altstadtgasse zur blauen Stunde, die Uhr über der Tür zeigt halb zehn"></div>
+            <div class="innen-bild" id="innen-bild"><img src="bilder/raum.webp?v=2" srcset="bilder/raum-1000.webp?v=2 1000w, bilder/raum.webp?v=2 2000w" sizes="100vw" width="2000" height="1131" loading="eager" decoding="async" alt="Leere Theke aus dunklem Marmor mit Messingrohr, Lederhockern und brennender Tischlampe"></div>
+            <div class="eingang-text" id="eingang-text">
+                <h1 id="titel">Um halb zehn fängt der Abend erst an.</h1>
+                <p>Eine kleine Cocktailbar in der Augsburger Altstadt. Acht Hocker, sechs Tische, jeden Abend außer Montag.</p>
+            </div>
+            <p class="drinnen" id="drinnen">Komm rein.</p>
+        </div>
+    </section>
+
+    <!-- Ein Abend in sechs Gläsern: Die Uhr geht beim Scrollen mit -->
+    <section class="abend" id="abend" aria-labelledby="abend-titel">
+        <div class="abend-feld" id="abend-feld">
+            <h2 id="abend-titel">Ein Abend in sechs Gläsern</h2>
+            <svg class="uhr" viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="96" class="blatt"/>
+                <g id="striche"></g>
+                <g id="zeiger-h"><path d="M100 108V52" class="zh"/></g>
+                <g id="zeiger-m"><path d="M100 112V24" class="zm"/></g>
+                <circle cx="100" cy="100" r="5" class="nabe"/>
+            </svg>
+            <ol class="glaeser" id="glaeser">
+                <li class="glas an" id="glas-spritz" data-zeit="18:30">
+                    <div class="glas-foto"><img src="bilder/spritz.webp?v=2" srcset="bilder/spritz-700.webp?v=2 700w, bilder/spritz.webp?v=2 1400w" sizes="(max-width:860px) 100vw, 56vw" width="1400" height="1750" loading="lazy" decoding="async" alt="Großes Stielglas mit orangefarbenem Spritz, Eis und Orangenscheibe auf dunklem Marmor"></div>
+                    <div class="glas-text">
+                        <p class="uhrzeit">18:30</p>
+                        <h3>Spritz vom Eck</h3>
+                        <p>Die Tür ist gerade auf, die Jacke hängt noch halb. Der erste Schluck darf leicht sein und ein bisschen bitter.</p>
+                        <p class="zutaten">Bitterlikör, Orangenwein, Sekt, Soda</p>
+                        <p class="preis">9,50 €</p>
+                    </div>
+                </li>
+                <li class="glas" id="glas-smash" data-zeit="20:00">
+                    <div class="glas-foto"><img src="bilder/smash.webp?v=2" srcset="bilder/smash-700.webp?v=2 700w, bilder/smash.webp?v=2 1400w" sizes="(max-width:860px) 100vw, 56vw" width="1400" height="1750" loading="lazy" decoding="async" alt="Tumbler mit leuchtend grünem Basil Smash und einem Zweig Basilikum"></div>
+                    <div class="glas-text">
+                        <p class="uhrzeit">20:00</p>
+                        <h3>Basil Smash</h3>
+                        <p>Wir zupfen das Basilikum erst, wenn du bestellst. Deshalb riecht um acht die halbe Theke danach.</p>
+                        <p class="zutaten">Gin, frisches Basilikum, Zitrone, Zucker</p>
+                        <p class="preis">12,00 €</p>
+                    </div>
+                </li>
+                <li class="glas" id="glas-negroni" data-zeit="21:30">
+                    <div class="glas-foto"><img src="bilder/negroni.webp?v=2" srcset="bilder/negroni-700.webp?v=2 700w, bilder/negroni.webp?v=2 1400w" sizes="(max-width:860px) 100vw, 56vw" width="1400" height="1750" loading="lazy" decoding="async" alt="Kristallglas mit tiefrotem Drink, großem Eiswürfel und Orangenschale"></div>
+                    <div class="glas-text">
+                        <p class="uhrzeit">21:30</p>
+                        <h3>Der Halbzehn</h3>
+                        <p>Unser Hausdrink, nach der Uhr über der Tür benannt. Lange gerührt, ein großer Eiswürfel, fertig.</p>
+                        <p class="zutaten">Gin, roter Wermut, Bitter, Orangenschale</p>
+                        <p class="preis">12,50 €</p>
+                    </div>
+                </li>
+                <li class="glas" id="glas-sour" data-zeit="22:45">
+                    <div class="glas-foto"><img src="bilder/sour.webp?v=2" srcset="bilder/sour-700.webp?v=2 700w, bilder/sour.webp?v=2 1400w" sizes="(max-width:860px) 100vw, 56vw" width="1400" height="1750" loading="lazy" decoding="async" alt="Champagnerschale mit hellem Sour, weißem Schaum und drei Tropfen Bitter"></div>
+                    <div class="glas-text">
+                        <p class="uhrzeit">22:45</p>
+                        <h3>Weißer Sour</h3>
+                        <p>Jetzt ist es voll, und hinter der Theke wird geschüttelt. Der Schaum muss stehen, sonst geht das Glas nicht raus.</p>
+                        <p class="zutaten">Gin, Zitrone, Eiweiß, drei Tropfen Bitter</p>
+                        <p class="preis">12,00 €</p>
+                    </div>
+                </li>
+                <li class="glas" id="glas-ohne" data-zeit="23:30">
+                    <div class="glas-foto"><img src="bilder/ohne.webp?v=2" srcset="bilder/ohne-700.webp?v=2 700w, bilder/ohne.webp?v=2 1400w" sizes="(max-width:860px) 100vw, 56vw" width="1400" height="1750" loading="lazy" decoding="async" alt="Hohes Glas mit klarem Drink, Gurkenband und Himbeeren, ohne Alkohol"></div>
+                    <div class="glas-text">
+                        <p class="uhrzeit">23:30</p>
+                        <h3>Letzte Fahrt</h3>
+                        <p>Für alle, die noch fahren oder morgen früh rausmüssen. Im gleichen Glas, mit der gleichen Mühe.</p>
+                        <p class="zutaten">Gurke, Holunder, Limette, Himbeeren, Soda. Ohne Alkohol</p>
+                        <p class="preis">8,50 €</p>
+                    </div>
+                </li>
+                <li class="glas" id="glas-espresso" data-zeit="00:30">
+                    <div class="glas-foto"><img src="bilder/espresso.webp?v=2" srcset="bilder/espresso-700.webp?v=2 700w, bilder/espresso.webp?v=2 1400w" sizes="(max-width:860px) 100vw, 56vw" width="1400" height="1750" loading="lazy" decoding="async" alt="Martiniglas mit Espresso Martini, Schaum und drei Kaffeebohnen"></div>
+                    <div class="glas-text">
+                        <p class="uhrzeit">00:30</p>
+                        <h3>Espresso Martini</h3>
+                        <p>Entweder du gehst jetzt nach Hause oder du bestellst den hier. Beides ist in Ordnung.</p>
+                        <p class="zutaten">Wodka, Kaffeelikör, frischer Espresso</p>
+                        <p class="preis">12,50 €</p>
+                    </div>
+                </li>
+            </ol>
+            <div class="zeiten-wahl" id="zeiten-wahl" role="group" aria-label="Uhrzeit wählen">
+                <button type="button" data-glas="0">18:30</button><button type="button" data-glas="1">20:00</button><button type="button" data-glas="2">21:30</button><button type="button" data-glas="3">22:45</button><button type="button" data-glas="4">23:30</button><button type="button" data-glas="5">00:30</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="wahl" id="wahl" aria-labelledby="wahl-titel">
+        <div class="wahl-text">
+            <h2 id="wahl-titel">Sag uns zwei Dinge, wir mixen den Rest.</h2>
+            <p>So fragen wir auch an der Theke. Schieb die beiden Regler, dann steht dein Glas da.</p>
+            <div class="regler">
+                <label for="r-herb">Geschmack</label>
+                <input type="range" id="r-herb" min="0" max="10" value="9">
+                <p aria-hidden="true"><span>frisch und süß</span><span>herb und bitter</span></p>
+            </div>
+            <div class="regler">
+                <label for="r-stark">Wirkung</label>
+                <input type="range" id="r-stark" min="0" max="10" value="8">
+                <p aria-hidden="true"><span>ohne Alkohol</span><span>kräftig</span></p>
+            </div>
+        </div>
+        <div class="wahl-glas">
+            <img id="wahl-bild" src="bilder/negroni-700.webp?v=2" width="700" height="875" loading="lazy" alt="Kristallglas mit tiefrotem Drink, großem Eiswürfel und Orangenschale">
+            <div class="wahl-antwort" aria-live="polite">
+                <h3 id="wahl-name">Der Halbzehn</h3>
+                <p id="wahl-was">Gin, roter Wermut, Bitter, Orangenschale</p>
+                <a class="knopf" id="wahl-knopf" href="#tisch">Den trinke ich bei euch</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="theke" id="bar" aria-labelledby="theke-titel">
+        <div class="film">
+            <video id="guss" src="guss.mp4?v=2" poster="bilder/guss.webp?v=2" width="1280" height="720" muted playsinline preload="none" aria-label="Ein roter Cocktail wird aus dem Shaker durch ein Sieb in eine Schale gegossen"></video>
+            <div class="film-text">
+                <h2 id="theke-titel">Wir messen ab, auch um Mitternacht</h2>
+                <p>Vier Zentiliter sind bei uns vier Zentiliter. Säfte pressen wir am Nachmittag, was abends übrig ist, kommt weg.</p>
+            </div>
+        </div>
+        <div class="theke-raster">
+            <figure class="eis"><img src="bilder/eis.webp?v=2" srcset="bilder/eis-700.webp?v=2 700w, bilder/eis.webp?v=2 1400w" sizes="(max-width:860px) 100vw, 42vw" width="1400" height="1750" loading="lazy" decoding="async" alt="Hände schneiden mit einem kleinen Messer einen Würfel aus klarem Blockeis">
+                <figcaption>Das Eis schneiden wir selbst. Ein großer Würfel schmilzt langsam und verwässert nichts.</figcaption></figure>
+            <div class="theke-text">
+                <h3>Acht Hocker und ein Tresen aus Marmor</h3>
+                <p>Der dunkle Marmor lag vorher in einer Metzgerei, das Messingrohr kommt aus einem Zugabteil. Die Flaschen haben wir nach und nach gesammelt.</p>
+                <p>Musik läuft so laut, dass du dein Gegenüber noch verstehst. Gespräche am Tresen sind erwünscht, Telefonate bitte vor der Tür.</p>
+                <dl>
+                    <div><dt>Plätze</dt><dd>8 am Tresen, 24 an Tischen</dd></div>
+                    <div><dt>Gruppen</dt><dd>bis 10 Personen, mehr auf Anfrage</dd></div>
+                    <div><dt>Bezahlen</dt><dd>bar oder mit Karte</dd></div>
+                </dl>
+            </div>
+            <figure class="runde"><img src="bilder/tisch.webp?v=2" srcset="bilder/tisch-700.webp?v=2 700w, bilder/tisch.webp?v=2 1400w" sizes="(max-width:860px) 100vw, 34vw" width="1400" height="1750" loading="lazy" decoding="async" alt="Zwei Hände stoßen über einem runden Messingtisch mit Kerze und Mandeln an"></figure>
+        </div>
+    </section>
+
+    <section class="karte" id="karte" aria-labelledby="karte-titel">
+        <div class="karte-blatt">
+            <h2 id="karte-titel">Die Karte</h2>
+            <div class="karte-spalten">
+                <section><h3>Hell und leicht</h3><ul><li><span class="k-name">Spritz vom Eck</span><span class="k-preis">9,50 €</span><span class="k-was">Bitterlikör, Orangenwein, Sekt, Soda</span></li><li><span class="k-name">Weißweinschorle mit Verjus</span><span class="k-preis">6,50 €</span><span class="k-was">Müller-Thurgau, Verjus, Soda</span></li><li><span class="k-name">Paloma</span><span class="k-preis">11,50 €</span><span class="k-was">Tequila, Grapefruit, Limette, Salz</span></li><li><span class="k-name">Gurke und Dill</span><span class="k-preis">11,50 €</span><span class="k-was">Wodka, Gurke, Dill, Limette</span></li></ul></section>
+                <section><h3>Geschüttelt</h3><ul><li><span class="k-name">Basil Smash</span><span class="k-preis">12,00 €</span><span class="k-was">Gin, Basilikum, Zitrone, Zucker</span></li><li><span class="k-name">Weißer Sour</span><span class="k-preis">12,00 €</span><span class="k-was">Gin, Zitrone, Eiweiß, Bitter</span></li><li><span class="k-name">Daiquiri</span><span class="k-preis">11,00 €</span><span class="k-was">Weißer Rum, Limette, Zucker</span></li><li><span class="k-name">Espresso Martini</span><span class="k-preis">12,50 €</span><span class="k-was">Wodka, Kaffeelikör, Espresso</span></li></ul></section>
+                <section><h3>Gerührt und kräftig</h3><ul><li><span class="k-name">Der Halbzehn</span><span class="k-preis">12,50 €</span><span class="k-was">Gin, roter Wermut, Bitter, Orange</span></li><li><span class="k-name">Old Fashioned</span><span class="k-preis">13,00 €</span><span class="k-was">Bourbon, Zucker, Bitter</span></li><li><span class="k-name">Manhattan</span><span class="k-preis">13,00 €</span><span class="k-was">Rye, roter Wermut, Kirsche</span></li><li><span class="k-name">Birne am Kamin</span><span class="k-preis">12,50 €</span><span class="k-was">Birnenbrand, Honig, Bitter</span></li></ul></section>
+                <section><h3>Ohne Alkohol</h3><ul><li><span class="k-name">Letzte Fahrt</span><span class="k-preis">8,50 €</span><span class="k-was">Gurke, Holunder, Limette, Himbeeren, Soda</span></li><li><span class="k-name">Bitter ohne</span><span class="k-preis">8,50 €</span><span class="k-was">Alkoholfreier Bitter, Orange, Tonic</span></li><li><span class="k-name">Ingwer und Apfel</span><span class="k-preis">7,50 €</span><span class="k-was">Ingwersud, Apfel, Zitrone, Soda</span></li></ul></section>
+                <section><h3>Dazu</h3><ul><li><span class="k-name">Gesalzene Mandeln</span><span class="k-preis">4,50 €</span><span class="k-was">warm aus dem Ofen</span></li><li><span class="k-name">Brot, Butter, Sardellen</span><span class="k-preis">9,50 €</span><span class="k-was">für zwei zum Teilen</span></li><li><span class="k-name">Käse vom Markt</span><span class="k-preis">12,00 €</span><span class="k-was">drei Sorten, Birnensenf</span></li></ul></section>
+            </div>
+            <p class="karte-fuss">Dein Lieblingsdrink steht nicht drauf? Frag. Wenn die Flasche da ist, bekommst du ihn. Alkoholische Drinks ab 18 Jahren.</p>
+        </div>
+    </section>
+
+    <section class="tisch" id="tisch" aria-labelledby="tisch-titel">
+        <div class="tisch-bild"><img src="bilder/voll.webp?v=2" srcset="bilder/voll-1000.webp?v=2 1000w, bilder/voll.webp?v=2 2000w" sizes="100vw" width="2000" height="1131" loading="lazy" decoding="async" alt="Volle Bar gegen Mitternacht, Gäste am Tresen und an den Tischen im warmen Licht"></div>
+        <div class="tisch-raster">
+            <form class="formular" id="formular" action="#tisch" method="post" novalidate>
+                <h2 id="tisch-titel">Wann kommst du?</h2>
+                <fieldset>
+                    <legend>Uhrzeit</legend>
+                    <div class="chips"><label><input type="radio" name="zeit" value="18:30"><span>18:30</span></label><label><input type="radio" name="zeit" value="19:30"><span>19:30</span></label><label><input type="radio" name="zeit" value="20:30"><span>20:30</span></label><label><input type="radio" name="zeit" value="21:30" checked><span>21:30</span></label><label><input type="radio" name="zeit" value="22:30"><span>22:30</span></label></div>
+                </fieldset>
+                <fieldset>
+                    <legend>Personen</legend>
+                    <div class="chips"><label><input type="radio" name="leute" value="1"><span>1</span></label><label><input type="radio" name="leute" value="2" checked><span>2</span></label><label><input type="radio" name="leute" value="3"><span>3</span></label><label><input type="radio" name="leute" value="4"><span>4</span></label><label><input type="radio" name="leute" value="5"><span>5</span></label><label><input type="radio" name="leute" value="6"><span>6</span></label></div>
+                </fieldset>
+                <div class="feld"><label for="f-tag">Tag</label><input id="f-tag" name="tag" type="date"></div>
+                <div class="feld"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
+                <button class="knopf" type="submit">Tisch reservieren</button>
+                <p class="meldung" id="formular-ok" role="status" hidden></p>
+            </form>
+            <div class="zeiten">
+                <h3>Offen</h3>
+                <dl>
+                    <div><dt>Dienstag bis Donnerstag</dt><dd>18:30 bis 1 Uhr</dd></div>
+                    <div><dt>Freitag und Samstag</dt><dd>18:30 bis 2 Uhr</dd></div>
+                    <div><dt>Sonntag</dt><dd>18:30 bis 0 Uhr</dd></div>
+                    <div><dt>Montag</dt><dd>schlafen wir</dd></div>
+                </dl>
+                <p>Musterstraße 1, 86150 Augsburg<br>Telefon <a href="#tisch" data-demo>0821 / 000 00 00</a></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="fuss">
+    <p>Das Halbzehn gibt es nicht. Bar, Adresse, Preise und Zeiten sind erfunden, Bilder und Film mit KI erzeugt.</p>
+    <p>Musterseite von <a href="/">MW Webdesign</a>, Webdesign aus Langweid bei Augsburg. <a href="/#projekte">Weitere Projekte</a></p>
+</footer>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="cocktailbar"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+
+</body>
+</html>

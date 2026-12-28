@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Friseur und Barbier | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website eines Friseurs aussehen. Besucher wählen Buzzcut, Fade oder Crop und den Bart am Kunden im Stuhl und sehen Dauer und Preis. Betrieb und Zahlen sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#f2ecdd">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="schrift/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="seite.css?v=20261227b">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="faecher"></script>
+    <script src="seite.js?v=20261227b" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<div class="mw-vermerk" data-seite="friseur"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<header class="kopf" id="anfang">
+    <a class="marke" href="#anfang"><i aria-hidden="true"></i>Messingstube</a>
+    <nav class="menue" id="menue" aria-label="Hauptnavigation"><a href="#schnitt">Schnitt wählen</a><a href="#preise">Preise</a><a href="#laden">Der Laden</a><a href="#termin">Termin</a></nav>
+    <button class="menue-knopf" id="menue-knopf" type="button" aria-controls="menue" aria-expanded="false">Menü</button>
+</header>
+<main id="inhalt">
+    <section class="stuhl" id="schnitt">
+        <figure class="buehne" id="buehne" data-zustand="vorher">
+            <picture><source media="(max-width:760px)" srcset="bilder/vorher-handy.webp"><img class="da" src="bilder/vorher.webp" alt="Ein Kunde mit hellem Umhang sitzt im grünen Lederstuhl und schaut in die Kamera" width="2000" height="1125" fetchpriority="high"></picture>
+            <figcaption id="stand">So kam er herein</figcaption>
+        </figure>
+        <div class="wahl">
+            <div class="wahl-kopf">
+                <h1>Wählen Sie Buzzcut, Fade oder Crop und sehen Sie gleich den Preis</h1>
+                <p>So ist er zur Tür hereingekommen. Sie entscheiden, wie er den Laden wieder verlässt.</p>
+            </div>
+            <div class="wahl-rest">
+                <fieldset><legend>Schnitt</legend><div class="reihe vier"><label><input type="radio" name="haar" value="buzz">Buzzcut</label><label><input type="radio" name="haar" value="low">Low Fade</label><label><input type="radio" name="haar" value="skin">Skin Fade</label><label><input type="radio" name="haar" value="crop">French Crop</label></div></fieldset>
+                <fieldset id="bart-feld" disabled><legend>Bart</legend><div class="reihe"><label><input type="radio" name="bart" value="voll" checked>bleibt voll</label><label><input type="radio" name="bart" value="kurz">gestutzt</label><label><input type="radio" name="bart" value="glatt">glatt rasiert</label></div></fieldset>
+                <div class="zettel" aria-live="polite">
+                    <ul id="posten"></ul>
+                    <p class="leer" id="leer">Wählen Sie zuerst einen Schnitt, dann den Bart.</p>
+                    <p class="summe"><span id="dauer">0 Min im Stuhl</span><strong id="summe">0 €</strong></p>
+                    <a class="knopf" href="#termin">Dafür einen Termin anfragen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="preise" id="preise">
+        <div class="rahmen">
+            <div><h2>Die ganze Preisliste</h2><p>Beispielpreise in Euro. Bezahlt wird am Ende am Tresen, bar oder mit Karte.</p></div>
+            <div class="liste"><div class="gruppe"><h3>Schnitte</h3><dl><div><dt>Buzzcut</dt><dd class="min">15 Min</dd><dd class="euro">16 €</dd><dd class="was">Eine Länge mit der Maschine rundum, zwischen 3 und 12 mm.</dd></div><div><dt>Low Fade</dt><dd class="min">30 Min</dd><dd class="euro">27 €</dd><dd class="was">Der Übergang beginnt knapp über dem Ohr, oben bleibt Länge zum Stylen.</dd></div><div><dt>Skin Fade</dt><dd class="min">40 Min</dd><dd class="euro">32 €</dd><dd class="was">An den Seiten bis auf die Haut, nach oben stufenlos verblendet.</dd></div><div><dt>French Crop mit Fade</dt><dd class="min">40 Min</dd><dd class="euro">34 €</dd><dd class="was">Seiten im Fade, oben strukturiert und nach vorn in den Pony geschnitten.</dd></div><div><dt>Haarschnitt mit Schere</dt><dd class="min">30 Min</dd><dd class="euro">29 €</dd><dd class="was">Für längeres Haar, mit Beratung vor dem Spiegel.</dd></div><div><dt>Fade auffrischen</dt><dd class="min">15 Min</dd><dd class="euro">12 €</dd><dd class="was">Zwischen zwei Terminen: Übergang, Nacken und Konturen.</dd></div></dl></div><div class="gruppe"><h3>Bart</h3><dl><div><dt>Bart trimmen und Konturen</dt><dd class="min">20 Min</dd><dd class="euro">16 €</dd><dd class="was">Länge mit der Maschine, Wangen und Hals mit dem Messer.</dd></div><div><dt>Nassrasur mit dem Messer</dt><dd class="min">30 Min</dd><dd class="euro">26 €</dd><dd class="was">Heiße Kompresse, Schaum mit dem Pinsel, Rasur, kalte Kompresse.</dd></div><div><dt>Waschen mit Kopfmassage</dt><dd class="min">10 Min</dd><dd class="euro">6 €</dd><dd class="was">Am Becken, Kopf nach hinten, Handtuch um die Schultern.</dd></div></dl></div><div class="gruppe"><h3>Kinder</h3><dl><div><dt>Kinderschnitt bis 12 Jahre</dt><dd class="min">20 Min</dd><dd class="euro">16 €</dd><dd class="was">Mit Sitzerhöhung, damit der Blick in den Spiegel reicht.</dd></div><div><dt>Der erste Haarschnitt</dt><dd class="min">15 Min</dd><dd class="euro">12 €</dd><dd class="was">Ohne Eile und mit Pausen, die erste Locke bekommen Sie mit.</dd></div></dl></div><div class="gruppe"><h3>Dazu</h3><dl><div><dt>Augenbrauen in Form</dt><dd class="min">5 Min</dd><dd class="euro">5 €</dd><dd class="was">Mit Schere und Pinzette, auf Wunsch mit dem Messer.</dd></div><div><dt>Heiße Kompresse</dt><dd class="min">5 Min</dd><dd class="euro">4 €</dd><dd class="was">Fünf Minuten liegen, das Handtuch duftet nach Eukalyptus.</dd></div></dl></div></div>
+        </div>
+    </section>
+    <section class="laden rahmen" id="laden">
+        <img src="bilder/salon.webp" srcset="bilder/salon-klein.webp 900w, bilder/salon.webp 1800w" sizes="(max-width:1000px) 100vw, 58vw" alt="Zwei grüne Friseurstühle vor runden Messingspiegeln, durchs Schaufenster sieht man Fachwerkhäuser" width="1800" height="1011" loading="lazy">
+        <div>
+            <h2>Zwei Stühle und ein Schaufenster zur Altstadt</h2>
+            <p>Wer ohne Termin kommt, wartet selten länger als einen Haarschnitt. Die Bank steht am Fenster, Kaffee gibt es aufs Haus.</p>
+            <table><caption class="sprung">Öffnungszeiten</caption><tbody><tr class="zu"><th scope="row">Montag</th><td>Ruhetag</td></tr><tr><th scope="row">Dienstag bis Freitag</th><td>9 bis 19 Uhr</td></tr><tr><th scope="row">Donnerstag</th><td>bis 20 Uhr</td></tr><tr><th scope="row">Samstag</th><td>8 bis 14 Uhr</td></tr></tbody></table>
+            <address class="adresse">Messingstube<br>Mustergasse 4, 86150 Augsburg<br>Telefon 0821 / 000 00 00</address>
+        </div>
+    </section>
+    <section class="termin rahmen" id="termin">
+        <img src="bilder/schnitt.webp" srcset="bilder/schnitt-klein.webp 900w, bilder/schnitt.webp 1800w" sizes="(max-width:1000px) 100vw, 40vw" alt="Ein Barbier führt die Maschine am Hinterkopf entlang, der Übergang über dem Ohr ist schon fertig" width="1800" height="1011" loading="lazy">
+        <div>
+            <h2>Sagen Sie uns, wann Sie kommen möchten</h2>
+            <p>Wir rufen zurück und nennen Ihnen die nächste freie Zeit. Am Telefon geht es genauso schnell.</p>
+            <form class="anfrage" id="anfrage-form">
+                <p class="mitnahme breit" id="mitnahme">Gewählt: noch nichts, das klären wir am Telefon.</p>
+                <label>Name<input name="name" autocomplete="name" required></label>
+                <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+                <label>Wunschtag<select name="tag"><option>Dienstag</option><option>Mittwoch</option><option>Donnerstag</option><option>Freitag</option><option>Samstag</option></select></label>
+                <label>Tageszeit<select name="zeit"><option>vormittags</option><option>nachmittags</option><option>nach 17 Uhr</option></select></label>
+                <button class="knopf" type="submit">Termin anfragen</button>
+                <p class="ok" id="anfrage-ok" tabindex="-1" hidden>Das ist eine Musterseite. Es wurde nichts gesendet und nichts gespeichert.</p>
+            </form>
+        </div>
+    </section>
+    <section class="mw rahmen" id="mw">
+        <h2>Die Messingstube gibt es nicht</h2>
+        <p>Diese Seite ist ein Muster von MW Webdesign aus Langweid am Lech. Betrieb, Telefonnummer und Zahlen sind erfunden, alle Fotos sind mit KI erzeugt. Für Ihren Betrieb kommen Ihre Bilder, Ihre Leute und Ihre Preise hinein.</p>
+        <p class="mw-links"><a class="knopf" href="/kostenloser-entwurf/">Entwurf für Ihren Betrieb anfordern</a> <a href="/#projekte">Weitere Musterseiten</a></p>
+    </section>
+</main>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="friseur"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span>Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span></p>
+    <a href="#mw">So eine Seite für Ihren Betrieb</a>
+</aside>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Garten- und Landschaftsbau | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website eines Garten- und Landschaftsbaus aussehen, mit einem Gartenjahr in zwölf Fotos von Januar bis Dezember. Betrieb und Angaben sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <!-- Musterseite von MW Webdesign. Zwölfmond und alle Angaben sind erfunden. Alle Fotos sind mit KI erzeugt. -->
+    <meta name="theme-color" content="#ebe6db">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="bilder/jahr-06.webp" imagesrcset="bilder/jahr-06-1000.webp 1000w, bilder/jahr-06.webp 2000w" imagesizes="100vw" fetchpriority="high">
+    <link rel="stylesheet" href="zwoelfmond.css?v=20261215a">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="weich"></script>
+    <script src="../fotoserie.js?v=20261215a" defer></script>
+    <script src="zwoelfmond.js?v=20261215a" defer></script>
+</head>
+<body>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span class="nur-breit">Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span><span class="nur-schmal">Erfunden, KI-Bilder.</span></p>
+    <a href="/#kontakt">So eine Seite für Ihren Betrieb</a>
+</aside>
+
+<div class="mw-vermerk" data-seite="garten-landschaftsbau"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<header class="kopf">
+    <a class="marke" href="#anfang" aria-label="Zwölfmond, zum Seitenanfang">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 3a17 17 0 0 1 0 34" fill="currentColor"/></svg>
+        <span>Zwölfmond</span>
+    </a>
+    <p class="kopf-zeile">Garten- und Landschaftsbau in Augsburg</p>
+    <nav class="menue" aria-label="Abschnitte">
+        <a href="#jahr">Das Gartenjahr</a>
+        <a href="#preise">Preise</a>
+        <a href="#hof">Anfahrt</a>
+        <a href="#anfrage">Anfrage</a>
+    </nav>
+    <a class="telefon" href="#anfrage" data-demo>0821 / 000 00 00</a>
+</header>
+
+<main id="anfang">
+
+    <section class="auftakt" aria-labelledby="titel">
+        <img class="auftakt-bild" src="bilder/jahr-06.webp" srcset="bilder/jahr-06-1000.webp 1000w, bilder/jahr-06.webp 2000w" sizes="100vw" width="2000" height="1131" fetchpriority="high" alt="Fertiger Garten im Juni mit Terrasse, Teich, Hochbeet, Trockenmauer und blühenden Stauden">
+        <div class="innen auftakt-raster">
+            <h1 id="titel">Wir arbeiten in jedem der zwölf Monate in Ihrem Garten</h1>
+            <div class="auftakt-text">
+                <p class="gross">Zwölfmond plant, baut und pflegt Gärten in Augsburg und im Umland. Unten sehen Sie ein Jahr an einem Beispielgarten in Göggingen: im Januar eine Brache hinter einem Neubau, im Dezember ein fertiger Garten im ersten Winter.</p>
+                <p>Zu jedem Monat steht da, was Sie selbst im Garten tun können und was wir in dieser Zeit für unsere Kunden erledigen. Scrollen Sie durch das Jahr oder wählen Sie einen Monat.</p>
+                <p class="knoepfe">
+                    <a class="knopf" href="#jahr">Zum Gartenjahr</a>
+                    <a class="knopf knopf-linie" href="#anfrage">Garten anfragen</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Das Gartenjahr: Die Bühne bleibt stehen, das Monatsband läuft darunter von rechts nach links durch. -->
+    <section class="jahr" id="jahr" aria-labelledby="jahr-titel">
+        <div class="jahr-feld" id="jahr-feld">
+            <div class="jahr-kopf">
+                <h2 id="jahr-titel">Das Gartenjahr</h2>
+                <ol class="monate" id="monate" aria-label="Monat wählen">
+                    <li><button type="button" data-monat="0" aria-label="Januar">Jan</button></li>
+                    <li><button type="button" data-monat="1" aria-label="Februar">Feb</button></li>
+                    <li><button type="button" data-monat="2" aria-label="März">Mär</button></li>
+                    <li><button type="button" data-monat="3" aria-label="April">Apr</button></li>
+                    <li><button type="button" data-monat="4" aria-label="Mai">Mai</button></li>
+                    <li><button type="button" data-monat="5" aria-label="Juni">Jun</button></li>
+                    <li><button type="button" data-monat="6" aria-label="Juli">Jul</button></li>
+                    <li><button type="button" data-monat="7" aria-label="August">Aug</button></li>
+                    <li><button type="button" data-monat="8" aria-label="September">Sep</button></li>
+                    <li><button type="button" data-monat="9" aria-label="Oktober">Okt</button></li>
+                    <li><button type="button" data-monat="10" aria-label="November">Nov</button></li>
+                    <li><button type="button" data-monat="11" aria-label="Dezember">Dez</button></li>
+                </ol>
+            </div>
+
+            <div class="buehne" id="buehne">
+                <canvas id="garten" aria-label="Beispielgarten, immer von derselben Stelle fotografiert, ändert sich mit dem gewählten Monat" role="img"></canvas>
+                <img class="ersatz" src="bilder/jahr-06.webp" width="2000" height="1131" loading="lazy" alt="Der Beispielgarten im Juni, fertig bepflanzt">
+                <div class="schilder" id="schilder" aria-hidden="true"></div>
+            </div>
+
+            <div class="band" id="band">
+                <div class="band-spur" id="band-spur">
+                    <article class="blatt" id="monat-1" data-schild="Aufmaß 18 × 12 m|0.5,0.42">
+                        <h3>Januar</h3>
+                        <p class="jahreszeit">Winterruhe, Zeit zum Planen</p>
+                        <dl>
+                            <div><dt>Im Garten</dt><dd>Obstbäume an frostfreien Tagen schneiden. Schnee von Hecken und Buchs abschütteln, bevor Äste brechen.</dd></div>
+                            <div><dt>Bei uns</dt><dd>Aufmaß und Entwurf. Wer im Frühjahr bauen will, plant jetzt, die Termine ab März sind schnell vergeben.</dd></div>
+                        </dl>
+                        <p class="beispiel">Beispiel: Gartenplanung mit Aufmaß ab 480 €</p>
+                    </article>
+                    <article class="blatt" id="monat-2" data-schild="Wurzelstock fräsen|0.72,0.48">
+                        <h3>Februar</h3>
+                        <p class="jahreszeit">Letzte Wochen für den großen Schnitt</p>
+                        <dl>
+                            <div><dt>Im Garten</dt><dd>Hecken kräftig zurückschneiden. Vom 1. März bis 30. September sind radikale Schnitte nach § 39 Bundesnaturschutzgesetz verboten.</dd></div>
+                            <div><dt>Bei uns</dt><dd>Roden, Wurzelstöcke fräsen, Bauzaun stellen. Auf der Brache bleibt nur, was im Entwurf steht.</dd></div>
+                        </dl>
+                        <p class="beispiel">Beispiel: Wurzelstock fräsen ab 90 € je Stück</p>
+                    </article>
+                    <article class="blatt" id="monat-3" data-schild="Bauzaun|0.2,0.3;Grube für den Teich|0.72,0.6">
+                        <h3>März</h3>
+                        <p class="jahreszeit">Der Boden taut, die Baustelle beginnt</p>
+                        <dl>
+                            <div><dt>Im Garten</dt><dd>Nassen Boden nicht betreten, sonst verdichtet er. Beete erst bearbeiten, wenn die Erde krümelt.</dd></div>
+                            <div><dt>Bei uns</dt><dd>Schnurgerüst setzen, Wege, Terrasse und Teich ausheben. Der Aushub bleibt für Hang und Beete auf dem Grundstück.</dd></div>
+                        </dl>
+                        <p class="beispiel">Beispiel: Minibagger mit Fahrer ab 95 € je Stunde</p>
+                    </article>
+                    <article class="blatt" id="monat-4" data-schild="Platten aus Muschelkalk|0.37,0.64;Trockenmauer|0.66,0.36">
+                        <h3>April</h3>
+                        <p class="jahreszeit">Steine, Schotter, erste Bäume</p>
+                        <dl>
+                            <div><dt>Im Garten</dt><dd>Stauden teilen, Rasen vertikutieren. Gehölze ohne Erdballen bis Mitte April pflanzen.</dd></div>
+                            <div><dt>Bei uns</dt><dd>Schotter verdichten, Platten verlegen, Trockenmauer setzen. Die Leitungen der Bewässerung liegen, bevor der Rasen kommt.</dd></div>
+                        </dl>
+                        <p class="beispiel">Beispiel: Terrasse aus Muschelkalk ab 165 € je m², verlegt</p>
+                    </article>
+                    <article class="blatt" id="monat-5" data-schild="Teich, 80 cm tief|0.7,0.64;Hochbeet aus Lärche|0.84,0.43">
+                        <h3>Mai</h3>
+                        <p class="jahreszeit">Nach den Eisheiligen wird gepflanzt</p>
+                        <dl>
+                            <div><dt>Im Garten</dt><dd>Frostempfindliches erst nach Mitte Mai setzen. Hochbeet bepflanzen, Tomaten an Stäbe binden.</dd></div>
+                            <div><dt>Bei uns</dt><dd>Teich mit Folie und Ufersteinen, Rollrasen, Stauden, Hecke. Der Bauzaun geht, der Tisch kommt.</dd></div>
+                        </dl>
+                        <p class="beispiel">Beispiel: Rollrasen ab 14 € je m², verlegt</p>
+                    </article>
+                    <article class="blatt" id="monat-6" data-schild="Abnahme mit Ihnen|0.24,0.62">
+                        <h3>Juni</h3>
+                        <p class="jahreszeit">Alles blüht, der Garten ist übergeben</p>
+                        <dl>
+                            <div><dt>Im Garten</dt><dd>Rasen einmal pro Woche mähen, morgens gießen. Ende Juni ist die richtige Zeit für den Formschnitt der Hecke.</dd></div>
+                            <div><dt>Bei uns</dt><dd>Abnahme mit Ihnen, Einweisung in die Bewässerung, ein Pflegeplan für die ersten zwei Jahre.</dd></div>
+                        </dl>
+                        <p class="beispiel">Beispiel: Heckenschnitt ab 6 € je laufendem Meter</p>
+                    </article>
+                    <article class="blatt" id="monat-7" data-schild="Tomaten reif|0.88,0.42">
+                        <h3>Juli</h3>
+                        <p class="jahreszeit">Hitze und Ernte</p>
+                        <dl>
+                            <div><dt>Im Garten</dt><dd>Selten und dafür gründlich gießen, damit die Wurzeln tief gehen. Im Teich Fadenalgen abfischen.</dd></div>
+                            <div><dt>Bei uns</dt><dd>Gießdienst während Ihres Urlaubs, Kontrolle der Regner, Rasen bei Trockenheit höher schneiden.</dd></div>
+                        </dl>
+                        <p class="beispiel">Beispiel: Gießdienst ab 25 € je Besuch</p>
+                    </article>
+                    <article class="blatt" id="monat-8" data-schild="Rasen hoch lassen|0.5,0.45">
+                        <h3>August</h3>
+                        <p class="jahreszeit">Spätsommer, das Jahr dreht sich</p>
+                        <dl>
+                            <div><dt>Im Garten</dt><dd>Blumenzwiebeln für das Frühjahr bestellen, Erdbeeren pflanzen, Verblühtes an Stauden abschneiden.</dd></div>
+                            <div><dt>Bei uns</dt><dd>Besichtigungen für die Herbstpflanzung. Bäume und Hecken setzen wir am liebsten ab Oktober.</dd></div>
+                        </dl>
+                        <p class="beispiel">Beispiel: Vor-Ort-Termin mit Pflanzvorschlag ab 90 €</p>
+                    </article>
+                    <article class="blatt" id="monat-9" data-schild="Nachsaat|0.46,0.5">
+                        <h3>September</h3>
+                        <p class="jahreszeit">Die beste Zeit für Rasen</p>
+                        <dl>
+                            <div><dt>Im Garten</dt><dd>Kahle Stellen im Rasen nachsäen: Der Boden ist warm, der Tau hält die Saat feucht. Stauden jetzt pflanzen.</dd></div>
+                            <div><dt>Bei uns</dt><dd>Rasensanierung mit Vertikutieren, Nachsaat und Herbstdünger. Danach Ruhe bis zum ersten Schnitt.</dd></div>
+                        </dl>
+                        <p class="beispiel">Beispiel: Rasensanierung ab 3,50 € je m²</p>
+                    </article>
+                    <article class="blatt" id="monat-10" data-schild="Laub auf die Beete|0.2,0.41">
+                        <h3>Oktober</h3>
+                        <p class="jahreszeit">Laub und Pflanzzeit</p>
+                        <dl>
+                            <div><dt>Im Garten</dt><dd>Laub vom Rasen holen und auf die Beete legen. Dort schützt es den Boden, Igel überwintern darin.</dd></div>
+                            <div><dt>Bei uns</dt><dd>Bäume und Hecken pflanzen, solange der Boden offen ist. Laubabholung auf Wunsch alle zwei Wochen.</dd></div>
+                        </dl>
+                        <p class="beispiel">Beispiel: Baum pflanzen mit Pfahl ab 180 €, ohne Pflanze</p>
+                    </article>
+                    <article class="blatt" id="monat-11" data-schild="Kübel ins Winterquartier|0.1,0.6">
+                        <h3>November</h3>
+                        <p class="jahreszeit">Winterfest machen</p>
+                        <dl>
+                            <div><dt>Im Garten</dt><dd>Außenhähne abdrehen und entleeren, Teichpumpe herausnehmen, Kübelpflanzen ins Winterquartier.</dd></div>
+                            <div><dt>Bei uns</dt><dd>Bewässerung mit Druckluft ausblasen, damit keine Leitung platzt. Letzte Laubrunde.</dd></div>
+                        </dl>
+                        <p class="beispiel">Beispiel: Bewässerung ausblasen ab 120 €</p>
+                    </article>
+                    <article class="blatt" id="monat-12" data-schild="Weg geräumt|0.36,0.46">
+                        <h3>Dezember</h3>
+                        <p class="jahreszeit">Der erste Winter im neuen Garten</p>
+                        <dl>
+                            <div><dt>Im Garten</dt><dd>Vögel füttern, Werkzeug reinigen und ölen. Samenstände der Stauden stehen lassen, im Raureif sehen sie gut aus.</dd></div>
+                            <div><dt>Bei uns</dt><dd>Winterdienst für Hausverwaltungen und Gewerbe. Daneben Gespräche für die Gärten im neuen Jahr.</dd></div>
+                        </dl>
+                        <p class="beispiel">Beispiel: Winterdienst ab 45 € je Einsatz</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="preise" id="preise" aria-labelledby="preise-titel">
+        <div class="innen preise-raster">
+            <div class="preise-kopf">
+                <h2 id="preise-titel">Preise, als Beispiel gerechnet</h2>
+                <p>Jeder Garten ist anders, deshalb rechnen wir nach Aufmaß. Damit Sie eine Größenordnung haben, stehen hier Beispielpreise aus dem Raum Augsburg, inklusive Mehrwertsteuer. Die Zahlen sind für diese Musterseite erfunden.</p>
+            </div>
+            <ul class="preisliste">
+                <li><span class="p-was">Gartenplanung mit Aufmaß und Entwurf</span><span class="p-wann">Januar bis März</span><span class="p-preis">ab 480 €</span></li>
+                <li><span class="p-was">Terrasse aus Muschelkalk, 60 × 60 cm, mit Unterbau</span><span class="p-wann">April bis Oktober</span><span class="p-preis">ab 165 € je m²</span></li>
+                <li><span class="p-was">Gartenweg in Betonpflaster</span><span class="p-wann">April bis Oktober</span><span class="p-preis">ab 95 € je m²</span></li>
+                <li><span class="p-was">Trockenmauer aus Kalkstein, bis 60 cm hoch</span><span class="p-wann">März bis November</span><span class="p-preis">ab 390 € je lfd. m</span></li>
+                <li><span class="p-was">Teich mit Folie, Ufersteinen und Bepflanzung</span><span class="p-wann">Mai bis September</span><span class="p-preis">ab 4.800 €</span></li>
+                <li><span class="p-was">Rollrasen mit Bodenvorbereitung</span><span class="p-wann">April bis Oktober</span><span class="p-preis">ab 14 € je m²</span></li>
+                <li><span class="p-was">Hecke pflanzen, Hainbuche 125 cm</span><span class="p-wann">Oktober bis April</span><span class="p-preis">ab 38 € je lfd. m</span></li>
+                <li><span class="p-was">Tropfbewässerung mit Steuerung</span><span class="p-wann">April bis Juni</span><span class="p-preis">ab 1.900 €</span></li>
+            </ul>
+        </div>
+
+        <div class="innen pflege">
+            <div class="pflege-text">
+                <h3>Pflege im Jahresvertrag</h3>
+                <p>Acht Besuche im Jahr, jeweils dann, wenn der Garten sie braucht. Für einen Garten mit rund 300 m² rechnen wir ab 1.150 € im Jahr. Die markierten Monate zeigen, wann wir kommen.</p>
+            </div>
+            <ol class="besuche" aria-label="Besuche im Jahresvertrag">
+                <li><span>Jan</span></li>
+                <li><span>Feb</span></li>
+                <li class="besuch"><span>Mär</span><small>Schnitt</small></li>
+                <li class="besuch"><span>Apr</span><small>Vertikutieren</small></li>
+                <li class="besuch"><span>Mai</span><small>Pflanzen, Dünger</small></li>
+                <li class="besuch"><span>Jun</span><small>Hecke</small></li>
+                <li class="besuch"><span>Jul</span><small>Kontrolle</small></li>
+                <li><span>Aug</span></li>
+                <li class="besuch"><span>Sep</span><small>Rasen</small></li>
+                <li class="besuch"><span>Okt</span><small>Laub</small></li>
+                <li class="besuch"><span>Nov</span><small>Winterfest</small></li>
+                <li><span>Dez</span></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="gaerten" aria-labelledby="gaerten-titel">
+        <div class="innen gaerten-raster">
+            <figure class="foto">
+                <img src="bilder/mauer.webp" srcset="bilder/mauer-klein.webp 900w, bilder/mauer.webp 1800w" sizes="(max-width: 900px) 100vw, 56vw" width="1800" height="1011" loading="lazy" alt="Gärtner setzt Natursteine zu einer Trockenmauer am Hang">
+            </figure>
+            <div>
+                <h2 id="gaerten-titel">Trockenmauern setzen wir von Hand</h2>
+                <p>Eine solche Mauer hält ohne Mörtel, lässt Wasser durch und steht bei guter Pflege viele Jahrzehnte. In den Fugen wachsen später Polsterstauden, dazwischen wohnen Eidechsen. Die Steine holen wir aus einem Bruch im Altmühltal.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="hof" id="hof" aria-labelledby="hof-titel">
+        <div class="innen hof-raster">
+            <h2 id="hof-titel">Hof, Zeiten und Einsatzgebiet</h2>
+            <div>
+                <h3>Hof und Büro</h3>
+                <p>Zwölfmond Garten- und Landschaftsbau<br>Am Kalkgraben 12 (Adresse erfunden)<br>86199 Augsburg-Göggingen</p>
+                <p>Auf dem Hof gibt es Parkplätze. Pflanzen und Steine sehen Sie sich nach Absprache bei uns an.</p>
+            </div>
+            <div>
+                <h3>Erreichbar</h3>
+                <table class="zeiten">
+                    <caption>Bürozeiten, als Beispiel</caption>
+                    <tbody>
+                        <tr><th scope="row">Montag bis Donnerstag</th><td>7:30 bis 16:30 Uhr</td></tr>
+                        <tr><th scope="row">Freitag</th><td>7:30 bis 12:00 Uhr</td></tr>
+                        <tr><th scope="row">Telefon</th><td>0821 / 000 00 00</td></tr>
+                    </tbody>
+                </table>
+                <p>Von Dezember bis Februar fahren wir Winterdienst. Dann sind wir morgens ab 4 Uhr unterwegs und rufen tagsüber zurück.</p>
+            </div>
+            <div>
+                <h3>Wohin wir fahren</h3>
+                <p>Augsburg und rund 25 Kilometer darum: Stadtbergen, Neusäß, Gersthofen, Friedberg, Königsbrunn, Bobingen und die Orte dazwischen.</p>
+                <p><button type="button" class="knopf knopf-linie" id="rueckruf">Rückruf anfordern</button></p>
+                <p class="meldung" id="rueckruf-ok" role="status" hidden>Das ist eine Musterseite: Es wurde nichts gesendet.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="anfrage" id="anfrage" aria-labelledby="anfrage-titel">
+        <div class="innen anfrage-raster">
+            <div class="anfrage-text">
+                <h2 id="anfrage-titel">In welchem Monat sollen wir anfangen?</h2>
+                <p>Schreiben Sie kurz, was Sie vorhaben und wann es fertig sein soll. Wir melden uns innerhalb von zwei Werktagen und machen einen Termin für das Aufmaß aus.</p>
+                <p>Den Wunschmonat übernehmen wir aus dem Gartenjahr oben, Sie können ihn hier ändern.</p>
+            </div>
+            <form class="formular" id="formular" action="#anfrage" method="post" novalidate>
+                <div class="feld">
+                    <label for="f-name">Name</label>
+                    <input id="f-name" name="name" type="text" autocomplete="name">
+                </div>
+                <div class="feld">
+                    <label for="f-kontakt">Telefon oder E-Mail</label>
+                    <input id="f-kontakt" name="kontakt" type="text" autocomplete="email">
+                </div>
+                <div class="feld">
+                    <label for="f-vorhaben">Was haben Sie vor?</label>
+                    <select id="f-vorhaben" name="vorhaben">
+                        <option>Garten neu anlegen</option>
+                        <option>Terrasse oder Weg</option>
+                        <option>Teich</option>
+                        <option>Pflege im Jahresvertrag</option>
+                        <option>Baum- und Heckenschnitt</option>
+                        <option>Winterdienst</option>
+                    </select>
+                </div>
+                <div class="feld">
+                    <label for="f-monat">Wunschmonat</label>
+                    <select id="f-monat" name="monat">
+                        <option>Januar</option><option>Februar</option><option>März</option><option>April</option>
+                        <option>Mai</option><option>Juni</option><option>Juli</option><option>August</option>
+                        <option>September</option><option>Oktober</option><option>November</option><option>Dezember</option>
+                    </select>
+                </div>
+                <div class="feld feld-breit">
+                    <label for="f-text">Ein paar Sätze zum Garten</label>
+                    <textarea id="f-text" name="text" rows="4"></textarea>
+                </div>
+                <div class="feld-breit">
+                    <button type="submit" class="knopf">Anfrage senden</button>
+                    <p class="meldung" id="formular-ok" role="status" hidden>Das ist eine Musterseite: Es wurde nichts gesendet.</p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="schluss" aria-labelledby="schluss-titel">
+        <div class="innen schluss-raster">
+            <h2 id="schluss-titel">Zwölfmond gibt es nicht</h2>
+            <div>
+                <p>Diese Seite ist ein Muster von MW Webdesign aus Langweid am Lech. Betrieb, Adresse, Telefonnummer, Preise und Zeiten sind erfunden, alle Fotos sind mit KI erzeugt.</p>
+                <p class="knoepfe">
+                    <a class="knopf knopf-hell" href="/kostenloser-entwurf/">So eine Seite für Ihren Betrieb</a>
+                    <a class="knopf knopf-rand" href="/#projekte">Weitere Projekte ansehen</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="fuss">
+    <p>Musterseite von <a href="/">MW Webdesign</a>, Webdesign aus Langweid bei Augsburg.</p>
+</footer>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="garten-landschaftsbau"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+
+</body>
+</html>

@@ -1,0 +1,260 @@
+/* Eisenhof, Musterseite von MW Webdesign. Beton hell, Schwarz, ein Signalorange. */
+@font-face{font-family:"Archivo";src:url(archivo-variable-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+    --beton:#d8d7d2;--beton2:#c9c8c2;--hell:#e8e7e2;--blatt:#f1f0eb;--schwarz:#111210;--kohle:#20211e;--grau:#50504a;--signal:#ff5a00;
+    --linie:rgba(17,18,16,.22);--hell-linie:rgba(232,231,226,.28);
+    --kopf-h:3.5rem;--band:clamp(120px,16svh,150px);--leiste-h:4rem;--hinweis-h:4.25rem;
+    --rand:clamp(1rem,4vw,3.5rem);--weich:cubic-bezier(.2,.7,.2,1);--eng:62%;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--kopf-h) + var(--band) + var(--leiste-h) + .5rem);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--beton);color:var(--schwarz);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.5;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0 0 1rem}
+h1,h2,h3{margin:0;font-stretch:var(--eng);font-weight:900;line-height:.86;text-transform:uppercase;letter-spacing:.005em;text-shadow:0 .028em 0 rgba(255,255,255,.5)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--schwarz);outline-offset:3px}
+.kopf :focus-visible,.leiste :focus-visible,.cooldown :focus-visible,.muster-hinweis :focus-visible{outline-color:var(--signal)}
+.innen{max-width:86rem;margin:0 auto;padding:0 var(--rand)}
+.nur-schmal{display:none}
+.klein{font-size:.9rem;color:var(--grau)}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:40;height:var(--kopf-h);display:flex;align-items:center;gap:2rem;padding:0 var(--rand);background:var(--schwarz);color:var(--hell)}
+.marke{display:flex;align-items:center;gap:.6rem;margin-right:auto;text-decoration:none;font-stretch:var(--eng);font-weight:900;font-size:1.7rem;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.marke svg{width:2.2rem;height:1.1rem;color:var(--signal)}
+.menue{display:flex;gap:1.6rem;font-size:.95rem}
+.menue a{text-decoration:none;padding:.35rem 0;border-bottom:3px solid transparent}
+.menue a:hover{border-color:var(--hell)}
+.menue a[aria-current]{border-color:var(--signal)}
+.ruf{display:inline-flex;align-items:center;height:2.75rem;padding:0 .9rem;background:var(--signal);color:var(--schwarz);text-decoration:none;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ruf:hover{background:var(--hell)}
+
+/* Knöpfe */
+.knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;margin:0}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.4rem;background:var(--schwarz);color:var(--hell);border:3px solid var(--schwarz);font-weight:700;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.knopf:hover{background:var(--signal);border-color:var(--signal);color:var(--schwarz)}
+.knopf-linie{background:transparent;color:var(--schwarz)}
+.knopf-linie:hover{background:var(--schwarz);border-color:var(--schwarz);color:var(--hell)}
+.knopf-signal{background:var(--signal);border-color:var(--signal);color:var(--schwarz)}
+.knopf-signal:hover{background:var(--hell);border-color:var(--hell)}
+
+/* Bühne: Auftakt, Hantel, Ladeleiste. Bleibt als schmales Band oben stehen. */
+.buehne{position:relative;z-index:20;display:grid;grid-template-rows:auto minmax(var(--band),1fr) auto;min-height:calc(100vh - var(--kopf-h) - var(--hinweis-h));min-height:calc(100svh - var(--kopf-h) - var(--hinweis-h));background:var(--hell)}
+.js .buehne{position:sticky;top:0}
+.auftakt{display:grid;grid-template-columns:auto minmax(17rem,27rem);justify-content:space-between;align-items:end;gap:1.5rem 3rem;padding:clamp(1.5rem,3.5vh,2.75rem) var(--rand) 1rem}
+h1{font-size:clamp(4.2rem,9.3vw,9.6rem);line-height:.8;margin-bottom:-.04em;white-space:nowrap}
+.betrieb{font-size:.95rem;font-weight:700;margin-bottom:.6rem}
+.vorspann{font-size:1.1rem;margin-bottom:1.1rem}
+.flaeche{position:relative;min-height:var(--band);overflow:hidden}
+.flaeche canvas{position:absolute;inset:0;width:100%;height:100%}
+.ersatz{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.schild{position:absolute;left:0;top:0;margin:0;padding:.15rem .5rem;font-size:.8rem;font-weight:700;white-space:nowrap;background:var(--schwarz);color:var(--hell);pointer-events:none;opacity:0;will-change:transform,opacity}
+
+.leiste{display:flex;align-items:center;gap:1.25rem;min-height:var(--leiste-h);padding:.5rem var(--rand);background:var(--schwarz);color:var(--hell)}
+.zaehlwerk{display:flex;align-items:flex-end;gap:3px;font-stretch:var(--eng);font-weight:900;font-size:clamp(2.2rem,3.4vw,3rem);line-height:1;font-variant-numeric:tabular-nums lining-nums}
+.rolle{display:block;height:1em;overflow:hidden;padding:0 .09em;background:var(--kohle);color:var(--signal)}
+.rolle i{display:block;font-style:normal;transition:transform .55s var(--weich)}
+.einheit-kg{margin-left:.3rem;font-size:.42em;text-transform:uppercase;letter-spacing:.04em;padding-bottom:.12em}
+.aufteilung{margin:0;font-size:.95rem;color:rgba(232,231,226,.8);max-width:16rem}
+.ansage{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lade{margin-left:auto;display:flex;align-items:center;gap:.4rem}
+.lade-wort{margin-right:.5rem;font-size:.85rem;color:rgba(232,231,226,.8)}
+.lade button{min-width:3.4rem;height:3rem;padding:0 .5rem;background:transparent;border:2px solid var(--hell);font-stretch:var(--eng);font-weight:900;font-size:1.5rem;line-height:1;font-variant-numeric:tabular-nums;transition:background .15s,color .15s,border-color .15s}
+.lade button:hover:not(:disabled),.lade button:active:not(:disabled){background:var(--signal);border-color:var(--signal);color:var(--schwarz)}
+.lade button:disabled{opacity:.32;cursor:default}
+.lade .ab{margin-left:.5rem;font-size:1.05rem;text-transform:uppercase;letter-spacing:.04em;padding:0 .8rem;border-color:var(--hell-linie)}
+
+/* Sätze: der Trainingsplan */
+.satz{padding:clamp(2.5rem,6vw,5rem) 0;border-top:3px solid var(--schwarz)}
+.satz-kopf{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(15rem,25rem);align-items:end;gap:1rem 1.5rem;margin-bottom:clamp(1.75rem,4vw,3rem)}
+.satz-kopf h2{font-size:clamp(2.9rem,7.2vw,6.6rem)}
+.satz-kopf p{margin:0;color:var(--grau)}
+.haken{position:relative;width:2.5rem;height:2.5rem;margin-bottom:.35rem;border:3px solid var(--schwarz);transition:background .3s}
+.haken::after{content:"";position:absolute;left:.72rem;top:.2rem;width:.7rem;height:1.3rem;border:solid var(--schwarz);border-width:0 .28rem .28rem 0;transform:rotate(40deg) scale(0);transition:transform .3s var(--weich)}
+.erledigt .haken{background:var(--signal)}
+.erledigt .haken::after{transform:rotate(40deg) scale(1)}
+dl{margin:0}
+dd{margin:0}
+
+/* Aufwärmen */
+.warm{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.gross{font-size:clamp(1.3rem,2.1vw,1.7rem);line-height:1.3;font-weight:500}
+.daten{margin-top:1.75rem}
+.daten div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-top:1px solid var(--linie)}
+.daten div:last-child{border-bottom:1px solid var(--linie)}
+.daten dt{color:var(--grau)}
+.daten dd{font-weight:700;text-align:right}
+.zeiten{background:var(--schwarz);color:var(--hell);padding:clamp(1.25rem,2.5vw,2rem)}
+.zeiten h3{font-size:1.6rem;margin-bottom:.75rem;text-shadow:none}
+.zeiten div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.55rem 0;border-top:1px solid var(--hell-linie)}
+.zeiten dd{font-stretch:var(--eng);font-weight:900;font-size:clamp(2.4rem,4vw,3.4rem);line-height:.9;color:var(--signal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.zeiten dd::after{content:" Uhr";font-size:.38em;color:var(--hell);letter-spacing:.03em}
+.zeiten .klein{margin:.9rem 0 0;color:rgba(232,231,226,.75)}
+.kurs-bild{display:block;margin-bottom:1.5rem}
+.warm-bild{grid-column:1/-1;width:100%;height:clamp(11rem,26vw,21rem);object-fit:cover;object-position:50% 62%}
+
+/* Satz 1: Wochenraster */
+.tagwahl{display:none}
+.woche{display:grid;grid-template-columns:4.25rem repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(6,minmax(5.4rem,auto));border-bottom:3px solid var(--schwarz)}
+.zeile{grid-column:1/-1;margin:0;padding:.55rem 0;border-top:1px solid var(--linie);font-stretch:var(--eng);font-weight:800;font-size:1.3rem;line-height:1;font-variant-numeric:tabular-nums}
+.z1{grid-row:2}.z2{grid-row:3}.z3{grid-row:4}.z4{grid-row:5}.z5{grid-row:6}.z6{grid-row:7}
+.t1{grid-column:2}.t2{grid-column:3}.t3{grid-column:4}.t4{grid-column:5}.t5{grid-column:6}.t6{grid-column:7}.t7{grid-column:8}
+.tag{grid-row:1/8;display:grid;grid-template-rows:subgrid;border-left:1px solid var(--linie)}
+.tag h3{grid-row:1;padding:.7rem .6rem .6rem;font-size:clamp(1.15rem,1.7vw,1.5rem);border-top:3px solid var(--schwarz)}
+.tag ul{display:contents}
+.tag li{list-style:none;margin:.35rem .35rem .35rem 0;padding:.5rem .6rem;background:var(--blatt);border-left:5px solid var(--schwarz);min-width:0}
+.tag li time{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tag li b{display:block;font-stretch:var(--eng);font-weight:800;font-size:1.2rem;line-height:1.02;text-transform:uppercase;overflow-wrap:anywhere}
+.tag li span{display:block;margin-top:.25rem;font-size:.85rem;color:var(--grau)}
+.tag.heute{background:rgba(255,90,0,.13)}
+.tag.heute h3{box-shadow:inset 0 .4rem 0 var(--signal)}
+.tag.heute li{border-left-color:var(--signal)}
+
+/* Satz 2: Trainer und erster Plan */
+.betreuung{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,4vw,4rem);align-items:stretch}
+.trainer{list-style:none;margin:0;padding:0}
+.trainer li{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr) auto;gap:.5rem 1.5rem;align-items:baseline;padding:1.2rem 0;border-top:2px solid var(--schwarz)}
+.trainer li:last-child{border-bottom:2px solid var(--schwarz)}
+.trainer h3{font-size:clamp(2.2rem,3.6vw,3.2rem)}
+.trainer p{margin:0}
+.wann{font-stretch:var(--eng);font-weight:800;font-size:1.2rem;text-transform:uppercase;white-space:nowrap}
+.betreuung-bild{width:100%;height:100%;min-height:14rem;object-fit:cover;object-position:70% 50%}
+.plan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;margin-top:clamp(2rem,5vw,4rem)}
+.plan h3{font-size:clamp(2rem,3.4vw,3rem);margin-bottom:1rem}
+.blatt{width:100%;border-collapse:collapse;background:var(--blatt);border:3px solid var(--schwarz);font-variant-numeric:tabular-nums}
+.blatt caption{caption-side:top;text-align:left;padding:0 0 .5rem;font-stretch:var(--eng);font-weight:800;font-size:1.2rem;text-transform:uppercase}
+.blatt th,.blatt td{padding:.55rem .9rem;text-align:left;border-bottom:1px solid var(--linie)}
+.blatt thead th{font-size:.85rem;font-weight:600;color:var(--grau);border-bottom:2px solid var(--schwarz)}
+.blatt tbody th{font-weight:700}
+.blatt td:last-child,.blatt th:last-child{text-align:right;width:1%}
+.blatt button{min-width:6rem;min-height:2.75rem;padding:.2rem .7rem;background:transparent;border:2px solid var(--schwarz);font-stretch:var(--eng);font-weight:900;font-size:1.35rem;line-height:1;white-space:nowrap;transition:background .15s}
+.blatt button:hover,.blatt button[aria-pressed="true"]{background:var(--signal)}
+
+/* Satz 3: Tarife */
+.tarife{display:grid}
+.tarif{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) auto;gap:.5rem 2rem;align-items:center;width:100%;padding:1.3rem 1.5rem;background:transparent;border:0;border-top:3px solid var(--schwarz);text-align:left;transition:background .2s,color .2s,box-shadow .2s}
+.tarif:last-child{border-bottom:3px solid var(--schwarz)}
+.tarif:hover{background:var(--hell)}
+.t-name{font-stretch:var(--eng);font-weight:900;font-size:clamp(2.1rem,4vw,3.4rem);line-height:.9;text-transform:uppercase}
+.t-was{max-width:34rem}
+.t-preis{font-stretch:var(--eng);font-weight:900;font-size:clamp(3rem,6vw,5.2rem);line-height:.85;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t-preis small{display:block;margin-top:.35rem;font-stretch:100%;font-weight:600;font-size:.9rem;letter-spacing:0}
+.tarif[aria-pressed="true"]{background:var(--schwarz);color:var(--hell);box-shadow:inset .7rem 0 0 var(--signal)}
+.tarif[aria-pressed="true"] .t-preis{color:var(--signal)}
+.tarif-satz{margin:1.25rem 0 0;font-weight:700}
+
+/* Cool-down: Probetraining */
+.cooldown{background:var(--schwarz);color:var(--hell);border-top:0;scroll-margin-top:calc(-1 * (var(--band) + var(--leiste-h)))}
+.cooldown h2,.cooldown h3,.mw h2{text-shadow:none}
+.cooldown .satz-kopf p{color:rgba(232,231,226,.8)}
+.cooldown .haken{border-color:var(--hell)}
+.probe-raster{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.formular fieldset{border:0;margin:0 0 1.75rem;padding:0}
+.formular legend{padding:0;margin-bottom:.75rem;font-weight:700;font-size:1.2rem}
+.auswahl{display:flex;flex-wrap:wrap;gap:.5rem}
+.auswahl label{position:relative;cursor:pointer}
+.auswahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.auswahl span{display:inline-flex;align-items:center;min-height:2.9rem;padding:.3rem 1rem;border:2px solid var(--hell-linie);font-weight:600;transition:background .2s,color .2s}
+.auswahl input:checked+span{background:var(--hell);border-color:var(--hell);color:var(--schwarz)}
+.auswahl input:focus-visible+span{outline:3px solid var(--signal);outline-offset:3px}
+.felder{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 1.5rem;margin-bottom:2rem}
+.felder label{display:grid;gap:.35rem;font-weight:600;font-size:.95rem}
+.felder .breit{grid-column:1/-1}
+.felder input,.felder select{font-size:1.1rem;font-weight:400;color:var(--hell);background:var(--kohle);border:0;border-bottom:3px solid var(--hell);border-radius:0;padding:.75rem .75rem;min-width:0;min-height:3rem}
+.form-ok{margin:1.25rem 0 0;padding:1rem 1.25rem;background:var(--hell);color:var(--schwarz);font-weight:600}
+.anfahrt h3{font-size:clamp(2rem,3.4vw,3rem);margin-bottom:1rem}
+.anfahrt address{font-style:normal;font-size:1.2rem;margin-bottom:1rem}
+.anfahrt p{color:rgba(232,231,226,.8)}
+.anfahrt .nummer{font-stretch:var(--eng);font-weight:900;font-size:clamp(2.6rem,4.6vw,4rem);line-height:1;margin:1.5rem 0 .5rem;color:var(--hell);font-variant-numeric:tabular-nums}
+.nummer a{text-decoration:none;border-bottom:.25rem solid var(--signal)}
+
+/* MW */
+.mw{background:var(--beton2);padding:clamp(3.5rem,8vw,6.5rem) 0}
+.mw-raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,6vw,6rem);align-items:start}
+.mw h2{font-size:clamp(2.6rem,5.4vw,5rem)}
+.mw p{max-width:36rem}
+.mw .knoepfe{margin-top:1.5rem;max-width:none}
+.fuss{padding:1.75rem 0 6rem;font-size:.9rem;color:var(--grau);border-top:1px solid var(--linie)}
+.fuss p{margin:0}
+
+/* Muster-Hinweis */
+.muster-hinweis{position:fixed;z-index:60;right:1rem;bottom:.75rem;max-width:calc(100% - 2rem);display:flex;align-items:center;gap:.9rem;padding:.4rem .4rem .4rem 1rem;background:var(--schwarz);color:rgba(232,231,226,.85);border:2px solid var(--hell);font-size:.85rem;box-shadow:0 .5rem 1.4rem rgba(17,18,16,.3)}
+.muster-hinweis p{margin:0}
+.muster-hinweis strong{color:var(--hell);font-weight:700}
+.muster-hinweis a{padding:.45rem .9rem;background:var(--hell);color:var(--schwarz);font-weight:700;text-decoration:none;white-space:nowrap}
+.muster-hinweis.blinkt{animation:blinken 1.2s var(--weich)}
+@keyframes blinken{25%{box-shadow:0 0 0 .5rem rgba(255,90,0,.6)}}
+
+/* Ohne WebGL oder ohne Skript: Foto statt Modell */
+.ohne-bild .flaeche canvas,.ohne-bild .schild,html:not(.js) .flaeche canvas,html:not(.js) .schild{display:none}
+.ohne-bild .ersatz,html:not(.js) .ersatz{display:block}
+
+@media (max-width:1150px){
+    .menue{display:none}
+    .lade-wort{display:none}
+    .trainer li{grid-template-columns:minmax(0,1fr) auto}
+    .trainer li p:not(.wann){grid-column:1/-1;grid-row:2}
+}
+@media (max-width:900px){
+    :root{--kopf-h:3.25rem;--band:clamp(96px,13svh,120px);--leiste-h:3.5rem;--hinweis-h:4.5rem}
+    .nur-breit{display:none}.nur-schmal{display:inline}
+    .auftakt{grid-template-columns:minmax(0,1fr);gap:.9rem;padding-top:1.25rem;padding-bottom:.5rem}
+    h1{font-size:clamp(4rem,21vw,7rem);white-space:normal}
+    .vorspann{font-size:1rem;margin-bottom:.9rem}
+    .betrieb{font-size:1rem;line-height:1.35;margin-bottom:.4rem}
+    .schild{font-size:.72rem}
+    .leiste{gap:.5rem;padding:.35rem .5rem}
+    .zaehlwerk{font-size:2.3rem;gap:2px}
+    .aufteilung{display:none}
+    .lade{gap:.25rem}
+    .lade button{min-width:2.75rem;height:2.75rem;padding:0 .2rem;font-size:1.2rem}
+    .lade .ab{margin-left:.1rem;font-size:.8rem;letter-spacing:.01em;padding:0 .3rem}
+    .einheit-kg{margin-left:.15rem}
+    .satz-kopf{grid-template-columns:auto minmax(0,1fr)}
+    .satz-kopf p{grid-column:1/-1}
+    .haken{width:2.1rem;height:2.1rem;margin-bottom:.15rem}
+    .haken::after{left:.55rem;top:.1rem}
+    .warm,.betreuung,.plan,.probe-raster,.mw-raster{grid-template-columns:minmax(0,1fr)}
+    .betreuung-bild{height:auto;aspect-ratio:16/10}
+    /* Kursplan: ein Tag zur Zeit */
+    .tagwahl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem;margin-bottom:1rem}
+    .tagwahl button{min-height:2.9rem;padding:0;background:transparent;border:2px solid var(--schwarz);font-stretch:var(--eng);font-weight:900;font-size:1.25rem;text-transform:uppercase}
+    .tagwahl button.heute{box-shadow:inset 0 -.35rem 0 var(--signal)}
+    .tagwahl button[aria-pressed="true"]{background:var(--schwarz);color:var(--hell)}
+    .woche{display:block;border-bottom:0}
+    .zeile{display:none}
+    .tag{display:block;border-left:0;margin-bottom:1.5rem}
+    .js .tag{margin-bottom:0}
+    .js .tag:not(.offen){display:none}
+    .tag h3{font-size:2rem;padding:.6rem 0}
+    .tag.heute{background:none}
+    .tag ul{display:block;margin:0;padding:0}
+    .tag li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);column-gap:.75rem;align-items:center;margin:0;padding:.7rem .75rem;background:var(--blatt);border-left:5px solid var(--schwarz);border-bottom:1px solid var(--linie)}
+    .tag li time{position:static;width:auto;height:auto;clip-path:none;grid-row:1/3;font-stretch:var(--eng);font-weight:900;font-size:2.1rem;line-height:1;font-variant-numeric:tabular-nums}
+    .tag li b{font-size:1.3rem}
+    .tag li span{margin-top:.1rem;font-size:.95rem}
+    .tarif{grid-template-columns:minmax(0,1fr) auto;padding:1.1rem .9rem 1.1rem 1.1rem}
+    .t-was{grid-column:1/-1;grid-row:2}
+    .muster-hinweis{left:.5rem;right:.5rem;bottom:.5rem;max-width:none;font-size:.75rem;justify-content:space-between}
+    .muster-hinweis a{font-size:.75rem;padding:.5rem .7rem;white-space:normal;text-align:center;max-width:8.5rem}
+}
+@media (max-width:620px){
+    .marke{font-size:1.45rem}
+    .ruf{height:2.75rem;padding:0 .7rem;font-size:.92rem}
+    .felder{grid-template-columns:minmax(0,1fr)}
+    .knoepfe .knopf{flex:1 1 auto}
+    .formular .knopf{width:100%}
+    .blatt th,.blatt td{padding:.5rem .55rem}
+    .blatt button{min-width:4.6rem;font-size:1.2rem}
+    .trainer h3{font-size:2.4rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+.ruhig{scroll-behavior:auto}
+.ruhig *,.ruhig *::before,.ruhig *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}

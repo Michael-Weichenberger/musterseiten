@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Reisebüro | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website eines Reiseateliers aussehen, mit einem Reisepaar, das beim Scrollen von Augsburg an drei Fernziele reist. Betrieb und Angaben sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <!-- Musterseite von MW Webdesign. Blauweite und alle Angaben sind erfunden. Bilder: mit KI erzeugt (Higgsfield). -->
+    <meta name="theme-color" content="#f5efe4">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="archivo-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="bilder/aufbruch.webp" as="image" type="image/webp">
+    <link rel="stylesheet" href="blauweite.css?v=20261227b">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="zoom"></script>
+    <script src="blauweite.js?v=20261227b" defer></script>
+</head>
+<body>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span class="nur-breit">Reiseatelier, Personen und Preise sind erfunden, Bilder mit KI erzeugt.</span><span class="nur-schmal">Erfunden, KI-Bilder.</span></p>
+    <a href="/kostenloser-entwurf/"><span class="nur-breit">So eine Seite für Ihren Betrieb</span><span class="nur-schmal">Für Ihren Betrieb</span></a>
+</aside>
+
+<div class="mw-vermerk" data-seite="reisebuero"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<div class="kopf-halter"><header class="kopf" id="kopf">
+    <a class="marke" href="#anfang" aria-label="Blauweite, zum Seitenanfang">
+        <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 16c6-8 12-8 18 0s12 8 18 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="5" r="2.4" fill="currentColor"/></svg>
+        <span>Blauweite</span>
+    </a>
+    <nav class="menue" aria-label="Abschnitte">
+        <a href="#route">Reiseziele</a>
+        <a href="#atelier">Atelier</a>
+        <a href="#entwurf">Reiseentwurf</a>
+        <a href="#wunsch">Reisewunsch</a>
+    </nav>
+    <a class="termin" href="#wunsch">Termin im Atelier</a>
+</header></div>
+
+<main id="anfang">
+
+    <section class="auftakt" aria-labelledby="titel">
+        <picture class="auftakt-bild">
+            <source media="(max-width: 700px)" srcset="bilder/aufbruch-800.webp">
+            <img src="bilder/aufbruch.webp" width="1600" height="905" alt="Bug eines hölzernen Longtail-Boots fährt bei Sonnenaufgang auf eine Lagune mit Kalkfelsen zu">
+        </picture>
+        <div class="auftakt-text">
+            <p class="ort">Reiseatelier · Augsburg</p>
+            <h1 id="titel">Reisen, die in keinem Katalog stehen.</h1>
+            <p class="vorspann">Wir planen Fernreisen für Menschen, die wenig Zeit haben und viel erwarten. Jede Reise entsteht am Tisch in unserem Atelier, Tag für Tag, mit Häusern, die wir selbst kennen.</p>
+            <p class="auftakt-wege"><a class="knopf" href="#wunsch">Reisewunsch schildern</a><a class="leise" href="#route">Unsere Ziele ansehen</a></p>
+        </div>
+    </section>
+
+    <!-- Das Paar bleibt stehen, der Ort dahinter und die Kleidung wechseln beim Scrollen. -->
+    <section class="route" id="route" aria-labelledby="route-titel">
+        <div class="route-kopf">
+            <h2 id="route-titel">Von Augsburg bis ans Ende der Karte</h2>
+            <p>Drei Ziele, die wir in diesem Winter am häufigsten planen. Scrollen Sie weiter und reisen Sie mit.</p>
+        </div>
+        <div class="route-feld">
+            <div class="szene" id="szene">
+                <img class="ort-bild" data-ort="0" src="bilder/ort-augsburg-1000.webp" srcset="bilder/ort-augsburg-1000.webp 1000w, bilder/ort-augsburg.webp 1600w" sizes="100vw" width="1600" height="900" alt="Altstadtstraße in Augsburg an einem Wintermorgen">
+                <img class="ort-bild" data-ort="1" src="bilder/ort-thailand-1000.webp" srcset="bilder/ort-thailand-1000.webp 1000w, bilder/ort-thailand.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" alt="Holzsteg in der Bucht von Phang Nga mit Kalkfelsen im Morgennebel">
+                <img class="ort-bild" data-ort="2" src="bilder/ort-malediven-1000.webp" srcset="bilder/ort-malediven-1000.webp 1000w, bilder/ort-malediven.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" alt="Sandbank auf den Malediven mit Überwasser-Villen">
+                <img class="ort-bild" data-ort="3" src="bilder/ort-seychellen-1000.webp" srcset="bilder/ort-seychellen-1000.webp 1000w, bilder/ort-seychellen.webp 1600w" sizes="100vw" width="1600" height="900" loading="lazy" alt="Sandweg zwischen Palmen und Granitfelsen auf La Digue">
+                <img class="paar" data-ort="0" src="bilder/paar-augsburg-1000.webp" width="1000" height="1060" alt="Das Reisepaar mit Koffern und Mantel">
+                <img class="paar" data-ort="1" src="bilder/paar-thailand-1000.webp" width="1000" height="1060" loading="lazy" alt="Das Reisepaar in Leinen mit Rucksäcken">
+                <img class="paar" data-ort="2" src="bilder/paar-malediven-1000.webp" width="1000" height="1060" loading="lazy" alt="Das Reisepaar barfuß in Sommerkleidung">
+                <img class="paar" data-ort="3" src="bilder/paar-seychellen-1000.webp" width="1000" height="1060" loading="lazy" alt="Das Reisepaar in Wanderkleidung mit Fahrrad">
+                <p class="flug" id="flug" aria-live="polite">Augsburg · 48,4° N</p>
+                <ol class="ziel-wahl" id="ziel-wahl" aria-label="Reiseziel zeigen">
+                    <li><button type="button" data-ziel="ziel-1">Thailand</button></li>
+                    <li><button type="button" data-ziel="ziel-2">Malediven</button></li>
+                    <li><button type="button" data-ziel="ziel-3">Seychellen</button></li>
+                </ol>
+            </div>
+            <div class="ziele">
+                <article class="ziel" id="ziel-1" data-ziel-nr="1">
+                    <p class="ziel-ort">Thailand · Bucht von Phang Nga</p>
+                    <h3>Kalkfelsen im Morgennebel</h3>
+                    <p>Wir legen die Bootsfahrt auf sechs Uhr, bevor die Ausflugsboote kommen. Danach drei Nächte in einer Villa auf Koh Yao Noi, mit Blick auf genau diese Felsen.</p>
+                    <dl class="ziel-daten">
+                        <div><dt>Beste Reisezeit</dt><dd>November bis April</dd></div>
+                        <div><dt>Flug ab München</dt><dd>rund 11 Stunden, ein Umstieg</dd></div>
+                        <div><dt>Reise ab</dt><dd>6.900 € pro Person, 14 Tage</dd></div>
+                    </dl>
+                </article>
+                <article class="ziel" id="ziel-2" data-ziel-nr="2">
+                    <p class="ziel-ort">Malediven · Baa-Atoll</p>
+                    <h3>Eine Insel, zwanzig Villen</h3>
+                    <p>Auf den kleinen Inseln wählen wir das Haus nach dem Riff vor der Tür und buchen den Wasserflugzeug-Transfer so, dass Sie noch bei Tageslicht ankommen.</p>
+                    <dl class="ziel-daten">
+                        <div><dt>Beste Reisezeit</dt><dd>Dezember bis April</dd></div>
+                        <div><dt>Flug ab München</dt><dd>rund 10 Stunden, ein Umstieg</dd></div>
+                        <div><dt>Reise ab</dt><dd>8.400 € pro Person, 10 Tage</dd></div>
+                    </dl>
+                </article>
+                <article class="ziel" id="ziel-3" data-ziel-nr="3">
+                    <p class="ziel-ort">Seychellen · La Digue und Praslin</p>
+                    <h3>Inselhüpfen ohne Hast</h3>
+                    <p>Sie wohnen auf zwei Inseln, dazwischen fährt die Fähre. Auf La Digue sind Sie mit dem Fahrrad unterwegs, die Strände erreichen Sie am Nachmittag, wenn die Tagesgäste wieder weg sind.</p>
+                    <dl class="ziel-daten">
+                        <div><dt>Beste Reisezeit</dt><dd>April, Mai, Oktober, November</dd></div>
+                        <div><dt>Flug ab München</dt><dd>rund 12 Stunden, ein Umstieg</dd></div>
+                        <div><dt>Reise ab</dt><dd>7.600 € pro Person, 12 Tage</dd></div>
+                    </dl>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="atelier" id="atelier" aria-labelledby="atelier-titel">
+        <figure class="atelier-bild">
+            <img src="bilder/atelier-800.webp" srcset="bilder/atelier-800.webp 800w, bilder/atelier.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw" width="1600" height="905" loading="lazy" alt="Heller Raum mit hohen Fenstern, offene Flügeltür zur Straße, Palmen in Töpfen und türkiser Teppich">
+        </figure>
+        <div class="atelier-text">
+            <h2 id="atelier-titel">Sie planen mit uns an einem großen Tisch</h2>
+            <p>Es gibt Tee, und vor Ihnen liegen Karten, Hotelpläne und Fotos, die wir selbst gemacht haben. Für das erste Gespräch nehmen wir uns neunzig Minuten. Es kostet nichts, auch wenn Sie danach nicht bei uns buchen.</p>
+            <p>Termine vergeben wir am Vormittag, am Abend und am Samstag. Wer lieber zu Hause plant, bekommt einen Videotermin mit denselben Unterlagen.</p>
+        </div>
+    </section>
+
+    <section class="entwurf" id="entwurf" aria-labelledby="entwurf-titel">
+        <div class="entwurf-kopf">
+            <h2 id="entwurf-titel">Ihr Reiseentwurf auf Papier</h2>
+            <p>Nach dem Gespräch bekommen Sie einen Entwurf mit allen Tagen, Häusern und Fahrten. So sieht ein Auszug daraus aus:</p>
+        </div>
+        <div class="entwurf-feld">
+            <img class="entwurf-bild" src="bilder/karte.webp" srcset="bilder/karte-klein.webp 900w, bilder/karte.webp 1800w" sizes="(max-width: 900px) 100vw, 44vw" width="1800" height="1011" loading="lazy" alt="Zwei Hände zeigen auf einer Weltkarte auf einem Holztisch, daneben Postkarten und eine Teekanne">
+            <ol class="tage" id="tage" aria-label="Auszug aus einem Reiseentwurf, Thailand, 14 Tage">
+                <li><b>Tag 1</b><h3>Ankunft in Phuket</h3><p>Abholung am Flughafen, 40 Minuten mit dem Schnellboot nach Koh Yao Noi. Abendessen auf der Terrasse, kein Programm.</p></li>
+                <li><b>Tag 2</b><h3>Ausschlafen</h3><p>Bewusst leer. Wer mag, bekommt am Nachmittag eine Massage im Haus.</p></li>
+                <li><b>Tag 3</b><h3>Phang Nga vor Sonnenaufgang</h3><p>Privates Longtail-Boot um 6 Uhr, Frühstück an Bord, zurück bevor es heiß wird.</p></li>
+                <li><b>Tag 6</b><h3>Weiter nach Krabi</h3><p>Fahrer mit Wasser und Handtüchern, unterwegs ein Garküchen-Mittagessen, das wir selbst probiert haben.</p></li>
+                <li><b>Tag 14</b><h3>Rückflug</h3><p>Später Check-out ist gebucht, Lounge am Flughafen inklusive. Wir rufen am nächsten Tag an und fragen, wie es war.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="berater" aria-labelledby="berater-titel">
+        <img class="berater-bild" src="bilder/berater-800.webp" srcset="bilder/berater-800.webp 800w, bilder/berater.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="905" loading="lazy" alt="Reiseberater im hellen Leinenanzug in der offenen Lobby eines Hotels in Thailand">
+        <div class="berater-text">
+            <h2 id="berater-titel">Wir waren dort, bevor Sie hinfahren.</h2>
+            <p>Unsere vier Berater sind jedes Jahr zusammen zwölf Wochen unterwegs. Sie schlafen in den Häusern, die sie Ihnen empfehlen, und streichen jedes, das sie nicht überzeugt. Während Ihrer Reise nimmt unter einer Nummer jemand ab, der Ihren Entwurf kennt.</p>
+            <p class="zitat">„Ich empfehle nur Zimmer, in denen ich selbst gut geschlafen habe.“</p>
+            <p class="zitat-name">Julian Hartmann, Asien und Indischer Ozean</p>
+        </div>
+    </section>
+
+    <section class="wunsch" id="wunsch" aria-labelledby="wunsch-titel">
+        <picture class="wunsch-bild">
+            <source media="(max-width: 700px)" srcset="bilder/steg-800.webp">
+            <img src="bilder/steg.webp" width="1600" height="905" loading="lazy" alt="Holzsteg mit Boot in einer ruhigen Lagune bei Sonnenaufgang">
+        </picture>
+        <div class="wunsch-karte">
+            <h2 id="wunsch-titel">Erzählen Sie uns von Ihrer Reise.</h2>
+            <p>Ein paar Stichworte reichen. Wir melden uns innerhalb eines Werktags und schlagen einen Termin im Atelier oder per Video vor.</p>
+            <form id="anfrage" class="formular" action="#wunsch" method="post" novalidate>
+                <label>Wohin oder was für eine Reise?<textarea name="idee" rows="3" placeholder="zum Beispiel: Inseln, Ruhe, gutes Essen, keine Rundreise"></textarea></label>
+                <div class="zeile">
+                    <label>Zeitraum<input type="text" name="zeit" placeholder="Februar, 2 Wochen"></label>
+                    <label>Personen<input type="text" name="personen" inputmode="numeric" placeholder="2"></label>
+                </div>
+                <label>Budget pro Person
+                    <select name="budget">
+                        <option>unter 5.000 €</option>
+                        <option selected>5.000 bis 8.000 €</option>
+                        <option>8.000 bis 12.000 €</option>
+                        <option>über 12.000 €</option>
+                    </select>
+                </label>
+                <div class="zeile">
+                    <label>Name<input type="text" name="name" autocomplete="name"></label>
+                    <label>Telefon oder E-Mail<input type="text" name="kontakt" autocomplete="email"></label>
+                </div>
+                <button class="knopf" type="submit">Reisewunsch senden</button>
+                <p class="formular-ok" id="anfrage-ok" hidden>Danke. Auf dieser Musterseite wird nichts gesendet. Auf Ihrer echten Website käme die Anfrage direkt bei Ihnen an.</p>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<footer class="fuss">
+    <div class="fuss-marke">
+        <p class="fuss-name">Blauweite Reiseatelier</p>
+        <p>Musterstraße 1 · 86150 Augsburg</p>
+    </div>
+    <div class="fuss-zeiten">
+        <h3>Im Atelier</h3>
+        <p>Montag bis Freitag 9 bis 19 Uhr<br>Samstag 10 bis 14 Uhr, nur mit Termin</p>
+    </div>
+    <div class="fuss-kontakt">
+        <h3>Kontakt</h3>
+        <p><a href="#wunsch" data-demo>0821 / 000 00 00</a><br><a href="#wunsch" data-demo>atelier@blauweite.example</a></p>
+    </div>
+    <p class="fuss-recht">Musterseite von <a href="/">MW Webdesign</a>. Name, Adresse, Personen, Preise und Stimmen sind erfunden, die Bilder sind mit KI erzeugt. <a href="/#projekte">Weitere Musterseiten</a></p>
+</footer>
+<div class="mw-vermerk mw-vermerk--unten mw-vermerk--luft" data-seite="reisebuero"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+
+</body>
+</html>

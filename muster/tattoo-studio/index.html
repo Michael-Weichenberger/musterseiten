@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musterseite Tattoo-Studio | MW Webdesign</title>
+    <meta name="description" content="Musterseite von MW Webdesign: So könnte die Website eines Tattoo-Studios aussehen. Besucher legen eine Zeichnung auf den Unterarm. Betrieb und Zahlen sind erfunden.">
+    <!-- Musterseite mit erfundenem Betrieb: nicht in Suchmaschinen aufnehmen -->
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#f1ede6">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="/assets/favicon_io/favicon.ico" sizes="any">
+    <link rel="preload" href="schrift/spectral-300.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="seite.css?v=20261227">
+    <link rel="stylesheet" href="/muster/vermerk.css?v=20261227">
+    <link rel="stylesheet" href="/muster/bewegung.css?v=20261228a">
+    <script src="/muster/bewegung.js?v=20261228b" defer data-art="hart"></script>
+    <script src="seite.js?v=20261227" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<div class="mw-vermerk" data-seite="tattoo-studio"><p>Eine Musterseite<span class="v-breit"> von MW Webdesign</span></p><a href="/">← Zurück zu mw-itservices.de</a></div>
+<header class="kopf" id="anfang">
+    <a class="marke" href="#anfang">Nachtlinie</a>
+    <nav class="menue" id="menue" aria-label="Hauptnavigation"><a href="#studio">Studio</a><a href="#stile">Linien</a><a href="#ablauf">Ablauf</a><a href="#fragen">Fragen</a><a href="#kontakt">Termin</a></nav>
+    <button class="menue-knopf" id="menue-knopf" type="button" aria-controls="menue" aria-expanded="false">Menü</button>
+</header>
+<main id="inhalt">
+    <section class="tisch" id="tisch" data-stand="gestochen" aria-label="Zeichnung auf dem Unterarm ausprobieren">
+        <picture><source media="(max-width: 760px)" srcset="bilder/arm-klein.webp"><img id="arm" src="bilder/arm.webp" alt="Unterarm von oben auf einer mit Papier bezogenen Auflage, daneben Bleistift und Tusche" width="2200" height="1236" fetchpriority="high"></picture>
+        <button type="button" class="motiv" id="motiv" aria-label="Zeichnung auf dem Arm. Mit den Pfeiltasten verschieben"><i></i></button>
+        <div class="tisch-text">
+            <h1>Leg die Zeichnung auf den Arm, bevor sie bleibt</h1>
+            <p>Nachtlinie ist ein kleines Studio für feine Linien in Augsburg. Wir zeichnen jedes Motiv neu und für die Stelle, an der es sitzen soll.</p>
+        </div>
+        <div class="werkzeug">
+            <div class="auswahl" id="auswahl" role="group" aria-label="Zeichnung wählen"><button type="button" data-m="farn" aria-pressed="true" aria-label="Farn"><img src="bilder/motiv-farn.png" alt="" width="943" height="361"></button><button type="button" data-m="pfingstrose" aria-pressed="false" aria-label="Pfingstrose"><img src="bilder/motiv-pfingstrose.png" alt="" width="732" height="583"></button><button type="button" data-m="schwalbe" aria-pressed="false" aria-label="Schwalbe"><img src="bilder/motiv-schwalbe.png" alt="" width="792" height="612"></button></div>
+            <label for="groesse"><span>Größe</span><output id="o-groesse" for="groesse">11 cm</output></label><input type="range" id="groesse" min="4" max="18" step="0.5" value="11">
+            <label for="drehung"><span>Drehung</span><output id="o-drehung" for="drehung">0°</output></label><input type="range" id="drehung" min="-180" max="180" step="5" value="0">
+            <div class="stich"><label><input type="radio" name="stand" value="gestochen" checked> Gestochen</label><label><input type="radio" name="stand" value="schablone"> Als Schablone</label></div>
+            <p class="preis" aria-live="polite"><b id="preis">ungefähr 2 Stunden, ab 280 €</b><br>Beispielpreis für dieses Muster</p>
+        </div>
+    </section>
+    <section class="raum rahmen" id="studio">
+        <h2>An der Wand hängt, was wir für andere gezeichnet haben</h2>
+        <p class="notiz">Einen Katalog gibt es bei uns nicht. Bring Bilder mit, die dir gefallen, und erzähl, warum. Fremde Tattoos kopieren wir nicht.</p>
+        <div class="fotobogen"><img src="bilder/studio-hell.webp" srcset="bilder/studio-hell-klein.webp 900w, bilder/studio-hell.webp 1800w" sizes="75vw" alt="Kleines helles Studio mit Zeichentisch, Behandlungsstuhl und einer Wand voller Bleistiftskizzen" width="1800" height="1011" loading="lazy"></div>
+    </section>
+    <section class="stile rahmen" id="stile">
+        <div><h3>Feine Linie</h3><p>Pflanzen, Vögel, Schrift. Sehr dünne Linien werden mit den Jahren etwas breiter, deshalb lassen wir genug Luft dazwischen.</p></div>
+        <div><h3>Punkte</h3><p>Schatten aus einzelnen Punkten. Das dauert länger, wirkt weich und lässt sich später gut nachstechen.</p></div>
+        <div><h3>Schwarze Fläche</h3><p>Braucht Platz und ein bis zwei Sitzungen mehr. Auch gut, um ein altes Tattoo zu überdecken.</p></div>
+    </section>
+    <section class="nadel" id="ablauf">
+        <img src="bilder/stechen.webp" srcset="bilder/stechen-klein.webp 900w, bilder/stechen.webp 1800w" sizes="58vw" alt="Tätowiererin mit schwarzen Handschuhen sticht einen Farn auf einen Unterarm" width="1800" height="1011" loading="lazy">
+        <div><h2>Vom ersten Gespräch bis zur Nadel vergehen meist vier Wochen</h2>
+        <ol><li>Du schreibst uns Motiv, Stelle und Größe.</li><li>Wir treffen uns für eine halbe Stunde und reden über Idee und Haut. Danach kennst du den Preis.</li><li>Eine Woche vor dem Termin siehst du die Zeichnung und kannst sie ändern lassen.</li><li>Am Tag selbst kleben wir erst die Schablone auf. Gestochen wird, wenn sie für dich richtig sitzt.</li></ol></div>
+    </section>
+    <section class="fragen rahmen" id="fragen">
+        <h2>Bevor du dich hinlegst</h2>
+        <dl class="fragen-liste"><div><dt>Ab welchem Alter tätowiert ihr?</dt><dd>Ab 18. Bring bitte deinen Ausweis mit.</dd></div><div><dt>Wie bereite ich mich vor?</dt><dd>Komm ausgeschlafen und satt, trink am Tag davor keinen Alkohol. Mit einem frischen Sonnenbrand verschieben wir den Termin.</dd></div><div><dt>Wann sollte ich vorher zum Arzt?</dt><dd>Wenn du Blutverdünner nimmst, schwanger bist, Allergien oder eine Hautkrankheit hast. Sag es uns auch beim ersten Gespräch.</dd></div><div><dt>Wie lange heilt es?</dt><dd>Die Oberfläche braucht meist zwei bis vier Wochen. Du bekommst eine Anleitung mit und kannst uns bei Fragen jederzeit ein Foto schicken.</dd></div></dl>
+    </section>
+    <section class="kontakt" id="kontakt"><div class="rahmen">
+        <div><h2>Schreib uns, was du im Kopf hast</h2><p>Wir antworten innerhalb von drei Tagen. Termine gibt es von Dienstag bis Samstag.</p><p>Nachtlinie<br>Musterhof 3, 86150 Augsburg</p></div>
+        <form class="anfrage" id="anfrage-form" novalidate><p class="wahl" id="wahl">Deine Zeichnung: Farn, 11 cm</p><label>Name<input type="text" name="name" autocomplete="name" required></label><label>E-Mail<input type="email" name="email" autocomplete="email" required></label><label class="breit">Motiv, Stelle, ungefähre Größe<textarea name="text" rows="4" required></textarea></label><button class="knopf" type="submit">Anfrage schicken</button><p class="ok" id="anfrage-ok" tabindex="-1" hidden>Das ist eine Musterseite. Es wurde nichts gesendet und nichts gespeichert.</p></form>
+    </div></section>
+
+    <section class="mw rahmen" id="mw">
+        <h2>Das Studio Nachtlinie gibt es nicht</h2>
+        <p>Diese Seite ist ein Muster von MW Webdesign aus Langweid am Lech. Betrieb, Telefonnummer und Zahlen sind erfunden, alle Fotos sind mit KI erzeugt. Für Ihren Betrieb kommen Ihre Bilder, Ihre Leute und Ihre Preise hinein.</p>
+        <p class="mw-links"><a class="knopf" href="/kostenloser-entwurf/">Entwurf für Ihren Betrieb anfordern</a> <a href="/#projekte">Weitere Musterseiten</a></p>
+    </section>
+</main>
+<div class="mw-vermerk mw-vermerk--unten" data-seite="tattoo-studio"><p>Das war eine Musterseite von MW Webdesign</p><a href="/">← Zurück zu mw-itservices.de</a></div>
+
+<aside class="muster-hinweis" id="muster-hinweis" aria-label="Hinweis zur Musterseite">
+    <p><strong>Musterseite von MW Webdesign.</strong> <span>Betrieb und Zahlen sind erfunden, Bilder mit KI erzeugt.</span></p>
+    <a href="#mw">So eine Seite für Ihren Betrieb</a>
+</aside>
+</body>
+</html>

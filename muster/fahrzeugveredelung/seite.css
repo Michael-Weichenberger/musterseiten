@@ -1,0 +1,46 @@
+/* Klarschicht Fahrzeugveredelung. Idee: Der Zeiger ist die Prüflampe. Nur im Licht sieht man die Kratzer, Ziehen poliert sie weg. */
+@font-face{font-family:Saira;src:url(schrift/saira-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--schrift:Saira,"Helvetica Neue",Arial,sans-serif;--tinte:#ecefec;--leise:#9fb0a8;--grund:#080b0a;--fokus:#fff3c4;--knopf:#ecefec;--knopftext:#0b120f;--fett:600;--feld:#101715;--feldrand:#5d7068;--rund:0;--leiste:#ecefec;--leistentext:#0b120f;--linie:#ffffff24;--gruen:#0f3d2e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 var(--schrift);color:var(--tinte);background:var(--grund);padding-bottom:48px}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+[hidden]{display:none!important}
+.rahmen{width:min(1320px,100% - 80px);margin-inline:auto}
+.sprung{position:absolute;left:-999px}.sprung:focus{left:16px;top:16px;z-index:30;padding:12px 16px;background:#fff;color:#111}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;background:var(--knopf);color:var(--knopftext);font-weight:var(--fett);text-decoration:none;cursor:pointer;transition:background-color .18s}
+.menue-knopf{display:none}
+.anfrage label{display:grid;gap:4px}
+.anfrage input,.anfrage select,.anfrage textarea{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--feldrand);background:var(--feld);border-radius:var(--rund)}
+.muster-hinweis{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:24px;min-height:48px;padding:8px 24px;background:var(--leiste);color:var(--leistentext);font-size:15px;line-height:1.3}
+@media (max-width:760px){body{font-size:17px}.rahmen{width:calc(100% - 40px)}.menue-knopf{display:block;margin-left:auto;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:var(--rund);background:none}
+.menue{display:none!important}.menue.offen{display:flex!important;position:absolute;z-index:15;left:12px;right:12px;top:68px;flex-direction:column;gap:0;padding:8px 20px;background:var(--leiste);color:var(--leistentext);border-radius:var(--rund)}.menue.offen a{padding:12px 0;font-size:18px}
+.muster-hinweis{justify-content:space-between;gap:12px;padding:8px 20px;font-size:14px}.muster-hinweis span{display:none}.muster-hinweis a{text-align:right}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+body{font-weight:350}
+h1,h2{font-weight:500;letter-spacing:-.015em;line-height:1.08}h2{font-size:clamp(30px,3.300vw,46px)}h3{font-weight:500;font-size:24px}
+.knopf:hover{background:#fff3c4}
+.kopf{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;align-items:center;gap:32px;padding:24px 40px}
+.marke{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:22px;line-height:1;text-decoration:none}.marke::after{content:"";height:2px;background:linear-gradient(90deg,#fff,#ffffff00)}
+.menue{display:flex;gap:28px;margin-left:auto}.menue a{text-decoration:none}.menue a:hover{text-decoration:underline}
+.lack{position:relative;height:min(64svh,56vw);min-height:420px;overflow:hidden;cursor:crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lack img,.lack canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.lack canvas{pointer-events:none}
+.titel{display:grid;grid-template-columns:7fr 5fr;gap:24px 64px;align-items:start;padding:36px 40px 40px}
+.titel h1{font-size:clamp(34px,4vw,58px)}.titel p{max-width:34em}
+.stand{display:flex;align-items:center;gap:16px;margin-top:20px}.stand output{min-width:3.200em;font-size:28px;font-weight:500;font-variant-numeric:tabular-nums}.stand span{flex:1;color:var(--leise);line-height:1.3}.stand button{min-height:44px;padding:0 18px;border:1px solid var(--feldrand);background:none;cursor:pointer}.stand button:hover{background:var(--tinte);color:#0b120f}
+.arbeiten{padding-block:120px 112px}.arbeiten>p{margin-top:16px;max-width:38em;color:var(--leise)}
+.arbeiten ol{list-style:none;padding:0;margin-top:48px}.arbeiten li{display:grid;grid-template-columns:3fr 5fr 2fr 2fr;gap:12px 40px;padding:28px 0;border-top:1px solid var(--linie);align-items:baseline}.arbeiten li:last-child{border-bottom:1px solid var(--linie)}.arbeiten li p{color:var(--leise)}.arbeiten b{font-weight:500;font-variant-numeric:tabular-nums}.arbeiten li b:last-child{text-align:right;font-size:22px}
+.folie{position:relative}.folie img{width:100%;height:min(80vh,56vw);object-fit:cover}
+.kann{display:grid;grid-template-columns:1fr 1fr;gap:72px;padding-block:88px 120px}.kann h2{grid-column:1/-1;max-width:18em}.kann h3{padding-bottom:12px;border-bottom:2px solid var(--tinte)}.kann ul{list-style:none;padding:0}.kann li{padding:14px 0;border-bottom:1px solid var(--linie)}.kann div:last-child h3{border-color:var(--feldrand)}.kann div:last-child{color:var(--leise)}.kann div:last-child h3{color:var(--tinte)}
+.halle{background:var(--gruen)}.halle>div{display:grid;grid-template-columns:5fr 7fr;gap:0;align-items:stretch;min-height:640px}.halle img{width:100%;height:100%;object-fit:cover;object-position:62% 60%}.halle .text{padding:88px 72px 88px 40px}.halle dl{margin-top:32px}.halle dl div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--linie)}.halle dt{font-weight:600}.halle dd{margin:0;color:#c6d6cf}
+.kontakt{display:grid;grid-template-columns:5fr 7fr;gap:48px 72px;padding-block:120px}.kontakt p{margin-top:16px}.telefon{font-size:30px;font-weight:500;text-decoration:none}
+.anfrage{display:grid;grid-template-columns:1fr 1fr;gap:20px}.anfrage .breit,.anfrage .ok{grid-column:1/-1;margin:0}.anfrage .knopf{grid-column:1/-1}
+.mw{padding-block:80px;border-top:1px solid var(--linie)}.mw p{margin-top:16px;max-width:42em}.mw-links{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+@media (max-width:760px){.kopf{padding:16px 20px}.lack{height:46svh;min-height:320px}.lack img{object-position:58% 60%}.titel,.kann,.halle>div,.kontakt,.anfrage{grid-template-columns:minmax(0,1fr)}.titel{padding:24px 20px;gap:12px}.stand{flex-wrap:wrap}.stand span{flex:1 1 60%}.stand button{width:100%}
+.arbeiten{padding-block:72px}.arbeiten li{grid-template-columns:1fr 1fr;gap:8px}.arbeiten li h3,.arbeiten li p{grid-column:1/-1}.folie img{height:auto;aspect-ratio:4/3}.kann{gap:40px;padding-block:56px 72px}.halle img{aspect-ratio:4/3;height:auto}.halle .text{padding:56px 20px}.kontakt{padding-block:72px}}
